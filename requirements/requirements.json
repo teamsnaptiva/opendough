@@ -1,0 +1,441 @@
+{
+ "requirements": [
+  {
+   "id": "REQ-01",
+   "text": "Home: choose a style; all 22 recipes with category, search and filters; Turkish default; warm cream and orange UI",
+   "files": [
+    "src/features/home/HomePage.tsx",
+    "src/features/catalog/CatalogPage.tsx",
+    "src/styles/global.css"
+   ],
+   "tests": [
+    "R-FLOW-02",
+    "R-CAT-01",
+    "R-FLOW-01"
+   ]
+  },
+  {
+   "id": "REQ-02",
+   "text": "Keyboard access, readable contrast, large touch targets",
+   "files": [
+    "src/components/ui.tsx",
+    "src/styles/global.css"
+   ],
+   "tests": [
+    "R-UI-01",
+    "R-UI-02",
+    "R-UI-03"
+   ]
+  },
+  {
+   "id": "REQ-03",
+   "text": "Editable count, piece weight, water, salt, yeast, sugar, oil; 2/4/6 shortcuts; flour or target-dough mode; instant grams",
+   "files": [
+    "src/features/recipe/formula.tsx",
+    "src/domain/formula.ts"
+   ],
+   "tests": [
+    "R-FLOW-03",
+    "R-CALC-01",
+    "R-CALC-04"
+   ]
+  },
+  {
+   "id": "REQ-04",
+   "text": "Start preparing: large step screen, minutes, next step, start/pause/resume/finish; delays count from the real start; reload derives remaining time from the stored end; no background-alarm promise",
+   "files": [
+    "src/features/bake/BakeModePage.tsx",
+    "src/domain/session.ts"
+   ],
+   "tests": [
+    "R-TIMER-01",
+    "R-TIMER-02",
+    "R-TIMER-03"
+   ]
+  },
+  {
+   "id": "REQ-05",
+   "text": "Save recipes by name; edits create new versions; old versions unchanged; side-by-side gram and percent diff; count changes separate from ratio changes",
+   "files": [
+    "src/domain/versions.ts",
+    "src/features/my/SavedRecipePage.tsx",
+    "src/features/my/DiffPage.tsx",
+    "src/storage/repo.ts"
+   ],
+   "tests": [
+    "R-VER-01",
+    "R-VER-02",
+    "R-VER-03"
+   ]
+  },
+  {
+   "id": "REQ-06",
+   "text": "Bake log: recipe snapshot, actual amounts, date, oven, time, notes, optional photos, 1–10 scores, next change; per-pizza notes; empty score never zero",
+   "files": [
+    "src/domain/bakes.ts",
+    "src/features/bakes/BakeFormPage.tsx",
+    "src/features/bakes/BakeDetailPage.tsx"
+   ],
+   "tests": [
+    "R-BAKE-01",
+    "R-BAKE-02",
+    "R-VER-03"
+   ]
+  },
+  {
+   "id": "REQ-07",
+   "text": "Versioned JSON backup including photos, validated restore that keeps data on bad files, readable Markdown export that reads back, confirmations before delete/overwrite",
+   "files": [
+    "src/domain/backup.ts",
+    "src/domain/markdown.ts",
+    "src/storage/repo.ts",
+    "src/features/settings/SettingsPage.tsx"
+   ],
+   "tests": [
+    "R-BACKUP-01",
+    "R-BACKUP-02",
+    "R-MD-01",
+    "R-MD-02",
+    "R-DATA-03",
+    "R-DATA-06"
+   ]
+  },
+  {
+   "id": "REQ-08",
+   "text": "Baker's percentages: flour 100 %, grams = flour × % / 100, target mode flour = n × ball / (1 + Σ/100), no intermediate rounding, invalid numbers blocked, Turkish decimal comma",
+   "files": [
+    "src/domain/formula.ts",
+    "src/domain/numbers.ts"
+   ],
+   "tests": [
+    "R-CALC-NUM",
+    "R-CALC-01",
+    "R-CALC-03"
+   ]
+  },
+  {
+   "id": "REQ-09",
+   "text": "Reference recipes P11, New York and closed pide at two pieces (300/201/6/2, 300/189/6/2/6/3, 300/186/6/2); fillings outside dough weight; fixed yeast never applied to long cold fermentation",
+   "files": [
+    "src/catalog/recipes/P11.ts",
+    "src/catalog/recipes/P03.ts",
+    "src/catalog/recipes/T01.ts",
+    "src/domain/compute.ts"
+   ],
+   "tests": [
+    "R-CALC-02",
+    "R-CALC-04",
+    "R-METHOD-02"
+   ]
+  },
+  {
+   "id": "REQ-10",
+   "text": "P11 flow: 185/201 and 16/201 water split with the remainder computed; folds, rests, dividing, proofing, hand opening; each style has its own shaping steps",
+   "files": [
+    "src/catalog/common.ts",
+    "src/catalog/recipes"
+   ],
+   "tests": [
+    "R-CALC-04",
+    "R-CAT-04"
+   ]
+  },
+  {
+   "id": "REQ-11",
+   "text": "Acceptance: 2 balls 67 % water, 2 % salt, 509 g, 254.5 g per ball; 4 balls 600/402/12/4; 6 balls 1527 g",
+   "files": [
+    "src/domain/formula.ts"
+   ],
+   "tests": [
+    "R-CALC-01",
+    "R-CALC-04",
+    "R-FLOW-03"
+   ]
+  },
+  {
+   "id": "REQ-12",
+   "text": "Acceptance: 4 g vs 6 g salt versions differ by +2 g and about +0.67 pp; the earlier bake is unchanged",
+   "files": [
+    "src/domain/versions.ts"
+   ],
+   "tests": [
+    "R-VER-01",
+    "R-VER-03"
+   ]
+  },
+  {
+   "id": "REQ-13",
+   "text": "Acceptance: P11 preparation 155–185 minutes; rests do not multiply with the count",
+   "files": [
+    "src/domain/schedule.ts"
+   ],
+   "tests": [
+    "R-PLAN-01"
+   ]
+  },
+  {
+   "id": "REQ-14",
+   "text": "Acceptance: no horizontal overflow at 390 px; records and timer survive reload; JSON round trip keeps records including photos",
+   "files": [
+    "src/styles/global.css",
+    "src/storage/repo.ts"
+   ],
+   "tests": [
+    "R-UI-01",
+    "R-TIMER-03",
+    "R-DATA-06"
+   ]
+  },
+  {
+   "id": "REQ-15",
+   "text": "Acceptance: npm ci, npm test and npm run build work; production build checked under /opendough/",
+   "files": [
+    "package.json",
+    "vite.config.ts",
+    "playwright.config.ts"
+   ],
+   "tests": [
+    "R-PWA-01"
+   ],
+   "commands": [
+    "test",
+    "build",
+    "test:e2e"
+   ]
+  },
+  {
+   "id": "REQ-16",
+   "text": "Catalog: 22 separate computable recipes with TR/EN name, description, yield, flour, amounts, hydration, yeast, temperatures, times, cues, shaping, equipment, baking, troubleshooting; separate scaling of filling and topping; empty sections hidden",
+   "files": [
+    "src/catalog/recipes",
+    "src/domain/types.ts"
+   ],
+   "tests": [
+    "R-CAT-01",
+    "R-CAT-02",
+    "R-CALC-04"
+   ]
+  },
+  {
+   "id": "REQ-17",
+   "text": "Every recipe cites reviewed sources and an adaptation note; registrations where they exist; nothing labelled kitchen-tested",
+   "files": [
+    "src/catalog/common.ts",
+    "src/catalog/recipes",
+    "docs/SOURCES.md"
+   ],
+   "tests": [
+    "R-CAT-03",
+    "R-CAT-02"
+   ]
+  },
+  {
+   "id": "REQ-18",
+   "text": "Direct, partial biga, 100 % biga, poolish and sourdough computed separately; no-knead and cold fermentation as separate options; data-backed compatibility with reasons; the choice changes amounts and steps",
+   "files": [
+    "src/domain/preferments.ts",
+    "src/domain/compute.ts",
+    "src/domain/method-steps.ts",
+    "src/features/recipe/formula.tsx"
+   ],
+   "tests": [
+    "R-METHOD-01",
+    "R-METHOD-03",
+    "R-GATE-2"
+   ]
+  },
+  {
+   "id": "REQ-19",
+   "text": "Preferment flour and water subtracted from final amounts; denominator is total flour; yeast conversion assumptions stated; sourdough feed ratio and hydration; negative water and contradictions rejected",
+   "files": [
+    "src/domain/preferments.ts",
+    "src/domain/yeast.ts"
+   ],
+   "tests": [
+    "R-GATE-2",
+    "R-METHOD-REJECT",
+    "R-YEAST-01"
+   ]
+  },
+  {
+   "id": "REQ-20",
+   "text": "Planning: start now or back from serving time; active, waiting and total time; parallel preheat; date change, delay, oven capacity and last round; earliest feasible window; visible assumptions",
+   "files": [
+    "src/domain/schedule.ts",
+    "src/features/recipe/plan.tsx"
+   ],
+   "tests": [
+    "R-PLAN-02",
+    "R-PLAN-03"
+   ]
+  },
+  {
+   "id": "REQ-21",
+   "text": "Oven profiles: create, edit, delete, reuse; home, single-pizza, stone deck, pan; diameter, area, max temperature, capacity; brand never sets temperature; size or count suggestion; rectangular and circular g/cm² scaling",
+   "files": [
+    "src/domain/ovens.ts",
+    "src/features/ovens/OvensPage.tsx",
+    "src/features/recipe/plan.tsx"
+   ],
+   "tests": [
+    "R-OVEN-01",
+    "R-OVEN-02"
+   ]
+  },
+  {
+   "id": "REQ-22",
+   "text": "Home shows real counts, favourites, recent bakes and running timer; first launch goes to the first recipe; no fake records",
+   "files": [
+    "src/features/home/HomePage.tsx",
+    "src/app/App.tsx"
+   ],
+   "tests": [
+    "R-FLOW-01",
+    "R-FLOW-02"
+   ]
+  },
+  {
+   "id": "REQ-23",
+   "text": "Create, edit, archive, search, favourite, branch from old versions and revert (revert makes a new version); parent and change note kept",
+   "files": [
+    "src/features/my",
+    "src/domain/versions.ts"
+   ],
+   "tests": [
+    "R-VER-01",
+    "R-VER-03"
+   ]
+  },
+  {
+   "id": "REQ-24",
+   "text": "Experiments with target variable, expectation and observation; side-by-side comparison of two bakes; date and style filtered charts with sample size and accessible tables; correlation not shown as cause",
+   "files": [
+    "src/features/experiments/ExperimentsPage.tsx",
+    "src/features/bakes/ComparePage.tsx",
+    "src/features/insights",
+    "src/domain/stats.ts"
+   ],
+   "tests": [
+    "R-BAKE-01",
+    "R-BAKE-02"
+   ]
+  },
+  {
+   "id": "REQ-25",
+   "text": "Flour archive and prices: brand, protein, W only if known, package, unit, currency; dough, filling, total and portion cost; missing prices flagged; currencies never summed",
+   "files": [
+    "src/domain/costing.ts",
+    "src/features/pantry/PantryPage.tsx",
+    "src/features/recipe/plan.tsx"
+   ],
+   "tests": [
+    "R-COST-01",
+    "R-COST-02"
+   ]
+  },
+  {
+   "id": "REQ-26",
+   "text": "Photos compressed on device with orientation kept; storage errors handled without data loss; preview, conflict resolution and fallback on invalid files",
+   "files": [
+    "src/lib/photos.ts",
+    "src/storage/repo.ts",
+    "src/features/settings/SettingsPage.tsx"
+   ],
+   "tests": [
+    "R-DATA-02",
+    "R-DATA-03",
+    "R-DATA-04",
+    "R-BACKUP-01",
+    "R-BACKUP-02"
+   ]
+  },
+  {
+   "id": "REQ-27",
+   "text": "PWA offline use; dark/light/system theme; TR/EN; local number format; after the first load catalog, photos, records and timer work offline; updates keep records; data-loss risk and backups explained",
+   "files": [
+    "vite.config.ts",
+    "src/app/Layout.tsx",
+    "src/app/AppContext.tsx",
+    "src/storage/db.ts",
+    "src/i18n"
+   ],
+   "tests": [
+    "R-PWA-02",
+    "R-DATA-01",
+    "R-DATA-05",
+    "R-I18N-01",
+    "R-UI-01"
+   ]
+  },
+  {
+   "id": "REQ-28",
+   "text": "Gate 2: 1000 g flour, 70 % water: 100 % biga (45 %) leaves 0 g flour and 250 g water; 30 % poolish leaves 700/400; 200 g 1:1 sourdough leaves 900/600",
+   "files": [
+    "src/domain/preferments.ts"
+   ],
+   "tests": [
+    "R-GATE-2"
+   ]
+  },
+  {
+   "id": "REQ-29",
+   "text": "Gate 3: 320, 390, 768, 1440 px in Chromium and WebKit, both languages and themes; keyboard, focus, contrast, labels and axe checks; failed import, full quota, timer delay, offline reopen and version upgrade scenarios",
+   "files": [
+    "e2e"
+   ],
+   "tests": [
+    "R-UI-01",
+    "R-UI-02",
+    "R-DATA-03",
+    "R-DATA-04",
+    "R-TIMER-03",
+    "R-PWA-02",
+    "R-DATA-05"
+   ]
+  },
+  {
+   "id": "REQ-30",
+   "text": "Gate 4: no filler data, empty functions, fixed success results, dead buttons, half translations, empty image boxes or coming-soon screens; scan excludes dependencies, generated files and the spec",
+   "files": [
+    "scripts/check-forbidden.mjs",
+    "public/illustrations"
+   ],
+   "tests": [
+    "R-I18N-01"
+   ],
+   "commands": [
+    "check:forbidden"
+   ]
+  },
+  {
+   "id": "REQ-31",
+   "text": "Gate 5: npm ci, lint, typecheck, test, build and test:e2e defined and run in CI; production bundle tested under the real sub-path",
+   "files": [
+    ".github/workflows/ci.yml",
+    "playwright.config.ts"
+   ],
+   "tests": [
+    "R-PWA-01"
+   ],
+   "commands": [
+    "lint",
+    "typecheck",
+    "test",
+    "build",
+    "test:e2e"
+   ]
+  },
+  {
+   "id": "REQ-32",
+   "text": "Gate 1: per-recipe browser test choose → scale → complete steps → save → reload → reopen; mass balance and schedule test for every method",
+   "files": [
+    "e2e/recipe-flow.spec.ts",
+    "tests/catalog.test.ts"
+   ],
+   "tests": [
+    "R-GATE-1",
+    "R-METHOD-01"
+   ]
+  }
+ ]
+}
