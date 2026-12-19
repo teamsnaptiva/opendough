@@ -1,9 +1,9 @@
 # OpenDough acceptance report
 
-Generated: 2026-12-19T09:45:46.060Z  
+Generated: 2026-12-19T10:52:58.376Z  
 Unit results: 274 tests  
-E2E results: 120 test runs (Chromium + WebKit)  
-Requirements: 32, passing: 32, not passing: 0
+E2E results: 126 test runs (Chromium + WebKit)  
+Requirements: 33, passing: 33, not passing: 0
 
 A requirement is PASS only when every mapped test ran and passed and every mapped command exited 0. Nothing that did not run is counted as passed.
 
@@ -54,3 +54,4 @@ A requirement is PASS only when every mapped test ran and passed and every mappe
 | REQ-30 | Gate 4: no filler data, empty functions, fixed success results, dead buttons, half translations, empty image boxes or coming-soon screens; scan excludes dependencies, generated files and the spec | `scripts/check-forbidden.mjs`<br>`public/illustrations` | `[R-I18N-01]` `check:forbidden` → 3/3 passed | **PASS** |
 | REQ-31 | Gate 5: npm ci, lint, typecheck, test, build and test:e2e defined and run in CI; production bundle tested under the real sub-path | `.github/workflows/ci.yml`<br>`playwright.config.ts` | `[R-PWA-01]` `lint` `typecheck` `test` `build` `test:e2e` → 2/2 passed | **PASS** |
 | REQ-32 | Gate 1: per-recipe browser test choose → scale → complete steps → save → reload → reopen; mass balance and schedule test for every method | `e2e/recipe-flow.spec.ts`<br>`tests/catalog.test.ts` | `[R-GATE-1]` `[R-METHOD-01]` → 143/143 passed | **PASS** |
+| REQ-33 | Gate 5: after the authorised release, the live URL, its assets, deep links and offline reopening are verified | `playwright.live.config.ts`<br>`e2e-live/live.spec.ts`<br>`.github/workflows/ci.yml` | `[R-LIVE-01]` `[R-LIVE-02]` `[R-LIVE-03]` → 6/6 passed | **PASS** |
