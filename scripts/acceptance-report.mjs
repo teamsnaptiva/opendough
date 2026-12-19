@@ -12,6 +12,7 @@ const read = (p) => (existsSync(root + p) ? JSON.parse(readFileSync(root + p, 'u
 const reqs = read('requirements/requirements.json');
 const vitest = read('reports/vitest.json');
 const pw = read('reports/playwright.json');
+const pwLive = read('reports/playwright-live.json');
 const commands = read('reports/commands.json');
 
 const results = []; // { title, status, suite }
@@ -31,10 +32,12 @@ function walk(suite, path) {
   }
 }
 if (pw) for (const s of pw.suites ?? []) walk(s, [s.title]);
+if (pwLive) for (const s of pwLive.suites ?? []) walk(s, [`live: ${s.title}`]);
 
 const rows = [];
 let failing = 0;
-for (const r of reqs.requirements) {
+const liveOnly = process.argv.includes('--pre-deploy');
+for (const r of reqs.requirements.filter((x) => !(liveOnly && x.tests.every((t) => t.startsWith('R-LIVE'))))) {
   const matched = results.filter((x) => r.tests.some((tag) => x.title.includes(`[${tag}]`)));
   const passed = matched.filter((x) => x.status === 'passed').length;
   const failed = matched.filter((x) => x.status === 'failed').length;

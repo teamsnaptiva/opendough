@@ -19,5 +19,5 @@
     "noEmit": true,
     "types": ["vite/client", "vite-plugin-pwa/client", "node", "@testing-library/jest-dom"]
   },
-  "include": ["src", "tests", "e2e", "screenshots", "vite.config.ts", "playwright.config.ts", "playwright.screens.config.ts", "vitest.setup.ts"]
+  "include": ["src", "tests", "e2e", "screenshots", "e2e-live", "vite.config.ts", "playwright.config.ts", "playwright.screens.config.ts", "playwright.live.config.ts", "vitest.setup.ts"]
 }

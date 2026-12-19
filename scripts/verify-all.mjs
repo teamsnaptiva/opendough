@@ -20,7 +20,7 @@ for (const [name, cmd] of steps) {
 }
 mkdirSync(root + 'reports', { recursive: true });
 writeFileSync(root + 'reports/commands.json', JSON.stringify(out, null, 2));
-const rep = spawnSync('node scripts/acceptance-report.mjs', { cwd: root, shell: true, stdio: 'inherit' });
+const rep = spawnSync('node scripts/acceptance-report.mjs --pre-deploy', { cwd: root, shell: true, stdio: 'inherit' });
 const failed = out.filter((x) => x.exitCode !== 0);
 if (failed.length) console.error(`Failed gates: ${failed.map((x) => x.name).join(', ')}`);
 process.exit(failed.length || rep.status ? 1 : 0);

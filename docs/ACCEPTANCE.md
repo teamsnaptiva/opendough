@@ -1,6 +1,6 @@
 # OpenDough acceptance report
 
-Generated: 2026-12-18T23:58:38.154Z  
+Generated: 2026-12-19T00:09:40.224Z  
 Unit results: 270 tests  
 E2E results: 114 test runs (Chromium + WebKit)  
 Requirements: 32, passing: 32, not passing: 0

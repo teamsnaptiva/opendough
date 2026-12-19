@@ -21,7 +21,8 @@
     "verify:sources": "node scripts/verify-sources.mjs",
     "report": "node scripts/acceptance-report.mjs",
     "verify": "node scripts/verify-all.mjs",
-    "screenshots": "playwright test -c playwright.screens.config.ts"
+    "screenshots": "playwright test -c playwright.screens.config.ts",
+    "test:live": "playwright test -c playwright.live.config.ts"
   },
   "dependencies": {
     "idb": "^8.0.4",

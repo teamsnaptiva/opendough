@@ -436,6 +436,20 @@
     "R-GATE-1",
     "R-METHOD-01"
    ]
+  },
+  {
+   "id": "REQ-33",
+   "text": "Gate 5: after the authorised release, the live URL, its assets, deep links and offline reopening are verified",
+   "files": [
+    "playwright.live.config.ts",
+    "e2e-live/live.spec.ts",
+    ".github/workflows/ci.yml"
+   ],
+   "tests": [
+    "R-LIVE-01",
+    "R-LIVE-02",
+    "R-LIVE-03"
+   ]
   }
  ]
 }
