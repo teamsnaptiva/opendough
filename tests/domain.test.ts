@@ -17,17 +17,7 @@ import { computeCost, type Flour, type PriceEntry } from '../src/domain/costing'
 import { parseRecipeMarkdown, recipeToMarkdown } from '../src/domain/markdown';
 import { checkFit, doughForPan, panArea, suggestCount, type OvenProfile } from '../src/domain/ovens';
 import { atOffset, buildTimeline, dayDelta, planBackward } from '../src/domain/schedule';
-import {
-  adjustPlanned,
-  finishStep,
-  pauseStep,
-  projection,
-  remainingMs,
-  resumeStep,
-  sessionFromFlow,
-  startStep,
-  stepState,
-} from '../src/domain/session';
+import { adjustPlanned, finishStep, pauseStep, projection, remainingMs, resumeStep, sessionFromFlow, startStep, stepState } from '../src/domain/session';
 import { filterBakes, mean, scoreSeries, summaryByStyle } from '../src/domain/stats';
 import { addVersion, ancestry, createRecipe, diffConfigs, revertTo } from '../src/domain/versions';
 import { convertYeast, waterTemperatureC } from '../src/domain/yeast';
@@ -257,7 +247,19 @@ describe('[R-BAKE-01] bakes and statistics', () => {
 });
 
 describe('[R-COST-01] costing', () => {
-  const flour: Flour = { id: 'f', brand: 'X', name: 'Ekmeklik', proteinPct: 12, w: null, packageGrams: 1000, price: 40, currency: 'TRY', notes: '', createdAt: 0, updatedAt: 0 };
+  const flour: Flour = {
+    id: 'f',
+    brand: 'X',
+    name: 'Ekmeklik',
+    proteinPct: 12,
+    w: null,
+    packageGrams: 1000,
+    price: 40,
+    currency: 'TRY',
+    notes: '',
+    createdAt: 0,
+    updatedAt: 0,
+  };
   const prices: PriceEntry[] = [
     { id: 'p1', key: 'salt', label: 'Tuz', packageAmount: 1, unit: 'kg', densityGPerMl: 1, price: 20, currency: 'TRY' },
     { id: 'p2', key: 'oil', label: 'Oil', packageAmount: 1, unit: 'l', densityGPerMl: 0.9, price: 9, currency: 'EUR' },
@@ -293,8 +295,20 @@ describe('[R-COST-01] costing', () => {
 
 describe('[R-OVEN-01] oven fit and pan scaling', () => {
   const oven = (o: Partial<OvenProfile>): OvenProfile => ({
-    id: 'o', name: 'Test', type: 'singlePizza', shape: 'circle', diameterCm: 32, widthCm: null, depthCm: null,
-    maxTempC: 400, capacity: 1, preheatMinutes: 20, notes: '', createdAt: 0, updatedAt: 0, ...o,
+    id: 'o',
+    name: 'Test',
+    type: 'singlePizza',
+    shape: 'circle',
+    diameterCm: 32,
+    widthCm: null,
+    depthCm: null,
+    maxTempC: 400,
+    capacity: 1,
+    preheatMinutes: 20,
+    notes: '',
+    createdAt: 0,
+    updatedAt: 0,
+    ...o,
   });
   it('round and rectangular areas and g/cm² dough', () => {
     expect(panArea({ shape: 'rect', widthCm: 30, depthCm: 40 })).toBe(1200);
@@ -320,9 +334,17 @@ describe('[R-OVEN-01] oven fit and pan scaling', () => {
   });
   it('pans must fit the oven surface', () => {
     const r = getRecipe('P07');
-    const fit = checkFit(oven({ type: 'home', shape: 'rect', diameterCm: null, widthCm: 44, depthCm: 36 }), r, 648, 1, { shape: 'rect', widthCm: 30, depthCm: 40 });
+    const fit = checkFit(oven({ type: 'home', shape: 'rect', diameterCm: null, widthCm: 44, depthCm: 36 }), r, 648, 1, {
+      shape: 'rect',
+      widthCm: 30,
+      depthCm: 40,
+    });
     expect(fit.fits).toBe(true);
-    const nofit = checkFit(oven({ type: 'home', shape: 'rect', diameterCm: null, widthCm: 35, depthCm: 30 }), r, 648, 1, { shape: 'rect', widthCm: 30, depthCm: 40 });
+    const nofit = checkFit(oven({ type: 'home', shape: 'rect', diameterCm: null, widthCm: 35, depthCm: 30 }), r, 648, 1, {
+      shape: 'rect',
+      widthCm: 30,
+      depthCm: 40,
+    });
     expect(nofit.fits).toBe(false);
     expect(nofit.maxPieceWeight).toBeNull();
   });
@@ -405,18 +427,36 @@ describe('[R-BACKUP-01] JSON backup and restore', () => {
     const pv = previewImport(b, ex);
     expect(pv.conflicts.map((c) => c.id).sort()).toEqual(['r1', 'v1']);
     expect(pv.counts.bakes).toBe(1);
-    const keep = planImport(b, ex, () => 'keep', () => 'new', false);
+    const keep = planImport(
+      b,
+      ex,
+      () => 'keep',
+      () => 'new',
+      false,
+    );
     expect(keep.puts.recipes).toEqual([]);
     expect(keep.puts.bakes).toHaveLength(1);
     let n = 0;
-    const dup = planImport(b, ex, () => 'duplicate', () => `id${++n}`, false);
+    const dup = planImport(
+      b,
+      ex,
+      () => 'duplicate',
+      () => `id${++n}`,
+      false,
+    );
     const newRecipe = dup.puts.recipes[0]! as { id: string; currentVersionId: string; name: string };
     const newVersion = dup.puts.versions[0]! as { id: string; recipeId: string };
     expect(newRecipe.id).not.toBe('r1');
     expect(newVersion.recipeId).toBe(newRecipe.id);
     expect(newRecipe.currentVersionId).toBe(newVersion.id);
     expect(newRecipe.name).toBe('Akşam pizzası (2)');
-    const replace = planImport(b, ex, () => 'replace', () => 'x', false);
+    const replace = planImport(
+      b,
+      ex,
+      () => 'replace',
+      () => 'x',
+      false,
+    );
     expect((replace.puts.recipes[0] as { id: string }).id).toBe('r1');
   });
 });
@@ -461,5 +501,73 @@ describe('[R-MD-01] Markdown export reads back', () => {
   it('rejects files that are not OpenDough recipes', () => {
     expect(parseRecipeMarkdown('hello', getRecipe)).toEqual({ ok: false, error: 'noTitle' });
     expect(parseRecipeMarkdown('# X\n\n- Kod: Z99\n', getRecipe)).toEqual({ ok: false, error: 'unknownCode', detail: 'Z99' });
+  });
+});
+
+describe('[R-PLAN-05] room temperature adjusts only room-temperature fermentation', () => {
+  it('doubles speed per 9 °C and leaves the reference unchanged', async () => {
+    const { speedFactor, adjustFlowForRoom, referenceRoomC } = await import('../src/domain/fermentation');
+    expect(speedFactor(24, 24)).toBe(1);
+    expect(speedFactor(33, 24)).toBeCloseTo(2, 9);
+    expect(speedFactor(15, 24)).toBeCloseTo(0.5, 9);
+    const r = getRecipe('P11');
+    const c = computeRecipe(r, defaultConfig(r));
+    const ref = referenceRoomC(r.temperatures.roomC);
+    expect(adjustFlowForRoom(c.flow, ref, ref)).toBe(c.flow);
+    const warm = adjustFlowForRoom(c.flow, ref + 9, ref);
+    const proof = warm.find((s) => s.id === 'proof')!;
+    expect(proof.minutes).toEqual([30, 45]);
+    // active work, rests between folds and baking are untouched
+    for (const id of ['mix', 'knead', 'rest1', 'bake']) expect(warm.find((s) => s.id === id)!.minutes).toEqual(c.flow.find((s) => s.id === id)!.minutes);
+  });
+  it('never touches the fridge stage', async () => {
+    const { adjustFlowForRoom } = await import('../src/domain/fermentation');
+    const r = getRecipe('P03');
+    const cfg = { ...defaultConfig(r), process: 'coldFerment' as const, coldYeastPct: 0.1 };
+    const c = computeRecipe(r, cfg);
+    const cold = adjustFlowForRoom(c.flow, 32, 22).find((s) => s.id === 'cold')!;
+    expect(cold.minutes).toEqual(c.flow.find((s) => s.id === 'cold')!.minutes);
+  });
+});
+
+describe('[R-YEAST-02] yeast guide rows cite read sources', () => {
+  it('every row has a source and a plausible range', async () => {
+    const { YEAST_GUIDE, guideFor } = await import('../src/domain/fermentation');
+    expect(guideFor('cold').length).toBeGreaterThan(2);
+    expect(guideFor('poolish').length).toBe(3);
+    for (const row of YEAST_GUIDE) {
+      expect(new URL(row.source.url).protocol).toBe('https:');
+      expect(row.pct[0]).toBeGreaterThan(0);
+      expect(row.pct[0]).toBeLessThanOrEqual(row.pct[1]);
+      expect(row.condition.tr && row.condition.en).toBeTruthy();
+    }
+  });
+});
+
+describe('[R-PLAN-06] calendar export', () => {
+  it('writes a valid iCalendar file with reminders, escaping and folding', async () => {
+    const { buildIcs, fold } = await import('../src/lib/ics');
+    const ics = buildIcs(
+      'Pizza',
+      [
+        {
+          uid: 'a@x',
+          title: 'Mix; flour, water',
+          description: 'Line 1\nLine 2',
+          start: new Date('2026-12-19T10:00:00Z'),
+          end: new Date('2026-12-19T10:05:00Z'),
+          alarmMinutes: 0,
+        },
+      ],
+      new Date('2026-12-19T09:00:00Z'),
+    );
+    expect(ics.startsWith('BEGIN:VCALENDAR\r\nVERSION:2.0\r\n')).toBe(true);
+    expect(ics).toContain('DTSTART:20261219T100000Z');
+    expect(ics).toContain('SUMMARY:Mix\\; flour\\, water');
+    expect(ics).toContain('DESCRIPTION:Line 1\\nLine 2');
+    expect(ics).toContain('TRIGGER:-PT0M');
+    expect(ics.trimEnd().endsWith('END:VCALENDAR')).toBe(true);
+    const long = fold(`DESCRIPTION:${'ş'.repeat(80)}`);
+    for (const l of long.split('\r\n')) expect(new TextEncoder().encode(l).length).toBeLessThanOrEqual(75);
   });
 });

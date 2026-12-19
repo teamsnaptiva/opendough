@@ -194,7 +194,7 @@ export function diffConfigs(recipe: CatalogRecipe, a: RecipeConfig, b: RecipeCon
     const lb = ob.get(id);
     const pctA = la?.pct ?? null;
     const pctB = lb?.pct ?? null;
-    const deltaPct = pctA !== null && pctB !== null ? pctB - pctA : pctB ?? (pctA !== null ? -pctA : null);
+    const deltaPct = pctA !== null && pctB !== null ? pctB - pctA : (pctB ?? (pctA !== null ? -pctA : null));
     if (deltaPct !== null && Math.abs(deltaPct) > EPS) ratioChanged = true;
     const gA = la?.grams ?? null;
     const gB = lb?.grams ?? null;
@@ -211,7 +211,7 @@ export function diffConfigs(recipe: CatalogRecipe, a: RecipeConfig, b: RecipeCon
       section: 'dough',
       gramsA: gA,
       gramsB: gB,
-      deltaGrams: gA !== null && gB !== null ? gB - gA : gB ?? (gA !== null ? -gA : null),
+      deltaGrams: gA !== null && gB !== null ? gB - gA : (gB ?? (gA !== null ? -gA : null)),
       pctA,
       pctB,
       deltaPct,
@@ -258,7 +258,6 @@ export function diffConfigs(recipe: CatalogRecipe, a: RecipeConfig, b: RecipeCon
   if (a.process === 'coldFerment' || b.process === 'coldFerment') cmp('coldHours', a.coldHours, b.coldHours);
   if (a.process === 'noKnead' || b.process === 'noKnead') cmp('noKneadYeastPct', a.noKneadYeastPct, b.noKneadYeastPct);
   cmp('pan', a.pan, b.pan);
-  const scaleChanged =
-    a.scale.count !== b.scale.count || Math.abs(scale.flourA - scale.flourB) > EPS || a.scale.mode !== b.scale.mode;
+  const scaleChanged = a.scale.count !== b.scale.count || Math.abs(scale.flourA - scale.flourB) > EPS || a.scale.mode !== b.scale.mode;
   return { scale, scaleChanged, ratioChanged, rows, methods };
 }

@@ -81,12 +81,42 @@ export function BakeDetailPage() {
       <section className="card stack-sm">
         <h2>{t.compare.timing}</h2>
         <ul className="clean small">
-          {bake.ovenName && <li><strong>{t.bakes.oven}: </strong>{bake.ovenName}</li>}
-          {bake.ovenTempC !== null && <li><strong>{t.bakes.ovenTemp}: </strong>{formatNumber(bake.ovenTempC, lang)}</li>}
-          {bake.bakeMinutes !== null && <li><strong>{t.bakes.bakeMinutes}: </strong>{formatNumber(bake.bakeMinutes, lang)}</li>}
-          {bake.totalMinutes !== null && <li><strong>{t.bakes.totalMinutes}: </strong>{formatNumber(bake.totalMinutes, lang)}</li>}
-          {bake.roomTempC !== null && <li><strong>{t.bakes.roomTemp}: </strong>{formatNumber(bake.roomTempC, lang)}</li>}
-          {bake.flourName && <li><strong>{t.bakes.flour}: </strong>{bake.flourName}</li>}
+          {bake.ovenName && (
+            <li>
+              <strong>{t.bakes.oven}: </strong>
+              {bake.ovenName}
+            </li>
+          )}
+          {bake.ovenTempC !== null && (
+            <li>
+              <strong>{t.bakes.ovenTemp}: </strong>
+              {formatNumber(bake.ovenTempC, lang)}
+            </li>
+          )}
+          {bake.bakeMinutes !== null && (
+            <li>
+              <strong>{t.bakes.bakeMinutes}: </strong>
+              {formatNumber(bake.bakeMinutes, lang)}
+            </li>
+          )}
+          {bake.totalMinutes !== null && (
+            <li>
+              <strong>{t.bakes.totalMinutes}: </strong>
+              {formatNumber(bake.totalMinutes, lang)}
+            </li>
+          )}
+          {bake.roomTempC !== null && (
+            <li>
+              <strong>{t.bakes.roomTemp}: </strong>
+              {formatNumber(bake.roomTempC, lang)}
+            </li>
+          )}
+          {bake.flourName && (
+            <li>
+              <strong>{t.bakes.flour}: </strong>
+              {bake.flourName}
+            </li>
+          )}
           <li>
             <strong>{t.compare.method}: </strong>
             {BUILD_LABELS[bake.config.build][lang]} · {PROCESS_LABELS[bake.config.process][lang]}
@@ -107,15 +137,23 @@ export function BakeDetailPage() {
             <thead>
               <tr>
                 <th scope="col">{t.recipe.ingredient}</th>
-                <th scope="col" className="r">{t.recipe.percent}</th>
-                <th scope="col" className="r">{t.bakes.planned}</th>
-                <th scope="col" className="r">{t.bakes.used}</th>
+                <th scope="col" className="r">
+                  {t.recipe.percent}
+                </th>
+                <th scope="col" className="r">
+                  {t.bakes.planned}
+                </th>
+                <th scope="col" className="r">
+                  {t.bakes.used}
+                </th>
               </tr>
             </thead>
             <tbody>
               {bake.planned.map((l) => (
                 <tr key={l.id}>
-                  <th scope="row" style={{ fontWeight: 560 }}>{l.name[lang]}</th>
+                  <th scope="row" style={{ fontWeight: 560 }}>
+                    {l.name[lang]}
+                  </th>
                   <td className="r">{pct(l.id) !== undefined && l.id !== 'yeast' ? formatPercent(pct(l.id)!, lang, 2) : ''}</td>
                   <td className="r">{formatGrams(l.grams, lang)}</td>
                   <td className="r strong">{formatGrams(bake.actual[l.id] ?? l.grams, lang)}</td>
@@ -146,8 +184,18 @@ export function BakeDetailPage() {
                 <strong>{p.label}</strong>
                 <span className="chip">{p.score === null ? t.bakes.notRated : `${p.score}/10`}</span>
               </div>
-              {p.toppings && <p className="small"><strong>{t.bakes.toppings}: </strong>{p.toppings}</p>}
-              {p.tasteNote && <p className="small"><strong>{t.bakes.taste}: </strong>{p.tasteNote}</p>}
+              {p.toppings && (
+                <p className="small">
+                  <strong>{t.bakes.toppings}: </strong>
+                  {p.toppings}
+                </p>
+              )}
+              {p.tasteNote && (
+                <p className="small">
+                  <strong>{t.bakes.taste}: </strong>
+                  {p.tasteNote}
+                </p>
+              )}
             </div>
           ))}
         </section>

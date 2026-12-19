@@ -29,7 +29,11 @@ const SUMMARIES: Summary[] = CATALOG.map((r) => {
 type Hyd = 'any' | 'low' | 'mid' | 'high';
 
 function norm(s: string): string {
-  return s.toLocaleLowerCase('tr-TR').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  return s
+    .toLocaleLowerCase('tr-TR')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/ı/g, 'i');
 }
 
 export function CatalogPage() {
@@ -132,10 +136,7 @@ export function CatalogPage() {
             label={t.catalog.maxTime}
             value={String(maxH)}
             onChange={(v) => set('maxh', v)}
-            options={[
-              { value: '0', label: t.catalog.anyTime },
-              ...[3, 6, 12, 24].map((h) => ({ value: String(h), label: t.catalog.upTo(h) })),
-            ]}
+            options={[{ value: '0', label: t.catalog.anyTime }, ...[3, 6, 12, 24].map((h) => ({ value: String(h), label: t.catalog.upTo(h) }))]}
           />
           <SelectField<Hyd>
             label={t.catalog.hydration}

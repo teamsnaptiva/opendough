@@ -112,10 +112,14 @@ export function Layout({ children }: { children: ReactNode }) {
   }, [loc.pathname]);
   return (
     <div className="app">
-      <a className="skip-link" href="#main" onClick={(e) => {
-        e.preventDefault();
-        document.getElementById('main')?.focus();
-      }}>
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
         {t.app.skip}
       </a>
       <header className="topbar">

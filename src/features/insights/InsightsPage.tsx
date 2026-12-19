@@ -37,9 +37,17 @@ export function InsightsPage() {
           label={t.insights.style}
           value={style}
           onChange={setStyle}
-          options={[{ value: '', label: t.bakes.filterAll }, ...CATALOG.filter((r) => codes.includes(r.code)).map((r) => ({ value: r.code, label: `${r.code} · ${r.name[lang]}` }))]}
+          options={[
+            { value: '', label: t.bakes.filterAll },
+            ...CATALOG.filter((r) => codes.includes(r.code)).map((r) => ({ value: r.code, label: `${r.code} · ${r.name[lang]}` })),
+          ]}
         />
-        <SelectField<ScoreKey> label={t.insights.score} value={key} onChange={setKey} options={SCORE_KEYS.map((k) => ({ value: k, label: t.bakes.scoreKeys[k] }))} />
+        <SelectField<ScoreKey>
+          label={t.insights.score}
+          value={key}
+          onChange={setKey}
+          options={SCORE_KEYS.map((k) => ({ value: k, label: t.bakes.scoreKeys[k] }))}
+        />
       </section>
       {series.length === 0 ? (
         <Empty icon="chart">{t.insights.empty}</Empty>
@@ -47,7 +55,9 @@ export function InsightsPage() {
         <>
           <section className="card stack-sm" aria-labelledby="ins-time">
             <div className="row-between">
-              <h2 id="ins-time">{t.insights.overTime} · {scoreLabel}</h2>
+              <h2 id="ins-time">
+                {t.insights.overTime} · {scoreLabel}
+              </h2>
               <span className="chip">{t.common.sampleSize(series.length)}</span>
             </div>
             <LineChart points={series} label={t.insights.chartLabel(`${t.insights.overTime}, ${scoreLabel}`, series.length)} />
@@ -59,7 +69,9 @@ export function InsightsPage() {
                     <tr>
                       <th scope="col">{t.common.date}</th>
                       <th scope="col">{t.insights.style}</th>
-                      <th scope="col" className="r">{scoreLabel}</th>
+                      <th scope="col" className="r">
+                        {scoreLabel}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -76,8 +88,16 @@ export function InsightsPage() {
             </Disclosure>
           </section>
           <section className="card stack-sm" aria-labelledby="ins-style">
-            <h2 id="ins-style">{t.insights.byStyle} · {scoreLabel}</h2>
-            <BarChart rows={byStyle} label={t.insights.chartLabel(t.insights.byStyle, byStyle.reduce((s, r) => s + r.n, 0))} />
+            <h2 id="ins-style">
+              {t.insights.byStyle} · {scoreLabel}
+            </h2>
+            <BarChart
+              rows={byStyle}
+              label={t.insights.chartLabel(
+                t.insights.byStyle,
+                byStyle.reduce((s, r) => s + r.n, 0),
+              )}
+            />
             <Disclosure title={t.insights.showTable}>
               <TableWrap>
                 <table className="table">
@@ -85,9 +105,15 @@ export function InsightsPage() {
                   <thead>
                     <tr>
                       <th scope="col">{t.insights.style}</th>
-                      <th scope="col" className="r">{t.insights.mean}</th>
-                      <th scope="col" className="r">{t.insights.rated}</th>
-                      <th scope="col" className="r">{t.insights.bakes}</th>
+                      <th scope="col" className="r">
+                        {t.insights.mean}
+                      </th>
+                      <th scope="col" className="r">
+                        {t.insights.rated}
+                      </th>
+                      <th scope="col" className="r">
+                        {t.insights.bakes}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -107,7 +133,9 @@ export function InsightsPage() {
           {scatter.length > 0 && (
             <section className="card stack-sm" aria-labelledby="ins-hyd">
               <div className="row-between">
-                <h2 id="ins-hyd">{t.insights.hydrationVs} · {scoreLabel}</h2>
+                <h2 id="ins-hyd">
+                  {t.insights.hydrationVs} · {scoreLabel}
+                </h2>
                 <span className="chip">{t.common.sampleSize(scatter.length)}</span>
               </div>
               <ScatterChart points={scatter} xLabel={t.insights.hydration} label={t.insights.chartLabel(t.insights.hydrationVs, scatter.length)} />
@@ -117,8 +145,12 @@ export function InsightsPage() {
                     <caption className="sr-only">{t.insights.hydrationVs}</caption>
                     <thead>
                       <tr>
-                        <th scope="col" className="r">{t.insights.hydration}</th>
-                        <th scope="col" className="r">{scoreLabel}</th>
+                        <th scope="col" className="r">
+                          {t.insights.hydration}
+                        </th>
+                        <th scope="col" className="r">
+                          {scoreLabel}
+                        </th>
                       </tr>
                     </thead>
                     <tbody>

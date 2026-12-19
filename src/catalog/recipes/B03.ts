@@ -19,12 +19,7 @@ export const B03: CatalogRecipe = {
     'Ekmeklik un. Yüksek suyu ve uzun fermantasyonu taşıyacak güçlü bir un gerekir.',
     'Bread flour. A strong flour is needed to carry the high water and long fermentation.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 76, N.water),
-    ing('salt', 'salt', 2, N.salt),
-    ing('yeast', 'yeast', 0.4, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 76, N.water), ing('salt', 'salt', 2, N.salt), ing('yeast', 'yeast', 0.4, N.yeast)],
   yeastType: 'instant',
   sections: [],
   temperatures: { doughC: { min: 24, max: 26 }, roomC: { min: 21, max: 25 }, bakeC: { min: 230, max: 240 } },
@@ -131,20 +126,12 @@ export const B03: CatalogRecipe = {
       [20, 25],
       t('Buharla pişir', 'Bake with steam'),
       t(
-        'Önceden ısıtılmış taş üzerinde 230–240 °C\'de pişir. İlk 10 dakika buhar ver (fırının altındaki tepsiye sıcak su dök); sonra buharı boşaltıp kabuk koyulaşana kadar 10–15 dakika daha pişir.',
+        "Önceden ısıtılmış taş üzerinde 230–240 °C'de pişir. İlk 10 dakika buhar ver (fırının altındaki tepsiye sıcak su dök); sonra buharı boşaltıp kabuk koyulaşana kadar 10–15 dakika daha pişir.",
         'Bake on a preheated stone at 230–240 °C. Give steam for the first 10 minutes (pour hot water into a tray at the bottom of the oven), then vent the steam and bake 10–15 minutes more until the crust darkens.',
       ),
       { perRound: true, cue: t('Kabuk ince, altın kahve; altına vurunca boş ses.', 'Thin, golden-brown crust; sounds hollow underneath.') },
     ),
-    step(
-      'cool',
-      'cool',
-      'passive',
-      30,
-      t('Soğut', 'Cool'),
-      t('Somunları tel ızgarada soğut.', 'Cool the loaves on a rack.'),
-      { perRound: true },
-    ),
+    step('cool', 'cool', 'passive', 30, t('Soğut', 'Cool'), t('Somunları tel ızgarada soğut.', 'Cool the loaves on a rack.'), { perRound: true }),
   ],
   cues: [
     t('Biga kullanıma hazır olduğunda hacmi artmış ve içi lifli.', 'When ready, the biga has grown and is stringy inside.'),
@@ -156,13 +143,16 @@ export const B03: CatalogRecipe = {
     t('Pizza taşı ve buhar için metal tepsi', 'Baking stone and a metal tray for steam'),
   ],
   bakeNotes: t(
-    'King Arthur Baking\'in profesyonel ciabatta formülü buharla pişirme kullanır. Fırın sıcaklığı ve buhar süresi uygulamanın ev uyarlamasıdır.',
-    'King Arthur Baking\'s professional ciabatta formula bakes with steam. The oven temperature and steam timing are the app\'s home adaptation.',
+    "King Arthur Baking'in profesyonel ciabatta formülü buharla pişirme kullanır. Fırın sıcaklığı ve buhar süresi uygulamanın ev uyarlamasıdır.",
+    "King Arthur Baking's professional ciabatta formula bakes with steam. The oven temperature and steam timing are the app's home adaptation.",
   ),
   troubleshooting: [
     {
       problem: t('Hamur yayılıp düzleşiyor', 'Dough spreads flat'),
-      fix: t('Toplu fermantasyonda bir katlama daha ekle ve bölerken hamuru söndürme.', 'Add another fold during bulk and avoid deflating the dough when dividing.'),
+      fix: t(
+        'Toplu fermantasyonda bir katlama daha ekle ve bölerken hamuru söndürme.',
+        'Add another fold during bulk and avoid deflating the dough when dividing.',
+      ),
     },
     {
       problem: t('Gözenekler küçük', 'Small, tight crumb'),
@@ -196,7 +186,7 @@ export const B03: CatalogRecipe = {
       'King Arthur Baking',
       'recipe',
       t(
-        'Profesyonel formül: genel hidrasyon %76; unun %30\'u %60 hidrasyonlu ve %0,1 mayalı bigada, oda sıcaklığında yaklaşık 16 saat; buharla pişirme.',
+        "Profesyonel formül: genel hidrasyon %76; unun %30'u %60 hidrasyonlu ve %0,1 mayalı bigada, oda sıcaklığında yaklaşık 16 saat; buharla pişirme.",
         'Professional formula: 76 % overall hydration; 30 % of the flour in a 60 % hydration biga with 0.1 % yeast, about 16 h at room temperature; baked with steam.',
       ),
     ),
@@ -210,8 +200,8 @@ export const B03: CatalogRecipe = {
     S.kaPreferment,
   ],
   adaptation: t(
-    'Genel hidrasyon ve biga King Arthur Baking\'in profesyonel ciabatta formülüne dayanır. Tuz oranı, son hamur mayası, katlama planı ve pişirme sıcaklığı uygulamanın ev uyarlamasıdır.',
-    'The overall hydration and the biga follow King Arthur Baking\'s professional ciabatta formula. The salt level, final-dough yeast, fold schedule and baking temperature are the app\'s home adaptation.',
+    "Genel hidrasyon ve biga King Arthur Baking'in profesyonel ciabatta formülüne dayanır. Tuz oranı, son hamur mayası, katlama planı ve pişirme sıcaklığı uygulamanın ev uyarlamasıdır.",
+    "The overall hydration and the biga follow King Arthur Baking's professional ciabatta formula. The salt level, final-dough yeast, fold schedule and baking temperature are the app's home adaptation.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

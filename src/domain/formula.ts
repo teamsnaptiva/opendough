@@ -12,9 +12,7 @@ export interface PctIngredient {
   pct: number;
 }
 
-export type ScaleInput =
-  | { mode: 'target'; count: number; pieceWeight: number }
-  | { mode: 'flour'; count: number; flourGrams: number };
+export type ScaleInput = { mode: 'target'; count: number; pieceWeight: number } | { mode: 'flour'; count: number; flourGrams: number };
 
 export interface ScaledIngredient extends PctIngredient {
   grams: number;
@@ -118,7 +116,5 @@ export interface SectionItem {
 }
 
 export function scaleSection(items: SectionItem[], count: number, sizeFactor: number): SectionItem[] {
-  return items
-    .filter((i) => i.grams > 0)
-    .map((i) => ({ id: i.id, grams: i.grams * count * sizeFactor }));
+  return items.filter((i) => i.grams > 0).map((i) => ({ id: i.id, grams: i.grams * count * sizeFactor }));
 }

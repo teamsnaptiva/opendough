@@ -139,8 +139,7 @@ export function computePreferment(
   if (build === 'partialBiga' && (p.flourPct < LIMITS.partialBigaFlourPct.min || p.flourPct > LIMITS.partialBigaFlourPct.max)) {
     errors.push('partialBigaRange');
   }
-  if ((build === 'fullBiga' || build === 'partialBiga') &&
-    (p.hydrationPct < LIMITS.bigaHydrationPct.min || p.hydrationPct > LIMITS.bigaHydrationPct.max)) {
+  if ((build === 'fullBiga' || build === 'partialBiga') && (p.hydrationPct < LIMITS.bigaHydrationPct.min || p.hydrationPct > LIMITS.bigaHydrationPct.max)) {
     errors.push('bigaHydrationRange');
   }
   if (build === 'poolish') {

@@ -1501,8 +1501,8 @@ a.list-row:hover {
 /* ---------------- charts ---------------- */
 
 .chart {
-  width: 100%;
-  height: auto;
+  display: block;
+  max-width: 100%;
   overflow: visible;
 }
 .chart .axis {
@@ -1515,7 +1515,7 @@ a.list-row:hover {
 }
 .chart text {
   fill: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-family: var(--font);
 }
 .chart .series {

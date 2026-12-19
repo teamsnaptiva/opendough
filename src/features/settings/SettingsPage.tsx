@@ -3,7 +3,17 @@ import { useNavigate } from 'react-router';
 import { useApp } from '../../app/AppContext';
 import { Button, Check, Dialog, Notice, PageHead, Segmented, SelectField, useFeedback } from '../../components/ui';
 import { getRecipe } from '../../catalog';
-import { parseBackup, planImport, previewImport, STORE_NAMES, type Backup, type Conflict, type ImportPreview, type Resolution, type StoreName } from '../../domain/backup';
+import {
+  parseBackup,
+  planImport,
+  previewImport,
+  STORE_NAMES,
+  type Backup,
+  type Conflict,
+  type ImportPreview,
+  type Resolution,
+  type StoreName,
+} from '../../domain/backup';
 import { parseRecipeMarkdown } from '../../domain/markdown';
 import type { Lang } from '../../domain/numbers';
 import type { ThemePref } from '../../domain/settings';
@@ -171,7 +181,9 @@ export function SettingsPage() {
         <p>{t.settings.dataLead}</p>
         <Notice kind="warn">{t.settings.risk}</Notice>
         <p className="small">
-          {info && info.usage !== null && info.quota !== null ? t.settings.usage(formatBytes(info.usage, lang), formatBytes(info.quota, lang)) : t.settings.usageUnknown}
+          {info && info.usage !== null && info.quota !== null
+            ? t.settings.usage(formatBytes(info.usage, lang), formatBytes(info.quota, lang))
+            : t.settings.usageUnknown}
         </p>
         {info?.persisted === true && <Notice kind="ok">{t.settings.persisted}</Notice>}
         {info?.persisted === false && (
@@ -204,14 +216,32 @@ export function SettingsPage() {
             <Button icon="upload" onClick={() => jsonRef.current?.click()}>
               {t.settings.importJson}
             </Button>
-            <input ref={jsonRef} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" data-testid="import-json" onChange={(e) => void onJson(e.target.files?.[0])} />
+            <input
+              ref={jsonRef}
+              type="file"
+              accept="application/json,.json"
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+              data-testid="import-json"
+              onChange={(e) => void onJson(e.target.files?.[0])}
+            />
           </div>
           <div className="stack-sm">
             <Button icon="file" onClick={() => mdRef.current?.click()}>
               {t.settings.importMd}
             </Button>
             <p className="tiny muted">{t.settings.importMdHelp}</p>
-            <input ref={mdRef} type="file" accept=".md,text/markdown,text/plain" className="sr-only" tabIndex={-1} aria-hidden="true" data-testid="import-md" onChange={(e) => void onMd(e.target.files?.[0])} />
+            <input
+              ref={mdRef}
+              type="file"
+              accept=".md,text/markdown,text/plain"
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+              data-testid="import-md"
+              onChange={(e) => void onMd(e.target.files?.[0])}
+            />
           </div>
         </div>
         <p className="small muted">{t.settings.offline}</p>
@@ -308,7 +338,9 @@ export function SettingsPage() {
                 </ul>
               </div>
             )}
-            {(preview.hasSettings || preview.hasSession) && <Check label={t.settings.includeSettings} checked={includeSettings} onChange={setIncludeSettings} />}
+            {(preview.hasSettings || preview.hasSession) && (
+              <Check label={t.settings.includeSettings} checked={includeSettings} onChange={setIncludeSettings} />
+            )}
           </>
         )}
       </Dialog>

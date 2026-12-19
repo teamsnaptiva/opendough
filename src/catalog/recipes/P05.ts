@@ -116,7 +116,7 @@ export const P05: CatalogRecipe = {
       [12, 25],
       t('Pişir', 'Bake'),
       t(
-        'Önceden 260 °C\'ye ısıtılmış fırının alt rafında pişir. Peynir kenarda koyu kahverengi bir kabuk oluşturunca çıkar ve pizzayı hemen bir spatulayla tepsiden ayır.',
+        "Önceden 260 °C'ye ısıtılmış fırının alt rafında pişir. Peynir kenarda koyu kahverengi bir kabuk oluşturunca çıkar ve pizzayı hemen bir spatulayla tepsiden ayır.",
         'Bake on the lowest rack of an oven preheated to 260 °C. Take it out once the cheese has formed a dark brown crust at the edges and lift the pizza out of the pan with a spatula straight away.',
       ),
       {
@@ -135,13 +135,16 @@ export const P05: CatalogRecipe = {
     t('Spatula veya hamur kazıyıcı', 'Spatula or dough scraper'),
   ],
   bakeNotes: t(
-    'America\'s Test Kitchen 260 °C\'de (500 °F) yaklaşık 15 dakika, King Arthur ön pişirme dahil toplam 22–26 dakika verir. Koyu metal tepsi kenar kabuğunu hızlandırır.',
-    'America\'s Test Kitchen bakes at 260 °C (500 °F) for about 15 minutes; King Arthur gives 22–26 minutes in total including a par-bake. A dark metal pan speeds up the cheese crust.',
+    "America's Test Kitchen 260 °C'de (500 °F) yaklaşık 15 dakika, King Arthur ön pişirme dahil toplam 22–26 dakika verir. Koyu metal tepsi kenar kabuğunu hızlandırır.",
+    "America's Test Kitchen bakes at 260 °C (500 °F) for about 15 minutes; King Arthur gives 22–26 minutes in total including a par-bake. A dark metal pan speeds up the cheese crust.",
   ),
   troubleshooting: [
     {
       problem: t('Hamur tepsiye yapışıyor', 'Dough sticks to the pan'),
-      fix: t('Tepsiyi daha bol yağla ve pişince bekletmeden spatulayla kenarları ayır.', 'Oil the pan more generously and free the edges with a spatula as soon as it comes out.'),
+      fix: t(
+        'Tepsiyi daha bol yağla ve pişince bekletmeden spatulayla kenarları ayır.',
+        'Oil the pan more generously and free the edges with a spatula as soon as it comes out.',
+      ),
     },
     {
       problem: t('Kenarda peynir kabuğu oluşmuyor', 'No cheese crust at the edges'),
@@ -149,7 +152,10 @@ export const P05: CatalogRecipe = {
     },
     {
       problem: t('İç kısım hamur kalıyor', 'Centre stays doughy'),
-      fix: t('Sosu azalt ve pişirmeyi birkaç dakika uzat; tepsi yükünü (g/cm²) düşür.', 'Use less sauce and bake a few minutes longer; lower the pan load (g/cm²).'),
+      fix: t(
+        'Sosu azalt ve pişirmeyi birkaç dakika uzat; tepsi yükünü (g/cm²) düşür.',
+        'Use less sauce and bake a few minutes longer; lower the pan load (g/cm²).',
+      ),
     },
   ],
   methods: {
@@ -180,21 +186,27 @@ export const P05: CatalogRecipe = {
       'Detroit-Style Pizza',
       "America's Test Kitchen",
       'recipe',
-      t('Peynir tepsi kenarına kadar, üstte üç şerit sos; 260 °C\'de yaklaşık 15 dakika.', 'Cheese to the pan edges and three strips of sauce on top; about 15 minutes at 260 °C.'),
+      t(
+        "Peynir tepsi kenarına kadar, üstte üç şerit sos; 260 °C'de yaklaşık 15 dakika.",
+        'Cheese to the pan edges and three strips of sauce on top; about 15 minutes at 260 °C.',
+      ),
     ),
     src(
       'https://en.wikipedia.org/wiki/Detroit-style_pizza',
       'Detroit-style pizza',
       'Wikipedia',
       'recipe',
-      t('Mavi çelik tepsiler, kenara kadar brick peyniri ve karamelize kenar, üstte "yarış şeridi" sos.', 'Blue-steel trays, brick cheese to the edges for a caramelised frico, sauce on top in "racing stripes".'),
+      t(
+        'Mavi çelik tepsiler, kenara kadar brick peyniri ve karamelize kenar, üstte "yarış şeridi" sos.',
+        'Blue-steel trays, brick cheese to the edges for a caramelised frico, sauce on top in "racing stripes".',
+      ),
     ),
     S.kaNoKnead,
     S.pmqLehmann,
   ],
   adaptation: t(
-    'Ev uyarlamasıdır. %75 su, %4 yağ ve 23 × 33 cm tepsi King Arthur ve America\'s Test Kitchen tariflerine dayanır; sıkça anılan 25 × 35 cm tepsi incelenen kaynaklarda doğrulanmadı. Tepsi yükü (0,6 g/cm²) hiçbir kaynakta verilmiyor, uygulamanın varsayımıdır ve düzenlenebilir. Yoğurmasız seçenekteki %0,1 maya King Arthur\'ın yoğurmasız ekmeğindeki oranı (600 g una 1/4 çay kaşığı) izler.',
-    'A home adaptation. The 75 % water, 4 % oil and 23 × 33 cm pan come from the King Arthur and America\'s Test Kitchen recipes; the often-quoted 10 × 14 in pan was not confirmed in the sources reviewed. The pan load (0.6 g/cm²) is not stated by any source; it is an app assumption and can be edited. The 0.1 % yeast in the no-knead option follows King Arthur\'s no-knead bread (1/4 tsp per 600 g flour).',
+    "Ev uyarlamasıdır. %75 su, %4 yağ ve 23 × 33 cm tepsi King Arthur ve America's Test Kitchen tariflerine dayanır; sıkça anılan 25 × 35 cm tepsi incelenen kaynaklarda doğrulanmadı. Tepsi yükü (0,6 g/cm²) hiçbir kaynakta verilmiyor, uygulamanın varsayımıdır ve düzenlenebilir. Yoğurmasız seçenekteki %0,1 maya King Arthur'ın yoğurmasız ekmeğindeki oranı (600 g una 1/4 çay kaşığı) izler.",
+    "A home adaptation. The 75 % water, 4 % oil and 23 × 33 cm pan come from the King Arthur and America's Test Kitchen recipes; the often-quoted 10 × 14 in pan was not confirmed in the sources reviewed. The pan load (0.6 g/cm²) is not stated by any source; it is an app assumption and can be edited. The 0.1 % yeast in the no-knead option follows King Arthur's no-knead bread (1/4 tsp per 600 g flour).",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

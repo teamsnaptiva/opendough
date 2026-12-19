@@ -227,7 +227,11 @@ export function BakeModePage() {
             {state === 'overdue' ? '+' : ''}
             {formatCountdown(ms)}
           </p>
-          {state === 'overdue' && <p className="small strong" style={{ color: 'var(--danger)' }}>{t.bake.overdueBy(formatCountdown(ms))}</p>}
+          {state === 'overdue' && (
+            <p className="small strong" style={{ color: 'var(--danger)' }}>
+              {t.bake.overdueBy(formatCountdown(ms))}
+            </p>
+          )}
         </div>
         <div className="progress" aria-hidden="true">
           <div style={{ width: `${pct}%` }} />
@@ -249,7 +253,12 @@ export function BakeModePage() {
             </Button>
           )}
           {state !== 'waiting' && (
-            <Button variant={state === 'overdue' ? 'primary' : 'secondary'} icon="check" className={state === 'overdue' ? 'wide' : undefined} onClick={() => void apply(finishStep)}>
+            <Button
+              variant={state === 'overdue' ? 'primary' : 'secondary'}
+              icon="check"
+              className={state === 'overdue' ? 'wide' : undefined}
+              onClick={() => void apply(finishStep)}
+            >
               {state === 'running' ? t.bake.finishEarly : t.bake.finish}
             </Button>
           )}
@@ -258,7 +267,13 @@ export function BakeModePage() {
               {t.bake.finish}
             </Button>
           )}
-          <Button size="sm" variant="ghost" icon="minus" disabled={st.plannedMinutes < 5} onClick={() => void apply((s, n) => adjustPlanned(s, st.plannedMinutes - 5, n))}>
+          <Button
+            size="sm"
+            variant="ghost"
+            icon="minus"
+            disabled={st.plannedMinutes < 5}
+            onClick={() => void apply((s, n) => adjustPlanned(s, st.plannedMinutes - 5, n))}
+          >
             {t.bake.minus5}
           </Button>
           <Button size="sm" variant="ghost" icon="plus" onClick={() => void apply((s, n) => adjustPlanned(s, st.plannedMinutes + 5, n))}>

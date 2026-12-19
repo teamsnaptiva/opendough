@@ -25,12 +25,7 @@ export const T05: CatalogRecipe = {
     'Ekmeklik un. Çok ince açılıp yırtılmaması için esnek bir hamur gerekir.',
     'Bread flour. The dough must be supple enough to roll very thin without tearing.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 58, N.water),
-    ing('salt', 'salt', 1.5, N.salt),
-    ing('yeast', 'yeast', 0.2, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 58, N.water), ing('salt', 'salt', 1.5, N.salt), ing('yeast', 'yeast', 0.2, N.yeast)],
   yeastType: 'instant',
   gi: {
     name: 'Antep Lahmacunu / Gaziantep Lahmacunu',
@@ -48,7 +43,7 @@ export const T05: CatalogRecipe = {
           id: 'mince',
           name: t('Kuzu-dana karışık kıyma', 'Mixed lamb and beef mince'),
           gramsPerPiece: 50,
-          note: t('Antep tescili: harcın %35–40\'ı kuzu eti', 'Antep registration: 35–40 % of the topping is lamb'),
+          note: t("Antep tescili: harcın %35–40'ı kuzu eti", 'Antep registration: 35–40 % of the topping is lamb'),
         },
         { id: 'onion', name: t('Kuru soğan', 'Onion'), gramsPerPiece: 15 },
         { id: 'tomato', name: t('Domates', 'Tomato'), gramsPerPiece: 15 },
@@ -71,15 +66,9 @@ export const T05: CatalogRecipe = {
       t('Kaba {adds} koy ve kuru un kalmayana kadar karıştır.', 'Put {adds} in a bowl and mix until no dry flour remains.'),
       { adds: [{ ing: 'water' }, { ing: 'leaven' }, { ing: 'salt' }, { ing: 'flour' }], cue: t('Kuru un yok.', 'No dry flour.') },
     ),
-    step(
-      'knead',
-      'knead',
-      'active',
-      10,
-      t('Yoğur', 'Knead'),
-      t('Hamuru pürüzsüz ve esnek olana kadar yoğur.', 'Knead until the dough is smooth and supple.'),
-      { cue: t('Gerdirince ince bir zar oluşturuyor.', 'Stretches into a thin membrane.') },
-    ),
+    step('knead', 'knead', 'active', 10, t('Yoğur', 'Knead'), t('Hamuru pürüzsüz ve esnek olana kadar yoğur.', 'Knead until the dough is smooth and supple.'), {
+      cue: t('Gerdirince ince bir zar oluşturuyor.', 'Stretches into a thin membrane.'),
+    }),
     step(
       'bulk',
       'bulk',
@@ -134,7 +123,7 @@ export const T05: CatalogRecipe = {
       2,
       t('Kâğıt inceliğinde aç', 'Roll paper thin'),
       t(
-        'Bezeyi oklavayla en fazla 3 mm kalınlıkta, yaklaşık 34 × 21 cm\'lik bir ovale aç.',
+        "Bezeyi oklavayla en fazla 3 mm kalınlıkta, yaklaşık 34 × 21 cm'lik bir ovale aç.",
         'Roll the ball with a rolling pin into an oval of about 34 × 21 cm, no more than 3 mm thick.',
       ),
       { perRound: true, cue: t('Hamur ışığı geçirecek kadar ince ve eşit.', 'Thin enough to let light through, and even.') },
@@ -187,13 +176,16 @@ export const T05: CatalogRecipe = {
     t('Pide küreği veya ince tepsi', 'Peel or thin tray'),
   ],
   bakeNotes: t(
-    'Antep tescilinde lahmacun 300–350 °C\'de 3–4 dakikada pişer. Ev fırınında 250 °C\'de, fırın tabanında 7–10 dakika (yemek.com). Her durumda et katmanının tamamen pişmesi esastır.',
+    "Antep tescilinde lahmacun 300–350 °C'de 3–4 dakikada pişer. Ev fırınında 250 °C'de, fırın tabanında 7–10 dakika (yemek.com). Her durumda et katmanının tamamen pişmesi esastır.",
     'In the Antep registration lahmacun bakes in 3–4 minutes at 300–350 °C. In a home oven, 7–10 minutes at 250 °C on the oven floor (yemek.com). Either way the meat layer must be cooked through.',
   ),
   troubleshooting: [
     {
       problem: t('Lahmacun kuruyup kırılıyor', 'Lahmacun dries out and cracks'),
-      fix: t('Fırını daha sıcak çalıştır ve süreyi kısalt; düşük ısıda uzun pişirme tabanı kurutur.', 'Run the oven hotter for less time; a long bake at low heat dries the base.'),
+      fix: t(
+        'Fırını daha sıcak çalıştır ve süreyi kısalt; düşük ısıda uzun pişirme tabanı kurutur.',
+        'Run the oven hotter for less time; a long bake at low heat dries the base.',
+      ),
     },
     {
       problem: t('Ortası ıslak kalıyor', 'Centre stays wet'),
@@ -223,7 +215,7 @@ export const T05: CatalogRecipe = {
       'Türk Patent ve Marka Kurumu',
       'registry',
       t(
-        'Antep tescili: taban en fazla 3 mm; 50–55 g hamur ve 90–100 g çiğ harç; 20–22 × 34–36 cm oval; harcın %35–40\'ı kuzu; 300–350 °C\'de 3–4 dk.',
+        "Antep tescili: taban en fazla 3 mm; 50–55 g hamur ve 90–100 g çiğ harç; 20–22 × 34–36 cm oval; harcın %35–40'ı kuzu; 300–350 °C'de 3–4 dk.",
         'Antep registration: base at most 3 mm; 50–55 g dough and 90–100 g raw topping; 20–22 × 34–36 cm oval; 35–40 % lamb in the topping; 3–4 min at 300–350 °C.',
       ),
     ),
@@ -249,14 +241,14 @@ export const T05: CatalogRecipe = {
       'Evde Taş Fırın Lezzetinde: Lahmacun',
       'Yemek.com',
       'recipe',
-      t('Ev fırınında 250 °C\'de fırın tabanında 7–10 dakika pişirme.', 'Home bake at 250 °C on the oven floor for 7–10 minutes.'),
+      t("Ev fırınında 250 °C'de fırın tabanında 7–10 dakika pişirme.", 'Home bake at 250 °C on the oven floor for 7–10 minutes.'),
     ),
     S.vaSafety,
     S.whoFiveKeys,
   ],
   adaptation: t(
     'Parça ağırlığı, harç miktarı, biçim ve incelik Antep Lahmacunu tescilinden (No. 236) alındı. Tescil belgesindeki hamur miktarları baskı hatası gibi göründüğü için oran olarak kullanılmadı; %58 su, %1,5 tuz ve %0,2 instant maya ev mutfağı için uygulamanın varsayımıdır. Urfa tescili (No. 353) mayasız hamur tanımlar; maya oranını sıfıra çekebilirsin. Bu tarif tescilli ürün değil, ev uyarlamasıdır.',
-    'Piece weight, topping amount, shape and thinness come from the Antep Lahmacunu registration (No. 236). The dough quantities printed in that document look like typos, so they are not used as ratios; 58 % water, 1.5 % salt and 0.2 % instant yeast are the app\'s assumptions for a home kitchen. The Urfa registration (No. 353) describes an unleavened dough; you can set the yeast to zero. This is a home adaptation, not the registered product.',
+    "Piece weight, topping amount, shape and thinness come from the Antep Lahmacunu registration (No. 236). The dough quantities printed in that document look like typos, so they are not used as ratios; 58 % water, 1.5 % salt and 0.2 % instant yeast are the app's assumptions for a home kitchen. The Urfa registration (No. 353) describes an unleavened dough; you can set the yeast to zero. This is a home adaptation, not the registered product.",
   ),
   safety: [RAW_MEAT_NOTE, RAW_DOUGH_NOTE],
   kitchenTested: false,

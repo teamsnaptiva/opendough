@@ -408,14 +408,7 @@ export function Segmented<T extends string>({
       <div className={`segmented${block ? ' block' : ''}`}>
         {options.map((o) => (
           <label key={o.value} title={o.title}>
-            <input
-              type="radio"
-              name={name}
-              value={o.value}
-              checked={value === o.value}
-              disabled={o.disabled}
-              onChange={() => onChange(o.value)}
-            />
+            <input type="radio" name={name} value={o.value} checked={value === o.value} disabled={o.disabled} onChange={() => onChange(o.value)} />
             {o.label}
           </label>
         ))}

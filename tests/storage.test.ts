@@ -9,16 +9,7 @@ import { en } from '../src/i18n/en';
 import { tr } from '../src/i18n/tr';
 import { DB_NAME, getDB, resetDBConnection } from '../src/storage/db';
 import { applyImport, existingIds, exportBackup } from '../src/storage/backup';
-import {
-  deleteRecipe,
-  getSession,
-  isQuotaError,
-  listRecipes,
-  listVersions,
-  saveRecipeWithVersion,
-  saveSession,
-  StorageError,
-} from '../src/storage/repo';
+import { deleteRecipe, getSession, isQuotaError, listRecipes, listVersions, saveRecipeWithVersion, saveSession, StorageError } from '../src/storage/repo';
 import { createSession } from '../src/features/recipe/session';
 
 beforeEach(async () => {
@@ -85,7 +76,15 @@ describe('[R-BACKUP-02] export, import and atomic failure', () => {
     const parsed = parseBackup(text);
     if (!parsed.ok) throw new Error('parse');
     const ex = await existingIds();
-    await applyImport(planImport(parsed.backup, ex, () => 'keep', () => 'x', true));
+    await applyImport(
+      planImport(
+        parsed.backup,
+        ex,
+        () => 'keep',
+        () => 'x',
+        true,
+      ),
+    );
     const again = await exportBackup();
     expect(again.data.recipes).toEqual(b.data.recipes);
     expect(again.data.versions).toEqual(b.data.versions);
@@ -100,10 +99,20 @@ describe('[R-BACKUP-02] export, import and atomic failure', () => {
       schemaVersion: 1,
       appVersion: '1.0.0',
       exportedAt: new Date().toISOString(),
-      data: { ...before.data, recipes: [{ ...before.data.recipes[0]!, id: 'r2', name: 'New' }], versions: [{ ...before.data.versions[0]!, id: 'v2', recipeId: 'r2' }] },
+      data: {
+        ...before.data,
+        recipes: [{ ...before.data.recipes[0]!, id: 'r2', name: 'New' }],
+        versions: [{ ...before.data.versions[0]!, id: 'v2', recipeId: 'r2' }],
+      },
     };
     const ex = await existingIds();
-    const plan = planImport(bad, ex, () => 'replace', () => 'y', false);
+    const plan = planImport(
+      bad,
+      ex,
+      () => 'replace',
+      () => 'y',
+      false,
+    );
     // a record without a key makes the transaction fail part-way through
     plan.puts.flours.push({ notAKey: true });
     await expect(applyImport(plan)).rejects.toBeInstanceOf(StorageError);

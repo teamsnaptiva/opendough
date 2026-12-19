@@ -139,10 +139,22 @@ export function checkIntegrity(d: BackupData): string[] {
       seen.add(i);
     }
   };
-  dup('recipes', d.recipes.map((r) => r.id));
-  dup('versions', d.versions.map((v) => v.id));
-  dup('bakes', d.bakes.map((b) => b.id));
-  dup('photos', d.photos.map((p) => p.id));
+  dup(
+    'recipes',
+    d.recipes.map((r) => r.id),
+  );
+  dup(
+    'versions',
+    d.versions.map((v) => v.id),
+  );
+  dup(
+    'bakes',
+    d.bakes.map((b) => b.id),
+  );
+  dup(
+    'photos',
+    d.photos.map((p) => p.id),
+  );
   for (const r of d.recipes) if (!versionIds.has(r.currentVersionId)) issues.push(`recipe ${r.id}: missing current version`);
   for (const v of d.versions) {
     if (!recipeIds.has(v.recipeId)) issues.push(`version ${v.id}: unknown recipe`);
@@ -257,7 +269,7 @@ export function planImport(
       ...v,
       id: nid,
       recipeId: recipeIdMap.get(v.recipeId)!,
-      parentId: v.parentId ? versionIdMap.get(v.parentId) ?? v.parentId : null,
+      parentId: v.parentId ? (versionIdMap.get(v.parentId) ?? v.parentId) : null,
     });
   }
   for (const r of b.data.recipes) {
@@ -285,12 +297,17 @@ export function planImport(
       puts[store].push({ ...rec, id: d === 'duplicate' ? newId() : x.id });
     }
   };
-  simple('bakes', b.data.bakes, (x) => x.recipeName, (x) => ({
-    ...x,
-    recipeId: x.recipeId ? recipeIdMap.get(x.recipeId) ?? x.recipeId : null,
-    versionId: x.versionId ? versionIdMap.get(x.versionId) ?? x.versionId : null,
-    photoIds: x.photoIds.map((p) => photoIdMap.get(p) ?? p),
-  }));
+  simple(
+    'bakes',
+    b.data.bakes,
+    (x) => x.recipeName,
+    (x) => ({
+      ...x,
+      recipeId: x.recipeId ? (recipeIdMap.get(x.recipeId) ?? x.recipeId) : null,
+      versionId: x.versionId ? (versionIdMap.get(x.versionId) ?? x.versionId) : null,
+      photoIds: x.photoIds.map((p) => photoIdMap.get(p) ?? p),
+    }),
+  );
   simple('experiments', b.data.experiments, (x) => x.title);
   simple('flours', b.data.flours, (x) => `${x.brand} ${x.name}`);
   simple('prices', b.data.prices, (x) => x.label);

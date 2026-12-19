@@ -33,11 +33,7 @@ export const B02: CatalogRecipe = {
     'Ekmeklik un. Uzun fermantasyonu taşıyacak güçlü bir un uygundur; istersen bir kısmını tam buğday unuyla değiştirip suyu artırabilirsin.',
     'Bread flour. A strong flour carries the long fermentation; you can swap part of it for whole wheat and raise the water.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 72, N.water),
-    ing('salt', 'salt', 1.8, N.salt),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 72, N.water), ing('salt', 'salt', 1.8, N.salt)],
   yeastType: 'none',
   sections: [],
   temperatures: {
@@ -103,7 +99,7 @@ export const B02: CatalogRecipe = {
       [120, 180],
       t('Toplu fermantasyonu tamamla', 'Finish the bulk fermentation'),
       t(
-        'Kabı kapat ve hamuru yaklaşık 25–26 °C\'de bekletmeye devam et. Süre sıcaklığa göre değişir; hamuru takip et.',
+        "Kabı kapat ve hamuru yaklaşık 25–26 °C'de bekletmeye devam et. Süre sıcaklığa göre değişir; hamuru takip et.",
         'Cover the bowl and keep the dough at about 25–26 °C. The time depends on temperature; watch the dough.',
       ),
       {
@@ -143,10 +139,7 @@ export const B02: CatalogRecipe = {
       'passive',
       [960, 960],
       t('Soğuk son mayalanma', 'Cold final proof'),
-      t(
-        'Sepeti kapat ve buzdolabında yaklaşık 3 °C\'de 16 saat beklet.',
-        'Cover the basket and leave it in the fridge at about 3 °C for 16 hours.',
-      ),
+      t("Sepeti kapat ve buzdolabında yaklaşık 3 °C'de 16 saat beklet.", 'Cover the basket and leave it in the fridge at about 3 °C for 16 hours.'),
       { cue: t('Hafifçe kabarmış; bastırınca iz yavaşça geri geliyor.', 'Slightly risen; a fingertip dent springs back slowly.') },
     ),
     step(
@@ -168,7 +161,7 @@ export const B02: CatalogRecipe = {
       [40, 45],
       t('Kapaklı tencerede pişir', 'Bake in a covered pot'),
       t(
-        'Önceden fırında ısıtılmış kapaklı tencereye al. 250 °C\'de 20 dakika kapaklı, ardından kapağı açıp 230 °C\'de 20–25 dakika koyu kahve renk alana kadar pişir.',
+        "Önceden fırında ısıtılmış kapaklı tencereye al. 250 °C'de 20 dakika kapaklı, ardından kapağı açıp 230 °C'de 20–25 dakika koyu kahve renk alana kadar pişir.",
         'Lower it into the preheated covered pot. Bake for 20 minutes at 250 °C with the lid on, then uncover and bake at 230 °C for 20–25 minutes until deep brown.',
       ),
       { perRound: true, cue: t('Kabuk koyu kahve, kesik açılmış; altına vurunca boş ses.', 'Deep brown crust, open score; sounds hollow underneath.') },
@@ -179,7 +172,10 @@ export const B02: CatalogRecipe = {
       'passive',
       60,
       t('Soğut', 'Cool'),
-      t('Ekmeği tel ızgarada en az 1 saat soğut; içi soğurken pişmeye devam eder.', 'Cool the loaf on a rack for at least an hour; the crumb is still setting.'),
+      t(
+        'Ekmeği tel ızgarada en az 1 saat soğut; içi soğurken pişmeye devam eder.',
+        'Cool the loaf on a rack for at least an hour; the crumb is still setting.',
+      ),
       { perRound: true },
     ),
   ],
@@ -195,12 +191,15 @@ export const B02: CatalogRecipe = {
   ],
   bakeNotes: t(
     'Pişirme sıcaklıkları ve kapaklı tencere süresi uygulamanın uyarlamasıdır. The Perfect Loaf hedef hamur sıcaklığını 78 °F (yaklaşık 25,5 °C) ve son mayalanmayı 38 °F (yaklaşık 3 °C) buzdolabında 16 saat olarak verir.',
-    'The baking temperatures and covered-pot times are the app\'s adaptation. The Perfect Loaf gives a target dough temperature of 78 °F (about 25.5 °C) and a 16-hour cold proof at 38 °F (about 3 °C).',
+    "The baking temperatures and covered-pot times are the app's adaptation. The Perfect Loaf gives a target dough temperature of 78 °F (about 25.5 °C) and a 16-hour cold proof at 38 °F (about 3 °C).",
   ),
   troubleshooting: [
     {
       problem: t('Ekmek yayıldı, kabarmadı', 'Loaf spread and did not rise'),
-      fix: t('Toplu fermantasyon yetersiz veya fazla olabilir; levainin zirvede olduğundan emin ol ve hamuru takip et.', 'Bulk may have been too short or too long; make sure the levain is at its peak and watch the dough.'),
+      fix: t(
+        'Toplu fermantasyon yetersiz veya fazla olabilir; levainin zirvede olduğundan emin ol ve hamuru takip et.',
+        'Bulk may have been too short or too long; make sure the levain is at its peak and watch the dough.',
+      ),
     },
     {
       problem: t('İçi yoğun ve nemli', 'Dense, gummy crumb'),
@@ -208,7 +207,10 @@ export const B02: CatalogRecipe = {
     },
     {
       problem: t('Kesik açılmıyor', 'Score does not open'),
-      fix: t('Daha gergin şekillendir, kesiği daha kararlı at ve ilk 20 dakika kapağı kapalı tut.', 'Shape tighter, score more decisively and keep the lid on for the first 20 minutes.'),
+      fix: t(
+        'Daha gergin şekillendir, kesiği daha kararlı at ve ilk 20 dakika kapağı kapalı tut.',
+        'Shape tighter, score more decisively and keep the lid on for the first 20 minutes.',
+      ),
     },
   ],
   methods: {
@@ -239,7 +241,7 @@ export const B02: CatalogRecipe = {
       'The Perfect Loaf',
       'recipe',
       t(
-        '%72 hidrasyon, %1,8 tuz; 1:2:2 beslenen %100 hidrasyonlu levain, ön mayalanan un %7,5; hedef hamur 78 °F; 38 °F\'de 16 saat soğuk son mayalanma.',
+        "%72 hidrasyon, %1,8 tuz; 1:2:2 beslenen %100 hidrasyonlu levain, ön mayalanan un %7,5; hedef hamur 78 °F; 38 °F'de 16 saat soğuk son mayalanma.",
         '72 % hydration, 1.8 % salt; a 1:2:2 levain at 100 % hydration with 7.5 % pre-fermented flour; target dough 78 °F; 16-hour cold proof at 38 °F.',
       ),
     ),
@@ -248,8 +250,8 @@ export const B02: CatalogRecipe = {
     S.kaPreferment,
   ],
   adaptation: t(
-    'Oranlar ve levain The Perfect Loaf\'un başlangıç ekşi maya tarifine dayanır: ön mayalanan un %7,5 ve %100 hidrasyon, unun %15\'i kadar levain demektir. Katlama sayısı ve aralıkları, kapaklı tencere sıcaklıkları ve süreleri uygulamanın ev uyarlamasıdır.',
-    'The ratios and levain follow The Perfect Loaf\'s beginner\'s sourdough: 7.5 % pre-fermented flour at 100 % hydration means a levain of 15 % of the flour. The number and spacing of folds and the covered-pot temperatures and times are the app\'s home adaptation.',
+    "Oranlar ve levain The Perfect Loaf'un başlangıç ekşi maya tarifine dayanır: ön mayalanan un %7,5 ve %100 hidrasyon, unun %15'i kadar levain demektir. Katlama sayısı ve aralıkları, kapaklı tencere sıcaklıkları ve süreleri uygulamanın ev uyarlamasıdır.",
+    "The ratios and levain follow The Perfect Loaf's beginner's sourdough: 7.5 % pre-fermented flour at 100 % hydration means a levain of 15 % of the flour. The number and spacing of folds and the covered-pot temperatures and times are the app's home adaptation.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

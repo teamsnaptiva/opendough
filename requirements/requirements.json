@@ -246,7 +246,7 @@
   },
   {
    "id": "REQ-19",
-   "text": "Preferment flour and water subtracted from final amounts; denominator is total flour; yeast conversion assumptions stated; sourdough feed ratio and hydration; negative water and contradictions rejected",
+   "text": "Preferment flour and water subtracted from final amounts; denominator is total flour; yeast conversion assumptions stated; sourdough feed ratio and hydration; negative water and contradictions rejected; sourced yeast guide applied only on request",
    "files": [
     "src/domain/preferments.ts",
     "src/domain/yeast.ts"
@@ -254,19 +254,25 @@
    "tests": [
     "R-GATE-2",
     "R-METHOD-REJECT",
-    "R-YEAST-01"
+    "R-YEAST-01",
+    "R-YEAST-02",
+    "R-YEAST-03"
    ]
   },
   {
    "id": "REQ-20",
-   "text": "Planning: start now or back from serving time; active, waiting and total time; parallel preheat; date change, delay, oven capacity and last round; earliest feasible window; visible assumptions",
+   "text": "Planning: start now or back from serving time; active, waiting and total time; parallel preheat; date change, delay, oven capacity and last round; earliest feasible window; visible assumptions; room temperature adjusts fermentation times with a stated, sourced assumption; calendar (.ics) export with reminders",
    "files": [
     "src/domain/schedule.ts",
     "src/features/recipe/plan.tsx"
    ],
    "tests": [
     "R-PLAN-02",
-    "R-PLAN-03"
+    "R-PLAN-03",
+    "R-PLAN-04",
+    "R-PLAN-05",
+    "R-PLAN-06",
+    "R-PLAN-07"
    ]
   },
   {

@@ -1,0 +1,10 @@
+dist
+dev-dist
+coverage
+reports
+playwright-report
+test-results
+public
+docs/ACCEPTANCE.md
+project.md
+package-lock.json

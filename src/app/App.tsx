@@ -55,29 +55,29 @@ function Shell() {
       <FirstRun />
       <Layout>
         <ErrorBoundary lang={lang} resetKey={loc.pathname}>
-        <Suspense fallback={<Loading />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/recipes" element={<CatalogPage />} />
-            <Route path="/recipes/:code" element={<CatalogRecipePage />} />
-            <Route path="/my" element={<MyRecipesPage />} />
-            <Route path="/my/:id" element={<SavedRecipePage />} />
-            <Route path="/my/:id/diff" element={<DiffPage />} />
-            <Route path="/bake" element={<BakeModePage />} />
-            <Route path="/bakes" element={<BakesPage />} />
-            <Route path="/bakes/new" element={<BakeFormPage />} />
-            <Route path="/bakes/compare" element={<ComparePage />} />
-            <Route path="/bakes/:id" element={<BakeDetailPage />} />
-            <Route path="/bakes/:id/edit" element={<BakeFormPage />} />
-            <Route path="/experiments" element={<ExperimentsPage />} />
-            <Route path="/insights" element={<InsightsPage />} />
-            <Route path="/pantry" element={<PantryPage />} />
-            <Route path="/ovens" element={<OvensPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="/more" element={<MorePage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </Suspense>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/recipes" element={<CatalogPage />} />
+              <Route path="/recipes/:code" element={<CatalogRecipePage />} />
+              <Route path="/my" element={<MyRecipesPage />} />
+              <Route path="/my/:id" element={<SavedRecipePage />} />
+              <Route path="/my/:id/diff" element={<DiffPage />} />
+              <Route path="/bake" element={<BakeModePage />} />
+              <Route path="/bakes" element={<BakesPage />} />
+              <Route path="/bakes/new" element={<BakeFormPage />} />
+              <Route path="/bakes/compare" element={<ComparePage />} />
+              <Route path="/bakes/:id" element={<BakeDetailPage />} />
+              <Route path="/bakes/:id/edit" element={<BakeFormPage />} />
+              <Route path="/experiments" element={<ExperimentsPage />} />
+              <Route path="/insights" element={<InsightsPage />} />
+              <Route path="/pantry" element={<PantryPage />} />
+              <Route path="/ovens" element={<OvensPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
+              <Route path="/more" element={<MorePage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </ErrorBoundary>
       </Layout>
     </FeedbackProvider>

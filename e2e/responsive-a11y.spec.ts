@@ -66,14 +66,15 @@ test('[R-UI-02] keyboard: skip link, tabs with arrow keys and visible focus', as
   const outline = await page.getByRole('tab', { name: 'Plan' }).evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).not.toBe('none');
   // all interactive controls have an accessible name
-  const unnamed = await page.evaluate(() =>
-    [...document.querySelectorAll('button, a[href], input, select, textarea')]
-      .filter((el) => (el as HTMLElement).offsetParent !== null)
-      .filter((el) => {
-        const e = el as HTMLElement;
-        const label = e.getAttribute('aria-label') || e.textContent?.trim() || (e.id && document.querySelector(`label[for="${e.id}"]`)?.textContent?.trim());
-        return !label && !e.closest('label');
-      }).length,
+  const unnamed = await page.evaluate(
+    () =>
+      [...document.querySelectorAll('button, a[href], input, select, textarea')]
+        .filter((el) => (el as HTMLElement).offsetParent !== null)
+        .filter((el) => {
+          const e = el as HTMLElement;
+          const label = e.getAttribute('aria-label') || e.textContent?.trim() || (e.id && document.querySelector(`label[for="${e.id}"]`)?.textContent?.trim());
+          return !label && !e.closest('label');
+        }).length,
   );
   expect(unnamed).toBe(0);
 });
@@ -82,10 +83,11 @@ test('[R-UI-03] touch targets are at least 44px on mobile', async ({ page }) => 
   await page.setViewportSize({ width: 390, height: 844 });
   await boot(page);
   await page.goto('#/recipes/P11');
-  const small = await page.evaluate(() =>
-    [...document.querySelectorAll('.btn:not(.btn-sm), .bottomnav a, .step-btn, .input, .select')]
-      .map((el) => el.getBoundingClientRect())
-      .filter((r) => r.width > 0 && r.height > 0 && r.height < 43.5).length,
+  const small = await page.evaluate(
+    () =>
+      [...document.querySelectorAll('.btn:not(.btn-sm), .bottomnav a, .step-btn, .input, .select')]
+        .map((el) => el.getBoundingClientRect())
+        .filter((r) => r.width > 0 && r.height > 0 && r.height < 43.5).length,
   );
   expect(small).toBe(0);
 });

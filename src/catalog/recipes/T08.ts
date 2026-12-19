@@ -83,10 +83,7 @@ export const T08: CatalogRecipe = {
       'active',
       8,
       t('Susamı kavur', 'Toast the sesame'),
-      t(
-        'Hamur dinlenirken {adds} hafifçe kavur ve geniş bir tabağa yay.',
-        'While the dough rests, lightly toast {adds} and spread it on a wide plate.',
-      ),
+      t('Hamur dinlenirken {adds} hafifçe kavur ve geniş bir tabağa yay.', 'While the dough rests, lightly toast {adds} and spread it on a wide plate.'),
       {
         during: 'bench1',
         adds: [{ ing: 'topping:sesame' }],
@@ -99,10 +96,7 @@ export const T08: CatalogRecipe = {
       'active',
       3,
       t('Pekmez banyosunu hazırla', 'Prepare the molasses dip'),
-      t(
-        'Geniş bir kapta {adds} karıştır ve ılık tut (yaklaşık 45–50 °C).',
-        'Stir {adds} together in a wide bowl and keep it warm (about 45–50 °C).',
-      ),
+      t('Geniş bir kapta {adds} karıştır ve ılık tut (yaklaşık 45–50 °C).', 'Stir {adds} together in a wide bowl and keep it warm (about 45–50 °C).'),
       { during: 'bench2', adds: [{ ing: 'topping:pekmez' }, { ing: 'topping:dipwater' }] },
     ),
     step(
@@ -135,7 +129,7 @@ export const T08: CatalogRecipe = {
       'passive',
       [15, 20],
       t('Kısa mayalanma', 'Short proof'),
-      t('Simitleri yağlı kağıt serili tepsiye diz ve kısa süre dinlendir.', 'Arrange the rings on a lined tray and let them rest briefly.'),
+      t('Simitleri yağlı kâğıt serili tepsiye diz ve kısa süre dinlendir.', 'Arrange the rings on a lined tray and let them rest briefly.'),
       { cue: t('Halkalar hafifçe kabarmış.', 'Rings slightly puffed.') },
     ),
     step(
@@ -145,7 +139,7 @@ export const T08: CatalogRecipe = {
       [10, 30],
       t('Pişir', 'Bake'),
       t(
-        'Ev fırınında 250 °C\'de 10 dakika pişir, sonra 200 °C\'ye düşürüp yaklaşık 20 dakika daha pişir. Fırının daha yüksek ısısı varsa tescildeki gibi 250–270 °C\'de 10–12 dakika yeterlidir.',
+        "Ev fırınında 250 °C'de 10 dakika pişir, sonra 200 °C'ye düşürüp yaklaşık 20 dakika daha pişir. Fırının daha yüksek ısısı varsa tescildeki gibi 250–270 °C'de 10–12 dakika yeterlidir.",
         'In a home oven bake for 10 minutes at 250 °C, then lower to 200 °C for about 20 minutes more. If your oven runs hotter, 10–12 minutes at 250–270 °C, as in the registration, is enough.',
       ),
       { perRound: true, cue: t('Koyu kızıl kahve renkli, çıtır kabuk.', 'Deep reddish-brown, crisp crust.') },
@@ -156,18 +150,21 @@ export const T08: CatalogRecipe = {
     t('Pişen simit hafif ve çıtır, içi yumuşak.', 'The baked simit is light and crisp outside, soft inside.'),
   ],
   equipment: [
-    t('Geniş tepsi ve yağlı kağıt', 'Large baking tray and baking paper'),
+    t('Geniş tepsi ve yağlı kâğıt', 'Large baking tray and baking paper'),
     t('Pekmez banyosu için geniş kap', 'Wide bowl for the molasses dip'),
     t('Susam için tava ve geniş tabak', 'Pan and a wide plate for the sesame'),
   ],
   bakeNotes: t(
-    'Ankara Simidi tescilinde (No. 235) simit 250–270 °C\'de 10–12 dakika pişer; pekmez 50–60 Bx yoğunluğunda, 45–50 °C\'de kullanılır ve susam 175–200 °C\'de kavrulur. Ev fırını için yemek.com 250 °C\'de 10 dakika, ardından 200 °C\'de 20 dakika önerir.',
+    "Ankara Simidi tescilinde (No. 235) simit 250–270 °C'de 10–12 dakika pişer; pekmez 50–60 Bx yoğunluğunda, 45–50 °C'de kullanılır ve susam 175–200 °C'de kavrulur. Ev fırını için yemek.com 250 °C'de 10 dakika, ardından 200 °C'de 20 dakika önerir.",
     'In the Ankara Simidi registration (No. 235) simit bakes at 250–270 °C for 10–12 minutes; the molasses is used at 50–60 Bx and 45–50 °C, and the sesame is toasted at 175–200 °C. For a home oven yemek.com suggests 10 minutes at 250 °C, then 20 minutes at 200 °C.',
   ),
   troubleshooting: [
     {
       problem: t('Susam tutmuyor', 'Sesame will not stick'),
-      fix: t('Halkalar pekmeze yeterince batırılmamış veya fazla süzülmüş; susama hemen bula.', 'The rings were not dipped long enough or drained too long; coat them right away.'),
+      fix: t(
+        'Halkalar pekmeze yeterince batırılmamış veya fazla süzülmüş; susama hemen bula.',
+        'The rings were not dipped long enough or drained too long; coat them right away.',
+      ),
     },
     {
       problem: t('Halka pişerken açılıyor', 'Ring opens while baking'),
@@ -197,7 +194,7 @@ export const T08: CatalogRecipe = {
       'Türk Patent ve Marka Kurumu',
       'registry',
       t(
-        'Su %50–52, yağ yok, halka başına 100–120 g hamur; 50–60 Bx pekmez 45–50 °C; halka başına yaklaşık 10 g kavrulmuş susam; 250–270 °C\'de 10–12 dk.',
+        "Su %50–52, yağ yok, halka başına 100–120 g hamur; 50–60 Bx pekmez 45–50 °C; halka başına yaklaşık 10 g kavrulmuş susam; 250–270 °C'de 10–12 dk.",
         'Water 50–52 %, no fat, 100–120 g dough per ring; molasses at 50–60 Bx and 45–50 °C; about 10 g toasted sesame per ring; 10–12 min at 250–270 °C.',
       ),
     ),
@@ -206,7 +203,10 @@ export const T08: CatalogRecipe = {
       'Ankara Simidi | Coğrafi İşaretler',
       'Türk Patent ve Marka Kurumu',
       'registry',
-      t('Ankara Simidi tescil kaydı (No. 235, 05.12.2017, Ankara Ticaret Odası).', 'Ankara Simidi registration record (No. 235, 5 Dec 2017, Ankara Chamber of Commerce).'),
+      t(
+        'Ankara Simidi tescil kaydı (No. 235, 05.12.2017, Ankara Ticaret Odası).',
+        'Ankara Simidi registration record (No. 235, 5 Dec 2017, Ankara Chamber of Commerce).',
+      ),
     ),
     src(
       'https://kureansiklopedi.com/tr/detay/ankara-simidi-63d29',
@@ -220,7 +220,10 @@ export const T08: CatalogRecipe = {
       'Çıtır Çıtır: Ankara Simidi',
       'Yemek.com',
       'recipe',
-      t('Ev usulü burgu ve ev fırını pişirmesi: 250 °C 10 dk, sonra 200 °C 20 dk.', 'Home twist method and home-oven bake: 10 min at 250 °C, then 20 min at 200 °C.'),
+      t(
+        'Ev usulü burgu ve ev fırını pişirmesi: 250 °C 10 dk, sonra 200 °C 20 dk.',
+        'Home twist method and home-oven bake: 10 min at 250 °C, then 20 min at 200 °C.',
+      ),
     ),
   ],
   gi: {
@@ -231,8 +234,8 @@ export const T08: CatalogRecipe = {
     url: 'https://ci.turkpatent.gov.tr/cografi-isaretler/detay/38133',
   },
   adaptation: t(
-    'Ankara Simidi tescilinden (No. 235) uyarlanmış ev tarifidir: su, tuz, maya ve parça ağırlığı tescile dayanır. Tescil düz bir fitilin halkaya birleştirilmesini tanımlar; ikiye katlayıp burma yöntemi yemek.com\'un ev tarifinden alınmıştır. Halka çapı uygulamanın varsayımıdır. Bu tarif tescilli ürünün kendisi değildir.',
-    'A home recipe adapted from the Ankara Simidi registration (No. 235): water, salt, yeast and piece weight follow the registration. The registration describes a straight rope joined into a ring; the fold-and-twist method comes from yemek.com\'s home recipe. The ring diameter is the app\'s assumption. This recipe is not the registered product itself.',
+    "Ankara Simidi tescilinden (No. 235) uyarlanmış ev tarifidir: su, tuz, maya ve parça ağırlığı tescile dayanır. Tescil düz bir fitilin halkaya birleştirilmesini tanımlar; ikiye katlayıp burma yöntemi yemek.com'un ev tarifinden alınmıştır. Halka çapı uygulamanın varsayımıdır. Bu tarif tescilli ürünün kendisi değildir.",
+    "A home recipe adapted from the Ankara Simidi registration (No. 235): water, salt, yeast and piece weight follow the registration. The registration describes a straight rope joined into a ring; the fold-and-twist method comes from yemek.com's home recipe. The ring diameter is the app's assumption. This recipe is not the registered product itself.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

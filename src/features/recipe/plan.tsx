@@ -8,6 +8,9 @@ import { computeCost, type CostLine, type Flour, type PriceEntry } from '../../d
 import { formatGrams, formatNumber, RULES } from '../../domain/numbers';
 import { checkFit, suggestCount, type OvenProfile } from '../../domain/ovens';
 import { atOffset, buildTimeline, planBackward, type MinMax } from '../../domain/schedule';
+import { buildIcs, type IcsEvent } from '../../lib/ics';
+import { downloadText, safeFilename } from '../../lib/download';
+import { referenceRoomC, ROOM_LIMITS, speedFactor, TEMP_RULE_SOURCE } from '../../domain/fermentation';
 import type { CatalogRecipe, RecipeConfig } from '../../domain/types';
 import { FRICTION_C, waterTemperatureC, waterTemperatureWarning } from '../../domain/yeast';
 import { formatClock, formatDurationRange, formatMoney, formatWhen, fromLocalInput, toLocalInput } from '../../lib/format';
@@ -41,7 +44,7 @@ export function useOvens() {
 }
 
 export function PlanCard({ recipe, cfg, comp, ovenId, setOvenId }: PlanProps) {
-  const { t, lang } = useApp();
+  const { t, lang, settings } = useApp();
   const now = useNow(30_000);
   const { data: ovens } = useOvens();
   const oven = ovens?.find((o) => o.id === ovenId) ?? null;
@@ -52,8 +55,7 @@ export function PlanCard({ recipe, cfg, comp, ovenId, setOvenId }: PlanProps) {
   );
   const [serveAt, setServeAt] = useState<number>(() => defaultServe(Date.now(), tl.total[1]));
   const status = mode === 'serve' ? planBackward(tl.total, new Date(serveAt), new Date(now)) : null;
-  const start =
-    status === null || status.kind !== 'ok' ? now : status.earliestStart.getTime();
+  const start = status === null || status.kind !== 'ok' ? now : status.earliestStart.getTime();
   const when = (m: MinMax) => {
     const a = atOffset(new Date(start), m[0]).getTime();
     const b = atOffset(new Date(start), m[1]).getTime();
@@ -92,7 +94,10 @@ export function PlanCard({ recipe, cfg, comp, ovenId, setOvenId }: PlanProps) {
         )}
         <OvenSelect ovens={ovens ?? []} ovenId={ovenId} setOvenId={setOvenId} />
       </div>
-      {status?.kind === 'ok' && <Notice kind="ok">{t.recipe.startWindow(formatWhen(status.earliestStart, lang, now), formatWhen(status.latestStart, lang, now))}</Notice>}
+      <RoomControl recipe={recipe} />
+      {status?.kind === 'ok' && (
+        <Notice kind="ok">{t.recipe.startWindow(formatWhen(status.earliestStart, lang, now), formatWhen(status.latestStart, lang, now))}</Notice>
+      )}
       {status?.kind === 'tight' && <Notice kind="warn">{t.recipe.tight}</Notice>}
       {status?.kind === 'impossible' && (
         <Notice kind="danger">
@@ -121,22 +126,51 @@ export function PlanCard({ recipe, cfg, comp, ovenId, setOvenId }: PlanProps) {
       <p className="small muted">
         {t.recipe.rounds(tl.rounds)} · {t.recipe.capacity(oven?.capacity ?? 1)}
       </p>
-      {tl.preheat && (
-        <Notice icon="flame">{tl.preheat.clipped ? t.recipe.preheatClipped : t.recipe.preheatAt(when(tl.preheat.start))}</Notice>
-      )}
+      {tl.preheat && <Notice icon="flame">{tl.preheat.clipped ? t.recipe.preheatClipped : t.recipe.preheatAt(when(tl.preheat.start))}</Notice>}
+      <div className="stack-sm">
+        <Button
+          size="sm"
+          icon="clock"
+          onClick={() => {
+            const events: IcsEvent[] = tl.entries.map((e, i) => ({
+              uid: `${recipe.code}-${start}-${i}@opendough`,
+              title: `${recipe.name[lang]}: ${e.step.title[lang]}${e.round !== null && tl.rounds > 1 ? ` (${t.recipe.roundLabel(e.round)})` : ''}`,
+              description: e.step.text[lang],
+              start: atOffset(new Date(start), e.start[0]),
+              end: atOffset(new Date(start), e.end[0]),
+              alarmMinutes: 0,
+            }));
+            if (tl.preheat) {
+              events.push({
+                uid: `${recipe.code}-${start}-preheat@opendough`,
+                title: `${recipe.name[lang]}: ${t.recipe.preheat}`,
+                description: t.recipe.preheat,
+                start: atOffset(new Date(start), tl.preheat.start[0]),
+                end: atOffset(new Date(start), tl.prep[0]),
+                alarmMinutes: 0,
+              });
+            }
+            downloadText(`${safeFilename(recipe.name[lang])}-plan.ics`, buildIcs(recipe.name[lang], events), 'text/calendar');
+          }}
+        >
+          {t.recipe.exportIcs}
+        </Button>
+        <p className="tiny muted">{t.recipe.icsHelp}</p>
+      </div>
       <div className="stack-sm">
         <h3>{t.recipe.timeline}</h3>
         <ol className="timeline">
           {tl.entries.map((e, i) => (
             <li key={`${e.step.id}-${e.round ?? 0}-${i}`} className={e.step.kind}>
-              <span className="when">
-                {when(e.start)}
-              </span>
+              <span className="when">{when(e.start)}</span>
               <span className="what">
                 <strong>{e.step.title[lang]}</strong>
                 {e.round !== null && tl.rounds > 1 ? ` · ${t.recipe.roundLabel(e.round)}` : ''}
                 {e.parallel ? ` · ${t.recipe.parallel}` : ''}
-                <span className="muted small"> · {range(e.step.minutes, lang)} {t.common.minutes}</span>
+                <span className="muted small">
+                  {' '}
+                  · {range(e.step.minutes, lang)} {t.common.minutes}
+                </span>
               </span>
             </li>
           ))}
@@ -145,7 +179,7 @@ export function PlanCard({ recipe, cfg, comp, ovenId, setOvenId }: PlanProps) {
       <div className="stack-sm">
         <h3>{t.recipe.assumptions}</h3>
         <ul className="bullets small">
-          <li>{t.recipe.assumeRoom(roomRange)}</li>
+          <li>{t.recipe.assumeRoom(settings.roomC !== null ? formatNumber(settings.roomC, lang, 1) : roomRange)}</li>
           <li>{t.recipe.assumeDough(`${formatNumber(recipe.temperatures.doughC.min, lang)}–${formatNumber(recipe.temperatures.doughC.max, lang)}`)}</li>
           <li>{t.recipe.assumeBake(`${formatNumber(recipe.temperatures.bakeC.min, lang)}–${formatNumber(recipe.temperatures.bakeC.max, lang)}`)}</li>
           {cfg.process === 'coldFerment' && recipe.methods.cold && (
@@ -154,6 +188,36 @@ export function PlanCard({ recipe, cfg, comp, ovenId, setOvenId }: PlanProps) {
         </ul>
       </div>
     </section>
+  );
+}
+
+function RoomControl({ recipe }: { recipe: CatalogRecipe }) {
+  const { t, lang, settings, update } = useApp();
+  const refC = referenceRoomC(recipe.temperatures.roomC);
+  const roomC = settings.roomC ?? refC;
+  const f = speedFactor(roomC, refC);
+  return (
+    <div className="card tint flat stack-sm">
+      <div className="grid-2">
+        <NumberField
+          label={t.recipe.roomTempInput}
+          value={roomC}
+          rule={{ min: ROOM_LIMITS.min, max: ROOM_LIMITS.max }}
+          step={1}
+          stepper
+          onCommit={(v) => void update({ roomC: v })}
+        />
+      </div>
+      <p className="small" aria-live="polite">
+        {Math.abs(f - 1) < 0.005 ? t.recipe.roomReference(formatNumber(refC, lang, 1)) : t.recipe.roomAdjusted(formatNumber(f, lang, 2))}
+      </p>
+      <p className="tiny muted">
+        {t.recipe.roomRule}{' '}
+        <a href={TEMP_RULE_SOURCE.url} target="_blank" rel="noopener noreferrer">
+          {t.recipe.roomRuleSource}: {TEMP_RULE_SOURCE.publisher}
+        </a>
+      </p>
+    </div>
   );
 }
 
@@ -188,7 +252,7 @@ export function FitCard({ recipe, cfg, setCfg, comp, ovenId, setOvenId }: PlanPr
   const oven = ovens?.find((o) => o.id === ovenId) ?? null;
   const d = comp.dough;
   const sliceText =
-    recipe.slices && d && (recipe.shape.kind === 'round')
+    recipe.slices && d && recipe.shape.kind === 'round'
       ? (() => {
           const dia = recipe.shape.diameterCm * Math.sqrt(d.perPiece / recipe.defaultPieceWeight);
           return t.recipe.slices(recipe.slices, formatNumber((Math.PI * dia) / recipe.slices, lang, 1));
@@ -246,7 +310,12 @@ export function FitCard({ recipe, cfg, setCfg, comp, ovenId, setOvenId }: PlanPr
             </Notice>
           )}
           {fit.tempBelowRecipe && (
-            <Notice kind="warn">{t.recipe.fitTemp(formatNumber(oven!.maxTempC, lang), `${formatNumber(recipe.temperatures.bakeC.min, lang)}–${formatNumber(recipe.temperatures.bakeC.max, lang)}`)}</Notice>
+            <Notice kind="warn">
+              {t.recipe.fitTemp(
+                formatNumber(oven!.maxTempC, lang),
+                `${formatNumber(recipe.temperatures.bakeC.min, lang)}–${formatNumber(recipe.temperatures.bakeC.max, lang)}`,
+              )}
+            </Notice>
           )}
           {fit.ovenTypeMismatch && <Notice kind="warn">{t.recipe.fitType}</Notice>}
         </div>
@@ -260,7 +329,8 @@ export function DdtCard({ recipe, cfg }: { recipe: CatalogRecipe; cfg: RecipeCon
   const mid = (r: { min: number; max: number }) => Math.round(((r.min + r.max) / 2) * 2) / 2;
   const [target, setTarget] = useState(mid(recipe.temperatures.doughC));
   const [flour, setFlour] = useState(20);
-  const [room, setRoom] = useState(mid(recipe.temperatures.roomC));
+  const { settings } = useApp();
+  const room = settings.roomC ?? referenceRoomC(recipe.temperatures.roomC);
   const [friction, setFriction] = useState<'hand' | 'mixer'>('hand');
   const [pfTemp, setPfTemp] = useState(18);
   const hasPf = cfg.build !== 'direct';
@@ -280,10 +350,10 @@ export function DdtCard({ recipe, cfg }: { recipe: CatalogRecipe; cfg: RecipeCon
         </h2>
       </div>
       <p className="tiny muted">{t.recipe.ddtHelp}</p>
+      <p className="small">{t.recipe.ddtRoomFrom(formatNumber(room, lang, 1))}</p>
       <div className="grid-3">
         <NumberField label={t.recipe.ddtTarget} value={target} rule={RULES.temperatureC} onCommit={setTarget} />
         <NumberField label={t.recipe.ddtFlour} value={flour} rule={RULES.temperatureC} onCommit={setFlour} />
-        <NumberField label={t.recipe.ddtRoom} value={room} rule={RULES.temperatureC} onCommit={setRoom} />
         {hasPf && <NumberField label={t.recipe.ddtPreferment} value={pfTemp} rule={RULES.temperatureC} onCommit={setPfTemp} />}
       </div>
       <Segmented

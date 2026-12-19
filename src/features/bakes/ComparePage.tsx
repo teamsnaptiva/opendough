@@ -84,8 +84,12 @@ export function ComparePage() {
                 <thead>
                   <tr>
                     <th scope="col">{t.recipe.ingredient}</th>
-                    <th scope="col" className="r">A</th>
-                    <th scope="col" className="r">B</th>
+                    <th scope="col" className="r">
+                      A
+                    </th>
+                    <th scope="col" className="r">
+                      B
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -102,8 +106,12 @@ export function ComparePage() {
                   })}
                   <tr>
                     <th scope="row">{t.compare.method}</th>
-                    <td className="r">{BUILD_LABELS[a.config.build][lang]} · {PROCESS_LABELS[a.config.process][lang]}</td>
-                    <td className="r">{BUILD_LABELS[b.config.build][lang]} · {PROCESS_LABELS[b.config.process][lang]}</td>
+                    <td className="r">
+                      {BUILD_LABELS[a.config.build][lang]} · {PROCESS_LABELS[a.config.process][lang]}
+                    </td>
+                    <td className="r">
+                      {BUILD_LABELS[b.config.build][lang]} · {PROCESS_LABELS[b.config.process][lang]}
+                    </td>
                   </tr>
                 </tbody>
               </table>
@@ -116,18 +124,50 @@ export function ComparePage() {
                 <thead>
                   <tr>
                     <th scope="col" />
-                    <th scope="col" className="r">A</th>
-                    <th scope="col" className="r">B</th>
+                    <th scope="col" className="r">
+                      A
+                    </th>
+                    <th scope="col" className="r">
+                      B
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><th scope="row">{t.common.date}</th><td className="r">{formatDateTime(a.date, lang)}</td><td className="r">{formatDateTime(b.date, lang)}</td></tr>
-                  <tr><th scope="row">{t.bakes.totalMinutes}</th><td className="r">{val(a.totalMinutes)}</td><td className="r">{val(b.totalMinutes)}</td></tr>
-                  <tr><th scope="row">{t.bakes.bakeMinutes}</th><td className="r">{val(a.bakeMinutes)}</td><td className="r">{val(b.bakeMinutes)}</td></tr>
-                  <tr><th scope="row">{t.bakes.ovenTemp}</th><td className="r">{val(a.ovenTempC)}</td><td className="r">{val(b.ovenTempC)}</td></tr>
-                  <tr><th scope="row">{t.bakes.roomTemp}</th><td className="r">{val(a.roomTempC)}</td><td className="r">{val(b.roomTempC)}</td></tr>
-                  <tr><th scope="row">{t.compare.oven}</th><td className="r">{a.ovenName || '–'}</td><td className="r">{b.ovenName || '–'}</td></tr>
-                  <tr><th scope="row">{t.compare.flourUsed}</th><td className="r">{a.flourName || '–'}</td><td className="r">{b.flourName || '–'}</td></tr>
+                  <tr>
+                    <th scope="row">{t.common.date}</th>
+                    <td className="r">{formatDateTime(a.date, lang)}</td>
+                    <td className="r">{formatDateTime(b.date, lang)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">{t.bakes.totalMinutes}</th>
+                    <td className="r">{val(a.totalMinutes)}</td>
+                    <td className="r">{val(b.totalMinutes)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">{t.bakes.bakeMinutes}</th>
+                    <td className="r">{val(a.bakeMinutes)}</td>
+                    <td className="r">{val(b.bakeMinutes)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">{t.bakes.ovenTemp}</th>
+                    <td className="r">{val(a.ovenTempC)}</td>
+                    <td className="r">{val(b.ovenTempC)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">{t.bakes.roomTemp}</th>
+                    <td className="r">{val(a.roomTempC)}</td>
+                    <td className="r">{val(b.roomTempC)}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">{t.compare.oven}</th>
+                    <td className="r">{a.ovenName || '–'}</td>
+                    <td className="r">{b.ovenName || '–'}</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">{t.compare.flourUsed}</th>
+                    <td className="r">{a.flourName || '–'}</td>
+                    <td className="r">{b.flourName || '–'}</td>
+                  </tr>
                 </tbody>
               </table>
             </TableWrap>
@@ -139,8 +179,12 @@ export function ComparePage() {
                 <thead>
                   <tr>
                     <th scope="col" />
-                    <th scope="col" className="r">A</th>
-                    <th scope="col" className="r">B</th>
+                    <th scope="col" className="r">
+                      A
+                    </th>
+                    <th scope="col" className="r">
+                      B
+                    </th>
                   </tr>
                 </thead>
                 <tbody>

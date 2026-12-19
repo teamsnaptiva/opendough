@@ -107,7 +107,10 @@ export const P07: CatalogRecipe = {
       'passive',
       [120, 180],
       t('Toplu mayalanma', 'Bulk rise'),
-      t('Hamuru yağlanmış kapalı kapta oda sıcaklığında ({room} °C) beklet.', 'Leave the dough in an oiled, covered container at room temperature ({room} °C).'),
+      t(
+        'Hamuru yağlanmış kapalı kapta oda sıcaklığında ({room} °C) beklet.',
+        'Leave the dough in an oiled, covered container at room temperature ({room} °C).',
+      ),
       { cue: t('Hacmi belirgin artmış, yüzeyde ve kenarda büyük kabarcıklar.', 'Clearly grown, with large bubbles on top and at the sides.') },
     ),
     step(
@@ -120,7 +123,9 @@ export const P07: CatalogRecipe = {
         'Tepsiyi bolca yağla. Hamuru tepsiye çevir ve parmak uçlarınla, havasını almadan kenarlara doğru nazikçe yay.',
         'Oil the pan generously. Turn the dough into it and ease it towards the edges with your fingertips without knocking out the air.',
       ),
-      { cue: t('Hamur tepsinin büyük kısmını kaplıyor, geri çekilirse dinlenmesini bekle.', 'The dough covers most of the pan; if it pulls back, let it rest.') },
+      {
+        cue: t('Hamur tepsinin büyük kısmını kaplıyor, geri çekilirse dinlenmesini bekle.', 'The dough covers most of the pan; if it pulls back, let it rest.'),
+      },
     ),
     step(
       'panproof',
@@ -164,12 +169,18 @@ export const P07: CatalogRecipe = {
       'active',
       [2, 3],
       t('Peynir ve bitiriş', 'Cheese and finish'),
-      t('{adds} ekle ve tepsiyi fırının orta rafına alıp peynir eriyene kadar pişir.', 'Add {adds}, move the pan to the middle rack and bake until the cheese melts.'),
+      t(
+        '{adds} ekle ve tepsiyi fırının orta rafına alıp peynir eriyene kadar pişir.',
+        'Add {adds}, move the pan to the middle rack and bake until the cheese melts.',
+      ),
       { perRound: true, adds: [{ ing: 'topping:mozzarella' }], cue: t('Peynir erimiş, kenarlar koyu altın.', 'Cheese melted, edges deep golden.') },
     ),
   ],
   cues: [
-    t('Yüksek hidrasyonlu hamur ilk karıştırmada çok yapışkan; katlamalarla toparlanır.', 'The high-hydration dough is very sticky at first and comes together with the folds.'),
+    t(
+      'Yüksek hidrasyonlu hamur ilk karıştırmada çok yapışkan; katlamalarla toparlanır.',
+      'The high-hydration dough is very sticky at first and comes together with the folds.',
+    ),
     t('Pişmiş kesitte büyük, düzensiz gözenekler ve çıtır bir taban.', 'A baked cross-section shows large irregular holes and a crisp base.'),
   ],
   equipment: [
@@ -179,7 +190,7 @@ export const P07: CatalogRecipe = {
   ],
   bakeNotes: t(
     'Scatti di Gusto ev tarifi en yüksek ev fırını sıcaklığında (240–250 °C veya üstü) 10 dakika tabanda, 2–3 dakika orta rafta pişirir. Başka tepsi ölçüsünde hamur miktarı g/cm² ile yeniden hesaplanır.',
-    'The Scatti di Gusto home recipe bakes at the oven\'s maximum (240–250 °C or more): 10 minutes on the floor, then 2–3 minutes on the middle rack. For another pan size the dough is recalculated from g/cm².',
+    "The Scatti di Gusto home recipe bakes at the oven's maximum (240–250 °C or more): 10 minutes on the floor, then 2–3 minutes on the middle rack. For another pan size the dough is recalculated from g/cm².",
   ),
   troubleshooting: [
     {
@@ -210,7 +221,7 @@ export const P07: CatalogRecipe = {
       24,
       [60, 120],
       t(
-        'Scatti di Gusto ev tarifi yaklaşık %0,9 kuru maya ile 4–5 °C\'de 15–24 saat soğuk fermantasyon kullanıyor. Oranı kendin gir.',
+        "Scatti di Gusto ev tarifi yaklaşık %0,9 kuru maya ile 4–5 °C'de 15–24 saat soğuk fermantasyon kullanıyor. Oranı kendin gir.",
         'The Scatti di Gusto home recipe uses about 0.9 % dry yeast with 15–24 h of cold fermentation at 4–5 °C. Enter your own amount.',
       ),
     ),
@@ -227,21 +238,30 @@ export const P07: CatalogRecipe = {
       'Pizza al Taglio',
       "America's Test Kitchen",
       'recipe',
-      t('%75/80/85 hidrasyon denenip %82\'de karar kılınmış; katlamalar, gece boyu soğuk fermantasyon, tepside pişirme.', 'Tested 75/80/85 % hydration and settled on 82 %; folds, overnight cold fermentation and a pan bake.'),
+      t(
+        "%75/80/85 hidrasyon denenip %82'de karar kılınmış; katlamalar, gece boyu soğuk fermantasyon, tepside pişirme.",
+        'Tested 75/80/85 % hydration and settled on 82 %; folds, overnight cold fermentation and a pan bake.',
+      ),
     ),
     src(
       'https://www.scattidigusto.it/2020/05/31/lezioni-di-pizza-la-ricetta-della-teglia-ad-alta-idratazione-a-casa/',
       'Lezioni di Pizza. La ricetta della teglia ad alta idratazione a casa',
       'Scatti di Gusto',
       'recipe',
-      t('30 × 40 cm tek tepsi için %80 hidrasyon, katlamalar, 15–24 saat soğuk fermantasyon, iki aşamalı pişirme.', 'One 30 × 40 cm pan: 80 % hydration, folds, 15–24 h cold fermentation, two-stage bake.'),
+      t(
+        '30 × 40 cm tek tepsi için %80 hidrasyon, katlamalar, 15–24 saat soğuk fermantasyon, iki aşamalı pişirme.',
+        'One 30 × 40 cm pan: 80 % hydration, folds, 15–24 h cold fermentation, two-stage bake.',
+      ),
     ),
     src(
       'https://www.scattidigusto.it/2021/02/12/pizza-bonci-in-teglia-ricetta-originale-e-lievitazione-occhio-a-5-errori/',
       '20 cose da sapere per replicare la pizza di Bonci a casa',
       'Scatti di Gusto',
       'recipe',
-      t('Bonci hamuru: yaklaşık %80 su ve ikinci su ekleme, %4 yağ, %2 tuz, %0,5–0,7 kuru maya.', 'Bonci\'s dough: about 80 % water plus a second addition, 4 % oil, 2 % salt, 0.5–0.7 % dry yeast.'),
+      t(
+        'Bonci hamuru: yaklaşık %80 su ve ikinci su ekleme, %4 yağ, %2 tuz, %0,5–0,7 kuru maya.',
+        "Bonci's dough: about 80 % water plus a second addition, 4 % oil, 2 % salt, 0.5–0.7 % dry yeast.",
+      ),
     ),
     S.pmqLehmann,
     S.kaNoKnead,
@@ -249,8 +269,8 @@ export const P07: CatalogRecipe = {
     S.gozneyBiga,
   ],
   adaptation: t(
-    'Bonci hamuruna yakın bir ev uyarlamasıdır: %80 su (sonradan eklenen kısımla), %4 yağ, %2 tuz, %0,6 maya. Tepsi yükü 0,54 g/cm² kaynakta yazılı değildir; Scatti di Gusto\'nun 30 × 40 cm tarifindeki malzeme ağırlıklarından hesaplanmıştır. Standart akış aynı gün biter; kaynaklar uzun soğuk fermantasyon kullanır, bu yüzden soğuk fermantasyon seçeneği önerilir.',
-    'A home adaptation close to Bonci\'s dough: 80 % water (including the later addition), 4 % oil, 2 % salt, 0.6 % yeast. The 0.54 g/cm² pan load is not stated in the sources; it is calculated from the ingredient weights of Scatti di Gusto\'s 30 × 40 cm recipe. The standard flow finishes the same day; the sources use a long cold ferment, so the cold-fermentation option is recommended.',
+    "Bonci hamuruna yakın bir ev uyarlamasıdır: %80 su (sonradan eklenen kısımla), %4 yağ, %2 tuz, %0,6 maya. Tepsi yükü 0,54 g/cm² kaynakta yazılı değildir; Scatti di Gusto'nun 30 × 40 cm tarifindeki malzeme ağırlıklarından hesaplanmıştır. Standart akış aynı gün biter; kaynaklar uzun soğuk fermantasyon kullanır, bu yüzden soğuk fermantasyon seçeneği önerilir.",
+    "A home adaptation close to Bonci's dough: 80 % water (including the later addition), 4 % oil, 2 % salt, 0.6 % yeast. The 0.54 g/cm² pan load is not stated in the sources; it is calculated from the ingredient weights of Scatti di Gusto's 30 × 40 cm recipe. The standard flow finishes the same day; the sources use a long cold ferment, so the cold-fermentation option is recommended.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

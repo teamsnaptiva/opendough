@@ -44,7 +44,10 @@ test.describe('[R-GATE-1] every recipe: choose → scale → complete steps → 
       await page.reload();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(`E2E ${code}`);
       await page.goto('#/my');
-      await page.getByRole('link', { name: `E2E ${code}` }).first().click();
+      await page
+        .getByRole('link', { name: `E2E ${code}` })
+        .first()
+        .click();
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(`E2E ${code}`);
       await expect(page.getByLabel(/^Adet \(/)).toHaveValue(target);
       expect(failures).toEqual([]);

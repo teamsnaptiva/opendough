@@ -22,7 +22,9 @@
     "report": "node scripts/acceptance-report.mjs",
     "verify": "node scripts/verify-all.mjs",
     "screenshots": "playwright test -c playwright.screens.config.ts",
-    "test:live": "playwright test -c playwright.live.config.ts"
+    "test:live": "playwright test -c playwright.live.config.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check src tests e2e e2e-live scripts screenshots"
   },
   "dependencies": {
     "idb": "^8.0.4",
@@ -50,6 +52,7 @@
     "fake-indexeddb": "^6.2.9",
     "globals": "^17.15.0",
     "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.76.0",

@@ -18,12 +18,7 @@ export const P01: CatalogRecipe = {
     'Tip 00 yumuşak buğday unu. AVPN kuralları yalnızca un, su, tuz ve maya kullanılmasına izin verir; yağ ve şeker girmez.',
     'Type 00 soft wheat flour. The AVPN rules allow only flour, water, salt and yeast; no fat or sugar.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour00),
-    ing('water', 'water', 62, N.water),
-    ing('salt', 'salt', 2.8, N.salt),
-    ing('yeast', 'yeast', 0.056, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour00), ing('water', 'water', 62, N.water), ing('salt', 'salt', 2.8, N.salt), ing('yeast', 'yeast', 0.056, N.yeast)],
   yeastType: 'fresh',
   sections: [
     {
@@ -52,13 +47,7 @@ export const P01: CatalogRecipe = {
         'Add {adds} to the bowl in this order: water and salt first, then about a tenth of the flour, the yeast and the rest of the flour. Mix until the dough comes together.',
       ),
       {
-        adds: [
-          { ing: 'water' },
-          { ing: 'salt' },
-          { ing: 'flour', share: [1, 10] },
-          { ing: 'leaven' },
-          { ing: 'flour', share: 'rest' },
-        ],
+        adds: [{ ing: 'water' }, { ing: 'salt' }, { ing: 'flour', share: [1, 10] }, { ing: 'leaven' }, { ing: 'flour', share: 'rest' }],
         cue: t('Kuru un kalmamış, hamur kabın kenarlarından ayrılıyor.', 'No dry flour left; the dough pulls away from the sides of the bowl.'),
       },
     ),
@@ -99,7 +88,7 @@ export const P01: CatalogRecipe = {
       [240, 360],
       t('Beze mayalanması (appretto)', 'Ball proof (appretto)'),
       t(
-        'Bezeleri kapalı kapta yaklaşık {room} °C\'de mayalandır. AB GTÖ tanımı bu aşama için 25 °C\'de 4–6 saat verir.',
+        "Bezeleri kapalı kapta yaklaşık {room} °C'de mayalandır. AB GTÖ tanımı bu aşama için 25 °C'de 4–6 saat verir.",
         'Proof the balls in a covered container at about {room} °C. The EU TSG specification gives 4–6 hours at 25 °C for this stage.',
       ),
       {
@@ -162,7 +151,10 @@ export const P01: CatalogRecipe = {
   troubleshooting: [
     {
       problem: t('Kenar kabarmıyor', 'Rim does not puff'),
-      fix: t('Açarken kenara bastırma; havayı merkezden kenara it. Fırın yeterince sıcak olmayabilir.', 'Do not press the rim when opening; push the air from the centre outwards. The oven may not be hot enough.'),
+      fix: t(
+        'Açarken kenara bastırma; havayı merkezden kenara it. Fırın yeterince sıcak olmayabilir.',
+        'Do not press the rim when opening; push the air from the centre outwards. The oven may not be hot enough.',
+      ),
     },
     {
       problem: t('Merkez yırtılıyor', 'Centre tears'),
@@ -170,7 +162,10 @@ export const P01: CatalogRecipe = {
     },
     {
       problem: t('Merkez ıslak ve sulu', 'Centre is wet and soupy'),
-      fix: t('Domatesi süz ve mozzarellanın suyunu önceden akıt; malzemeyi azalt.', 'Drain the tomatoes and let the mozzarella shed its liquid first; use less topping.'),
+      fix: t(
+        'Domatesi süz ve mozzarellanın suyunu önceden akıt; malzemeyi azalt.',
+        'Drain the tomatoes and let the mozzarella shed its liquid first; use less topping.',
+      ),
     },
   ],
   methods: {

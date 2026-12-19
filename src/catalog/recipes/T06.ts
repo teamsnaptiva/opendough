@@ -14,10 +14,7 @@ export const T06: CatalogRecipe = {
   defaultCount: 2,
   defaultPieceWeight: 400,
   shape: { kind: 'round', diameterCm: 28 },
-  flourSpec: t(
-    'Ekmeklik un. Yumuşak ve kabarık bir iç için orta-güçlü un uygundur.',
-    'Bread flour. A medium-strong flour gives a soft, airy crumb.',
-  ),
+  flourSpec: t('Ekmeklik un. Yumuşak ve kabarık bir iç için orta-güçlü un uygundur.', 'Bread flour. A medium-strong flour gives a soft, airy crumb.'),
   dough: [
     ing('flour', 'flour', 100, N.flour),
     ing('water', 'water', 65, N.water),
@@ -95,7 +92,7 @@ export const T06: CatalogRecipe = {
       3,
       t('Yuvarlak aç', 'Shape the round'),
       t(
-        'Topu yağlı kağıt serili tepsiye al ve elinle bastırarak yaklaşık 28 cm\'lik bir daireye yay.',
+        "Topu yağlı kâğıt serili tepsiye al ve elinle bastırarak yaklaşık 28 cm'lik bir daireye yay.",
         'Place the round on a lined tray and press it out by hand into a circle of about 28 cm.',
       ),
       { perRound: true },
@@ -107,7 +104,7 @@ export const T06: CatalogRecipe = {
       2,
       t('Tırnak desenini bas', 'Press the finger pattern'),
       t(
-        'Parmaklarını suya batır ve parmak uçlarının yumuşak kısmıyla (tırnakla değil) hamura basarak çizgiler ya da kareler oluştur. Hamuru delme; kenarda 2 cm\'lik dokunulmamış, daha kalın bir şerit bırak.',
+        "Parmaklarını suya batır ve parmak uçlarının yumuşak kısmıyla (tırnakla değil) hamura basarak çizgiler ya da kareler oluştur. Hamuru delme; kenarda 2 cm'lik dokunulmamış, daha kalın bir şerit bırak.",
         'Dip your fingers in water and press lines or a grid into the dough with the soft pads of your fingertips (not your nails). Do not pierce the dough; leave a thicker, untouched 2 cm rim.',
       ),
       {
@@ -146,7 +143,7 @@ export const T06: CatalogRecipe = {
       [20, 25],
       t('Pişir', 'Bake'),
       t(
-        'Önceden 230 °C\'ye ısıtılmış fırında 5 dakika pişir, ardından 200 °C\'ye düşürüp yaklaşık 15 dakika daha pişir.',
+        "Önceden 230 °C'ye ısıtılmış fırında 5 dakika pişir, ardından 200 °C'ye düşürüp yaklaşık 15 dakika daha pişir.",
         'Bake for 5 minutes in an oven preheated to 230 °C, then lower to 200 °C and bake for about 15 minutes more.',
       ),
       {
@@ -160,18 +157,21 @@ export const T06: CatalogRecipe = {
     t('Pişen pidenin içi yumuşak, kabuğu ince.', 'The baked pide is soft inside with a thin crust.'),
   ],
   equipment: [
-    t('Geniş tepsi ve yağlı kağıt', 'Large baking tray and baking paper'),
+    t('Geniş tepsi ve yağlı kâğıt', 'Large baking tray and baking paper'),
     t('Pasta fırçası', 'Pastry brush'),
     t('Küçük su kabı (parmakları ıslatmak için)', 'Small bowl of water (for wetting your fingers)'),
   ],
   bakeNotes: t(
-    'Ev fırını için yemek.com tarifleri 230 °C\'de 5 dakika, ardından 200 °C\'de yaklaşık 15 dakika ya da 200 °C\'de 30 dakikaya kadar pişirmeyi önerir. Taş fırın yoksa tepsiyi fırının orta rafına koy.',
+    "Ev fırını için yemek.com tarifleri 230 °C'de 5 dakika, ardından 200 °C'de yaklaşık 15 dakika ya da 200 °C'de 30 dakikaya kadar pişirmeyi önerir. Taş fırın yoksa tepsiyi fırının orta rafına koy.",
     'For a home oven the yemek.com recipes suggest 5 minutes at 230 °C, then about 15 minutes at 200 °C, or up to 30 minutes at 200 °C. Without a stone oven, bake on the middle shelf.',
   ),
   troubleshooting: [
     {
       problem: t('Desen pişince kayboluyor', 'Pattern disappears in the oven'),
-      fix: t('Deseni daha derin bas ve son mayalanmayı kısa tut; aşırı mayalanan hamur deseni doldurur.', 'Press the pattern deeper and keep the final proof short; over-proofed dough fills it in.'),
+      fix: t(
+        'Deseni daha derin bas ve son mayalanmayı kısa tut; aşırı mayalanan hamur deseni doldurur.',
+        'Press the pattern deeper and keep the final proof short; over-proofed dough fills it in.',
+      ),
     },
     {
       problem: t('Hamur delindi', 'Dough got pierced'),
@@ -220,7 +220,7 @@ export const T06: CatalogRecipe = {
   ],
   adaptation: t(
     'Ramazan pidesi adıyla tescil yoktur. Bu, ev için hazırlanmış düzenlenebilir bir tariftir: tırnak tekniği Antep Tırnaklı Pidesi tesciline (No. 223), yüzey karışımı ve ev fırını pişirmesi yemek.com tariflerine dayanır. Hamur oranları uygulamanın ev uyarlamasıdır.',
-    'There is no registration under the name Ramadan pide. This is an editable home recipe: the finger-tip technique follows the Antep Tırnaklı Pidesi registration (No. 223), and the wash and home-oven bake follow the yemek.com recipes. The dough ratios are the app\'s home adaptation.',
+    "There is no registration under the name Ramadan pide. This is an editable home recipe: the finger-tip technique follows the Antep Tırnaklı Pidesi registration (No. 223), and the wash and home-oven bake follow the yemek.com recipes. The dough ratios are the app's home adaptation.",
   ),
   safety: [
     RAW_DOUGH_NOTE,

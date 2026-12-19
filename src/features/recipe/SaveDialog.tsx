@@ -47,7 +47,14 @@ export function SaveDialog({
     >
       {askName && <TextField label={t.recipe.saveName} value={name} onChange={setName} error={nameError} maxLength={120} />}
       {summary}
-      <TextArea label={askName ? t.recipe.saveNote : t.recipe.versionNote} value={note} onChange={setNote} hint={t.recipe.saveNotePlaceholderText} maxLength={500} rows={2} />
+      <TextArea
+        label={askName ? t.recipe.saveNote : t.recipe.versionNote}
+        value={note}
+        onChange={setNote}
+        hint={t.recipe.saveNotePlaceholderText}
+        maxLength={500}
+        rows={2}
+      />
     </Dialog>
   );
 }

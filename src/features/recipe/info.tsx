@@ -17,7 +17,8 @@ export function StepsList({ comp }: { comp: RecipeComputation }) {
         {comp.flow.map((s) => {
           const parallel = s.during !== null;
           if (!parallel) n++;
-          const mins = s.minutes[0] === s.minutes[1] ? formatNumber(s.minutes[0], lang) : `${formatNumber(s.minutes[0], lang)}–${formatNumber(s.minutes[1], lang)}`;
+          const mins =
+            s.minutes[0] === s.minutes[1] ? formatNumber(s.minutes[0], lang) : `${formatNumber(s.minutes[0], lang)}–${formatNumber(s.minutes[1], lang)}`;
           return (
             <li key={s.id} className={`step-item${parallel ? ' parallel' : ''}`}>
               <span className="step-num" aria-hidden="true">
@@ -98,8 +99,7 @@ export function InfoTab({ recipe, comp }: { recipe: CatalogRecipe; comp: RecipeC
         </div>
         <p className="small">
           <strong>{t.recipe.timeRange}: </strong>
-          {t.recipe.prepTime} {formatDurationRange(tl.prep[0], tl.prep[1], lang)} · {t.recipe.totalTime}{' '}
-          {formatDurationRange(tl.total[0], tl.total[1], lang)}
+          {t.recipe.prepTime} {formatDurationRange(tl.prep[0], tl.prep[1], lang)} · {t.recipe.totalTime} {formatDurationRange(tl.total[0], tl.total[1], lang)}
         </p>
       </section>
       <section className="card stack-sm">

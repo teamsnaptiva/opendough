@@ -12,9 +12,31 @@ import type { YeastType } from './yeast';
  */
 
 type Key =
-  | 'code' | 'style' | 'count' | 'piece' | 'flour' | 'total' | 'hydration' | 'yeastType' | 'build' | 'process'
-  | 'pfFlour' | 'pfHydration' | 'pfYeast' | 'finalYeast' | 'pfHours' | 'levainPct' | 'feed' | 'starterHyd'
-  | 'coldYeast' | 'coldHours' | 'noKneadYeast' | 'pan' | 'mode' | 'version' | 'note';
+  | 'code'
+  | 'style'
+  | 'count'
+  | 'piece'
+  | 'flour'
+  | 'total'
+  | 'hydration'
+  | 'yeastType'
+  | 'build'
+  | 'process'
+  | 'pfFlour'
+  | 'pfHydration'
+  | 'pfYeast'
+  | 'finalYeast'
+  | 'pfHours'
+  | 'levainPct'
+  | 'feed'
+  | 'starterHyd'
+  | 'coldYeast'
+  | 'coldHours'
+  | 'noKneadYeast'
+  | 'pan'
+  | 'mode'
+  | 'version'
+  | 'note';
 
 const LABELS: Record<Key, { tr: string; en: string }> = {
   code: { tr: 'Kod', en: 'Code' },
@@ -107,9 +129,12 @@ export function recipeToMarkdown(r: CatalogRecipe, cfg: RecipeConfig, meta: Mark
   if (cfg.process === 'coldFerment') li('coldHours', formatNumber(cfg.coldHours, lang, 2));
   if (cfg.process === 'noKnead') li('noKneadYeast', formatPercent(cfg.noKneadYeastPct, lang, 4));
   if (cfg.pan) {
-    li('pan', cfg.pan.shape === 'rect'
-      ? `${formatNumber(cfg.pan.widthCm, lang, 2)} × ${formatNumber(cfg.pan.depthCm, lang, 2)} cm`
-      : `Ø ${formatNumber(cfg.pan.diameterCm, lang, 2)} cm`);
+    li(
+      'pan',
+      cfg.pan.shape === 'rect'
+        ? `${formatNumber(cfg.pan.widthCm, lang, 2)} × ${formatNumber(cfg.pan.depthCm, lang, 2)} cm`
+        : `Ø ${formatNumber(cfg.pan.diameterCm, lang, 2)} cm`,
+    );
   }
   if (meta.versionNumber !== undefined) li('version', String(meta.versionNumber));
   if (meta.note) li('note', meta.note.replace(/\n/g, ' '));
@@ -141,9 +166,7 @@ export function recipeToMarkdown(r: CatalogRecipe, cfg: RecipeConfig, meta: Mark
   }
   out.push(`## ${H.steps[lang]}`, '');
   c.flow.forEach((s, i) => {
-    const mins = s.minutes[0] === s.minutes[1]
-      ? formatNumber(s.minutes[0], lang)
-      : `${formatNumber(s.minutes[0], lang)}–${formatNumber(s.minutes[1], lang)}`;
+    const mins = s.minutes[0] === s.minutes[1] ? formatNumber(s.minutes[0], lang) : `${formatNumber(s.minutes[0], lang)}–${formatNumber(s.minutes[1], lang)}`;
     out.push(`${i + 1}. **${s.title[lang]}** (${mins} ${H.minutes[lang]}): ${s.text[lang]}`);
   });
   out.push('', `## ${H.sources[lang]}`, '');
@@ -214,8 +237,7 @@ export function parseRecipeMarkdown(md: string, getRecipe: (code: RecipeCode) =>
     const piece = need('piece');
     const flour = need('flour');
     const modeRaw = meta.get('mode');
-    const flourMode = modeRaw !== undefined &&
-      (modeRaw === SECTION_HEAD.modeFlour.tr || modeRaw === SECTION_HEAD.modeFlour.en);
+    const flourMode = modeRaw !== undefined && (modeRaw === SECTION_HEAD.modeFlour.tr || modeRaw === SECTION_HEAD.modeFlour.en);
     if (count !== null) {
       if (flourMode && flour !== null) cfg.scale = { mode: 'flour', count, flourGrams: flour };
       else if (piece !== null) cfg.scale = { mode: 'target', count, pieceWeight: piece };
@@ -347,7 +369,11 @@ function tableRows(lines: string[], from: number): string[][] {
   if (i >= lines.length || !lines[i]!.startsWith('|')) return rows;
   i += 2; // header + separator
   for (; i < lines.length && lines[i]!.startsWith('|'); i++) {
-    rows.push(lines[i]!.split('|').slice(1, -1).map((c) => c.trim()));
+    rows.push(
+      lines[i]!.split('|')
+        .slice(1, -1)
+        .map((c) => c.trim()),
+    );
   }
   return rows;
 }

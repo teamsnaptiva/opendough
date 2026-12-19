@@ -4,15 +4,7 @@
  */
 export type Lang = 'tr' | 'en';
 
-export type NumberError =
-  | 'empty'
-  | 'invalid'
-  | 'notFinite'
-  | 'negative'
-  | 'zero'
-  | 'notInteger'
-  | 'tooLarge'
-  | 'tooSmall';
+export type NumberError = 'empty' | 'invalid' | 'notFinite' | 'negative' | 'zero' | 'notInteger' | 'tooLarge' | 'tooSmall';
 
 export type ParseResult = { ok: true; value: number } | { ok: false; error: NumberError };
 

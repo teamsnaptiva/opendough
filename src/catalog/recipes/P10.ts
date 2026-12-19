@@ -100,7 +100,7 @@ export const P10: CatalogRecipe = {
       2,
       t('Aç ve doldur', 'Open and fill'),
       t(
-        'Bezeyi yaklaşık 25 cm\'lik yuvarlak aç. {adds} dolgusunu bir yarısına, kenarda 2 cm boşluk bırakarak koy. Dolgu soğuk ve sulu olmamalı.',
+        "Bezeyi yaklaşık 25 cm'lik yuvarlak aç. {adds} dolgusunu bir yarısına, kenarda 2 cm boşluk bırakarak koy. Dolgu soğuk ve sulu olmamalı.",
         'Open the ball into a round of about 25 cm. Put the {adds} filling on one half, leaving 2 cm clear at the edge. The filling must be cool and not wet.',
       ),
       {
@@ -128,10 +128,13 @@ export const P10: CatalogRecipe = {
       [25, 30],
       t('Pişir', 'Bake'),
       t(
-        'King Arthur önce 232 °C\'de (450 °F) 15 dakika, sonra 204 °C\'de (400 °F) 15 dakika pişirir. Kabuk koyu altın olunca çıkar.',
+        "King Arthur önce 232 °C'de (450 °F) 15 dakika, sonra 204 °C'de (400 °F) 15 dakika pişirir. Kabuk koyu altın olunca çıkar.",
         'King Arthur bakes at 232 °C (450 °F) for 15 minutes, then at 204 °C (400 °F) for 15 minutes. Take it out when the crust is deep golden.',
       ),
-      { perRound: true, cue: t('Kabuk koyu altın; kesiklerden buhar ve kaynayan dolgu görünüyor.', 'Deep golden crust; steam and bubbling filling visible at the vents.') },
+      {
+        perRound: true,
+        cue: t('Kabuk koyu altın; kesiklerden buhar ve kaynayan dolgu görünüyor.', 'Deep golden crust; steam and bubbling filling visible at the vents.'),
+      },
     ),
     step(
       'set',
@@ -153,13 +156,16 @@ export const P10: CatalogRecipe = {
     t('Mutfak termometresi (dolgu sıcaklığı için)', 'Kitchen thermometer (for the filling temperature)'),
   ],
   bakeNotes: t(
-    'King Arthur fazla dolgunun kapanmayı engellediğini söyler ama sayı vermez. Uygulama dolgu hamurun %80\'ini geçince uyarır; bu bir uygulama varsayımıdır.',
+    "King Arthur fazla dolgunun kapanmayı engellediğini söyler ama sayı vermez. Uygulama dolgu hamurun %80'ini geçince uyarır; bu bir uygulama varsayımıdır.",
     'King Arthur says overfilling can stop a calzone from sealing but gives no number. The app warns when the filling exceeds 80 % of the dough weight; this is an app assumption.',
   ),
   troubleshooting: [
     {
       problem: t('Pişerken kenar açılıyor', 'Edge opens while baking'),
-      fix: t('Kenarı yağ ve dolgudan temiz tut, dolguyu azalt ve kıvırarak kapat.', 'Keep the edge free of oil and filling, use less filling and crimp the seal.'),
+      fix: t(
+        'Kenarı yağ ve dolgudan temiz tut, dolguyu azalt ve kıvırarak kapat.',
+        'Keep the edge free of oil and filling, use less filling and crimp the seal.',
+      ),
     },
     {
       problem: t('İçi ıslak', 'Inside is wet'),
@@ -167,7 +173,10 @@ export const P10: CatalogRecipe = {
     },
     {
       problem: t('Dışı pişmiş, içi soğuk', 'Outside done, inside cold'),
-      fix: t('Dolguyu oda sıcaklığında koy ve ikinci aşamayı daha düşük ısıda uzat.', 'Use the filling at room temperature and extend the lower-heat second stage.'),
+      fix: t(
+        'Dolguyu oda sıcaklığında koy ve ikinci aşamayı daha düşük ısıda uzat.',
+        'Use the filling at room temperature and extend the lower-heat second stage.',
+      ),
     },
   ],
   methods: {
@@ -186,26 +195,32 @@ export const P10: CatalogRecipe = {
       'Calzone',
       'King Arthur Baking',
       'recipe',
-      t('Dolgu sulu olmamalı, kenarda boşluk bırakılmalı, fazla dolgu kapanmayı engeller; sıkı kapatma, üstte kesik, 232 °C sonra 204 °C.', 'Filling not too juicy, leave room at the edge, overfilling prevents sealing; pinch tightly, slash the top, bake at 232 °C then 204 °C.'),
+      t(
+        'Dolgu sulu olmamalı, kenarda boşluk bırakılmalı, fazla dolgu kapanmayı engeller; sıkı kapatma, üstte kesik, 232 °C sonra 204 °C.',
+        'Filling not too juicy, leave room at the edge, overfilling prevents sealing; pinch tightly, slash the top, bake at 232 °C then 204 °C.',
+      ),
     ),
     src(
       'https://en.wikipedia.org/wiki/Calzone',
       'Calzone',
       'Wikipedia',
       'recipe',
-      t('Fırında pişen, yarım ay biçiminde katlanmış pizza; kızartılan panzerottodan farklı.', 'An oven-baked, crescent-shaped folded pizza, distinct from the fried panzerotto.'),
+      t(
+        'Fırında pişen, yarım ay biçiminde katlanmış pizza; kızartılan panzerottodan farklı.',
+        'An oven-baked, crescent-shaped folded pizza, distinct from the fried panzerotto.',
+      ),
     ),
     S.vaSafety,
     S.weekendBakery,
     S.gozneyBiga,
   ],
   adaptation: t(
-    'King Arthur hamuruna yakın bir ev uyarlamasıdır (%63 su, %2,5 tuz, %1,5 şeker). King Arthur yaklaşık 600 g\'lık büyük calzoneler yapar; bu tarif 280 g\'lık bezeler kullanır. Maya oranı, dolgu önerisi ve %80 dolgu sınırı bu uygulamanın seçimleridir.',
-    'A home adaptation close to King Arthur\'s dough (63 % water, 2.5 % salt, 1.5 % sugar). King Arthur makes large calzones of about 600 g; this recipe uses 280 g balls. The yeast level, the suggested filling and the 80 % filling limit are this app\'s choices.',
+    "King Arthur hamuruna yakın bir ev uyarlamasıdır (%63 su, %2,5 tuz, %1,5 şeker). King Arthur yaklaşık 600 g'lık büyük calzoneler yapar; bu tarif 280 g'lık bezeler kullanır. Maya oranı, dolgu önerisi ve %80 dolgu sınırı bu uygulamanın seçimleridir.",
+    "A home adaptation close to King Arthur's dough (63 % water, 2.5 % salt, 1.5 % sugar). King Arthur makes large calzones of about 600 g; this recipe uses 280 g balls. The yeast level, the suggested filling and the 80 % filling limit are this app's choices.",
   ),
   safety: [
     t(
-      'Önceden pişirilmiş dolguları yeniden ısıtırken iç sıcaklık 74 °C\'ye (165 °F) ulaşmalı (VA). Emin değilsen termometreyle ortasından ölç.',
+      "Önceden pişirilmiş dolguları yeniden ısıtırken iç sıcaklık 74 °C'ye (165 °F) ulaşmalı (VA). Emin değilsen termometreyle ortasından ölç.",
       'Pre-cooked fillings should reach 74 °C (165 °F) when reheated (VA). If unsure, check the centre with a thermometer.',
     ),
     RAW_DOUGH_NOTE,

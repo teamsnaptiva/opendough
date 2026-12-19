@@ -2,9 +2,28 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, type Page } from '@playwright/test';
 
 export const CODES = [
-  'P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10', 'P11',
-  'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08',
-  'B01', 'B02', 'B03',
+  'P01',
+  'P02',
+  'P03',
+  'P04',
+  'P05',
+  'P06',
+  'P07',
+  'P08',
+  'P09',
+  'P10',
+  'P11',
+  'T01',
+  'T02',
+  'T03',
+  'T04',
+  'T05',
+  'T06',
+  'T07',
+  'T08',
+  'B01',
+  'B02',
+  'B03',
 ] as const;
 
 /** Opens the app once so the database and settings exist, and marks onboarding as done. */
@@ -29,8 +48,17 @@ export async function setSettings(page: Page, patch: Record<string, unknown>): P
       g.onsuccess = () => res((g.result as { value?: Record<string, unknown> } | undefined)?.value);
     });
     const base = {
-      id: 'settings', lang: 'tr', theme: 'system', onboarded: true, defaultOvenId: null, defaultFlourId: null,
-      currency: 'TRY', wakeLock: true, sound: true, lastBackupAt: null,
+      id: 'settings',
+      lang: 'tr',
+      theme: 'system',
+      onboarded: true,
+      defaultOvenId: null,
+      defaultFlourId: null,
+      currency: 'TRY',
+      wakeLock: true,
+      sound: true,
+      lastBackupAt: null,
+      roomC: null,
     };
     st.put({ key: 'settings', value: { ...base, ...cur, ...p } });
     await new Promise((res) => (tx.oncomplete = res));
@@ -55,7 +83,13 @@ export async function expectNoHorizontalOverflow(page: Page): Promise<void> {
 
 export async function expectAccessible(page: Page): Promise<void> {
   const res = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-  const summary = res.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`);
+  const summary = res.violations.map(
+    (v) =>
+      `${v.id}: ${v.nodes
+        .map((n) => n.target.join(' '))
+        .slice(0, 3)
+        .join(' | ')}`,
+  );
   expect(summary).toEqual([]);
 }
 

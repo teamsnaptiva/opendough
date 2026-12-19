@@ -81,12 +81,7 @@ export function flourUnitCost(f: Flour): { perGram: number; currency: string } |
   return { perGram: f.price / f.packageGrams, currency: f.currency };
 }
 
-export function computeCost(
-  lines: CostLine[],
-  prices: PriceEntry[],
-  flour: Flour | null,
-  portions: number,
-): CostResult {
+export function computeCost(lines: CostLine[], prices: PriceEntry[], flour: Flour | null, portions: number): CostResult {
   const byKey = new Map(prices.map((p) => [p.key, p]));
   const totals = new Map<string, CurrencyTotal>();
   const missing: CostLine[] = [];

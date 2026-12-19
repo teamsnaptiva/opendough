@@ -18,7 +18,7 @@ async function saveCatalogRecipe(page: Page, code: string, name: string): Promis
 test('[R-FLOW-01] first launch goes to the first recipe with a welcome', async ({ page }) => {
   await page.goto('');
   await expect(page).toHaveURL(/#\/recipes\/P11\?welcome=1/);
-  await expect(page.getByText('OpenDough\'a hoş geldin')).toBeVisible();
+  await expect(page.getByText("OpenDough'a hoş geldin")).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Üç saatlik ev pizzası');
 });
 
@@ -145,8 +145,10 @@ test('[R-PLAN-03] planning back from an impossible serving time shows the earlie
 test('[R-METHOD-03] unsupported methods explain why; cold fermentation needs a yeast value', async ({ page }) => {
   await boot(page);
   await page.goto('#/recipes/P11');
-  await expect(page.getByText('Bu tarifle uygun değil').first()).toBeVisible();
-  await expect(page.getByRole('radio', { name: 'Poolish' })).toBeDisabled();
+  await expect(page.getByRole('radio', { name: 'Poolish' })).toHaveCount(0);
+  await page.getByText('Bu tarifle uygun olmayan yöntemler').click();
+  await expect(page.getByText(/Poolish/).first()).toBeVisible();
+  await expect(page.getByText(/aynı gün akışı olarak tanımlandı/).first()).toBeVisible();
   await page.goto('#/recipes/P03');
   await page.getByRole('radio', { name: 'Soğuk fermantasyon' }).check();
   await expect(page.getByText(/maya oranını sen girmelisin/).first()).toBeVisible();
@@ -192,7 +194,21 @@ test('[R-DATA-05] upgrading from an older database version keeps the records', a
       const tx = db.transaction(['recipes', 'versions', 'meta'], 'readwrite');
       tx.objectStore('recipes').put(recipe);
       tx.objectStore('versions').put(version);
-      tx.objectStore('meta').put({ key: 'settings', value: { id: 'settings', lang: 'tr', theme: 'light', onboarded: true, defaultOvenId: null, defaultFlourId: null, currency: 'TRY', wakeLock: true, sound: true, lastBackupAt: null } });
+      tx.objectStore('meta').put({
+        key: 'settings',
+        value: {
+          id: 'settings',
+          lang: 'tr',
+          theme: 'light',
+          onboarded: true,
+          defaultOvenId: null,
+          defaultFlourId: null,
+          currency: 'TRY',
+          wakeLock: true,
+          sound: true,
+          lastBackupAt: null,
+        },
+      });
       await new Promise((res) => (tx.oncomplete = res));
       db.close();
     },
@@ -217,7 +233,9 @@ test('[R-DATA-06] JSON backup with a photo restores identical records', async ({
   await boot(page);
   await page.goto('#/bakes/new?code=P11');
   await expect(page.getByRole('heading', { level: 1, name: 'Yeni pişirim' })).toBeVisible();
-  const png = await sharp({ create: { width: 640, height: 480, channels: 3, background: { r: 200, g: 90, b: 30 } } }).png().toBuffer();
+  const png = await sharp({ create: { width: 640, height: 480, channels: 3, background: { r: 200, g: 90, b: 30 } } })
+    .png()
+    .toBuffer();
   await page.locator('input[type="file"]').setInputFiles({ name: 'pizza.png', mimeType: 'image/png', buffer: png });
   await expect(page.locator('.photo img')).toHaveCount(1);
   await page.getByLabel('Genel').fill('8');
@@ -287,7 +305,10 @@ test.describe('[R-PWA-02] offline reopen after the first load', () => {
     await expect(page.getByRole('timer')).toBeVisible();
     await page.goto('#/recipes');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tarifler');
-    const loaded = await page.locator('.recipe-card img').first().evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
+    const loaded = await page
+      .locator('.recipe-card img')
+      .first()
+      .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0);
     expect(loaded).toBe(true);
     await page.goto('#/my');
     await expect(page.getByRole('link', { name: /Çevrimdışı ekmek/ }).first()).toBeVisible();

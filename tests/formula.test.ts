@@ -60,7 +60,9 @@ describe('[R-CALC-02] reference recipes P03 and T01', () => {
       { id: 'sugar', role: 'sugar', pct: 1 },
     ];
     const r = computeDough(ny, { mode: 'flour', count: 2, flourGrams: 300 });
-    expect([grams(r, 'water'), grams(r, 'salt'), grams(r, 'yeast'), grams(r, 'oil'), grams(r, 'sugar')].map((g) => Math.round(g * 1e9) / 1e9)).toEqual([189, 6, 2, 6, 3]);
+    expect([grams(r, 'water'), grams(r, 'salt'), grams(r, 'yeast'), grams(r, 'oil'), grams(r, 'sugar')].map((g) => Math.round(g * 1e9) / 1e9)).toEqual([
+      189, 6, 2, 6, 3,
+    ]);
   });
   it('T01 2 pieces: 300/186/6/2', () => {
     const t: PctIngredient[] = [
@@ -88,7 +90,13 @@ describe('[R-CALC-03] invalid inputs are blocked', () => {
     if (!r.ok) expect(r.errors.map((e) => e.code)).toContain(code);
   });
   it('rejects flour that does not sum to 100 and negative percentages', () => {
-    const r = computeDough([{ id: 'f', role: 'flour', pct: 90 }, { id: 'w', role: 'water', pct: -1 }], { mode: 'flour', count: 1, flourGrams: 100 });
+    const r = computeDough(
+      [
+        { id: 'f', role: 'flour', pct: 90 },
+        { id: 'w', role: 'water', pct: -1 },
+      ],
+      { mode: 'flour', count: 1, flourGrams: 100 },
+    );
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.errors.map((e) => e.code).sort()).toEqual(['flourSum', 'negativePct']);
   });

@@ -6,7 +6,7 @@ export const P06: CatalogRecipe = {
   category: 'pizza',
   name: t('Roma tonda', 'Roman tonda'),
   description: t(
-    'Oklavayla kağıt inceliğinde açılan, kenarsız, düşük hamur yüklü ve çıtır ("scrocchiarella") tabanlı yuvarlak Roma pizzası. Hamurdaki yağ gevrekliğe katkı verir.',
+    'Oklavayla kâğıt inceliğinde açılan, kenarsız, düşük hamur yüklü ve çıtır ("scrocchiarella") tabanlı yuvarlak Roma pizzası. Hamurdaki yağ gevrekliğe katkı verir.',
     'Round Roman pizza rolled paper-thin with a rolling pin: no raised rim, a low dough load and a crisp ("scrocchiarella") base. Oil in the dough adds to the crunch.',
   ),
   yieldText: t('2 × 180 g beze, yaklaşık 30 cm ince pizzalar', '2 × 180 g balls for thin pizzas of about 30 cm'),
@@ -47,10 +47,7 @@ export const P06: CatalogRecipe = {
       'active',
       5,
       t('Karıştır', 'Mix'),
-      t(
-        'Kaba {adds} koy ve kuru un kalmayana kadar karıştır.',
-        'Put {adds} in a bowl and mix until no dry flour remains.',
-      ),
+      t('Kaba {adds} koy ve kuru un kalmayana kadar karıştır.', 'Put {adds} in a bowl and mix until no dry flour remains.'),
       {
         adds: [{ ing: 'water' }, { ing: 'leaven' }, { ing: 'flour' }, { ing: 'salt' }],
         cue: t('Sıkı, dağınık bir hamur; kuru un yok.', 'A firm, shaggy dough with no dry flour.'),
@@ -62,10 +59,7 @@ export const P06: CatalogRecipe = {
       'active',
       10,
       t('Yağı ekle ve yoğur', 'Add the oil and knead'),
-      t(
-        'Hamura {adds} ekle ve pürüzsüz, sıkı bir hamur olana kadar yoğur.',
-        'Add {adds} to the dough and knead until smooth and firm.',
-      ),
+      t('Hamura {adds} ekle ve pürüzsüz, sıkı bir hamur olana kadar yoğur.', 'Add {adds} to the dough and knead until smooth and firm.'),
       {
         adds: [{ ing: 'oil' }],
         cue: t('Düşük hidrasyonlu hamur pürüzsüz, yapışmıyor.', 'The low-hydration dough is smooth and not sticky.'),
@@ -102,16 +96,18 @@ export const P06: CatalogRecipe = {
         'Bezeleri kapalı kapta mayalandır. Silvio Cicchi aynı gün toplam 6–8 saatlik fermantasyon kullanır.',
         'Proof the balls in a covered container. Silvio Cicchi uses a same-day fermentation of 6–8 hours in total.',
       ),
-      { cue: t('Bezeler yumuşamış ve biraz büyümüş; oklavada geri çekilmiyor.', 'Balls softened and grown a little; they no longer spring back under the pin.') },
+      {
+        cue: t('Bezeler yumuşamış ve biraz büyümüş; oklavada geri çekilmiyor.', 'Balls softened and grown a little; they no longer spring back under the pin.'),
+      },
     ),
     step(
       'roll',
       'shape',
       'active',
       3,
-      t('Oklavayla kağıt inceliğinde aç', 'Roll paper-thin'),
+      t('Oklavayla kâğıt inceliğinde aç', 'Roll paper-thin'),
       t(
-        'Bezeyi unlu tezgahta önce elle düzleştir, sonra oklavayla kenara kadar kağıt inceliğinde aç. Tondada kabarık kenar bırakılmaz.',
+        'Bezeyi unlu tezgahta önce elle düzleştir, sonra oklavayla kenara kadar kâğıt inceliğinde aç. Tondada kabarık kenar bırakılmaz.',
         'Flatten the ball by hand on a floured counter, then roll it paper-thin right to the edge with a rolling pin. A tonda has no raised rim.',
       ),
       { perRound: true, cue: t('Taban her yerde eşit ve çok ince, kenar kabarık değil.', 'Evenly very thin everywhere, no puffy rim.') },
@@ -122,7 +118,10 @@ export const P06: CatalogRecipe = {
       'active',
       1,
       t('Hafif malzeme', 'Light topping'),
-      t('Her pizzaya {adds} koy; ince tabanı ağırlaştırmamak için az malzeme kullan.', 'Top each pizza with {adds}; keep it light so the thin base stays crisp.'),
+      t(
+        'Her pizzaya {adds} koy; ince tabanı ağırlaştırmamak için az malzeme kullan.',
+        'Top each pizza with {adds}; keep it light so the thin base stays crisp.',
+      ),
       { perRound: true, adds: [{ ing: 'topping:sauce' }, { ing: 'topping:mozzarella' }, { ing: 'topping:oil' }] },
     ),
     step(
@@ -132,7 +131,7 @@ export const P06: CatalogRecipe = {
       [3, 8],
       t('Çıtır pişir', 'Bake crisp'),
       t(
-        'Önceden ısıtılmış taş veya çelik üzerinde pişir. Dishcrawl yaklaşık 300 °C\'de 3 dakika pişirir; ev fırınında süre daha uzundur.',
+        "Önceden ısıtılmış taş veya çelik üzerinde pişir. Dishcrawl yaklaşık 300 °C'de 3 dakika pişirir; ev fırınında süre daha uzundur.",
         'Bake on a preheated stone or steel. Dishcrawl bakes at about 300 °C for 3 minutes; a home oven takes longer.',
       ),
       { perRound: true, cue: t('Taban baştan sona sert ve çıtır, kenarlar hafif kızarık.', 'Base firm and crisp throughout, edges lightly browned.') },
@@ -150,7 +149,7 @@ export const P06: CatalogRecipe = {
   ],
   bakeNotes: t(
     'İncelenen kaynaklar tonda çapı vermiyor; 30 cm bu uygulamanın varsayımıdır. Düşük hamur yükü ve yüksek ısı çıtırlığı belirler.',
-    'The sources reviewed give no tonda diameter; 30 cm is this app\'s assumption. A low dough load and high heat give the crunch.',
+    "The sources reviewed give no tonda diameter; 30 cm is this app's assumption. A low dough load and high heat give the crunch.",
   ),
   troubleshooting: [
     {
@@ -192,28 +191,37 @@ export const P06: CatalogRecipe = {
       'Roman pizza',
       'Wikipedia',
       'recipe',
-      t('Tonda: ince tabanlı yuvarlak Roma pizzası; hamurdaki yağ çıtır tabana katkı verir.', 'Tonda: thin-based round Roman pizza; oil in the dough adds to the crisp base.'),
+      t(
+        'Tonda: ince tabanlı yuvarlak Roma pizzası; hamurdaki yağ çıtır tabana katkı verir.',
+        'Tonda: thin-based round Roman pizza; oil in the dough adds to the crisp base.',
+      ),
     ),
     src(
       'https://dishcrawl.com/tonda-romana-recipe/',
       'Tonda Romana (aka Scrocchiarella) Pizza Dough Recipe',
       'Dishcrawl',
       'recipe',
-      t('Düşük hidrasyon (%56), az zeytinyağı, oklavayla kağıt inceliğinde açma, yaklaşık 300 °C\'de 3 dk.', 'Low hydration (56 %), a little olive oil, rolled paper-thin, about 3 min at roughly 300 °C.'),
+      t(
+        "Düşük hidrasyon (%56), az zeytinyağı, oklavayla kâğıt inceliğinde açma, yaklaşık 300 °C'de 3 dk.",
+        'Low hydration (56 %), a little olive oil, rolled paper-thin, about 3 min at roughly 300 °C.',
+      ),
     ),
     src(
       'https://www.silviocicchi.com/pizzachef/pizza-alla-romana-ricetta-della-scrocchiarella/?lang=en',
       'Pizza alla Romana Recipe scrocchiarella',
       'Silvio Cicchi',
       'recipe',
-      t('Orta güçte un, %60 hidrasyon, hamurda yağ, 250 g bezeler, aynı gün 6–8 saat.', 'Medium-strength flour, 60 % hydration, oil in the dough, 250 g balls, 6–8 h the same day.'),
+      t(
+        'Orta güçte un, %60 hidrasyon, hamurda yağ, 250 g bezeler, aynı gün 6–8 saat.',
+        'Medium-strength flour, 60 % hydration, oil in the dough, 250 g balls, 6–8 h the same day.',
+      ),
     ),
     S.weekendBakery,
     S.gozneyBiga,
   ],
   adaptation: t(
     'Kaynaklardaki aralıkların ortasında bir ev uyarlamasıdır: %58 su (%56–60), %2,2 tuz (%2,0–2,4), %2 yağ (%1,1–3,2) ve %0,15 maya. 180 g beze ve 30 cm çap bu uygulamanın seçimidir; kaynaklar çap vermez. Geleneksel standart değildir.',
-    'A home adaptation in the middle of the source ranges: 58 % water (56–60 %), 2.2 % salt (2.0–2.4 %), 2 % oil (1.1–3.2 %) and 0.15 % yeast. The 180 g ball and 30 cm diameter are this app\'s choices; the sources give no diameter. Not a traditional standard.',
+    "A home adaptation in the middle of the source ranges: 58 % water (56–60 %), 2.2 % salt (2.0–2.4 %), 2 % oil (1.1–3.2 %) and 0.15 % yeast. The 180 g ball and 30 cm diameter are this app's choices; the sources give no diameter. Not a traditional standard.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

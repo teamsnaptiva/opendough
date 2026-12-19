@@ -1,14 +1,5 @@
 import type { IngredientRole } from '../domain/formula';
-import type {
-  AddRef,
-  CatalogIngredient,
-  ColdSupport,
-  L10n,
-  Phase,
-  ReasonKey,
-  Source,
-  StepDef,
-} from '../domain/types';
+import type { AddRef, CatalogIngredient, ColdSupport, L10n, Phase, ReasonKey, Source, StepDef } from '../domain/types';
 
 /** Shared building blocks for the catalog: ingredient names, step helpers, sources and reasons. */
 
@@ -92,10 +83,7 @@ export function homeFlow(o: HomeFlowOptions): StepDef[] {
       'active',
       o.mixMinutes,
       t('İlk karıştırma', 'First mix'),
-      t(
-        'Kaba {adds} koy ve kuru un kalmayana kadar karıştır.',
-        'Put {adds} in a bowl and mix until no dry flour remains.',
-      ),
+      t('Kaba {adds} koy ve kuru un kalmayana kadar karıştır.', 'Put {adds} in a bowl and mix until no dry flour remains.'),
       {
         adds: [{ ing: 'water', share: [185, 201] }, ...(o.firstAdds ?? []), { ing: 'leaven' }, { ing: 'flour' }],
         cue: t('Dağınık ama homojen, kuru un yok.', 'Shaggy but even, no dry flour.'),
@@ -126,7 +114,10 @@ export function homeFlow(o: HomeFlowOptions): StepDef[] {
         'active',
         2,
         t('Yağı yedir', 'Work in the oil'),
-        t('Yoğurmanın sonunda {adds} ekle ve hamur tamamen emene kadar yoğur.', 'At the end of kneading, add {adds} and knead until the dough has absorbed it.'),
+        t(
+          'Yoğurmanın sonunda {adds} ekle ve hamur tamamen emene kadar yoğur.',
+          'At the end of kneading, add {adds} and knead until the dough has absorbed it.',
+        ),
         { adds: o.lateAdds, cue: t('Yüzey parlak, yağ birikintisi yok.', 'Glossy surface, no pools of oil.') },
       ),
     );
@@ -198,7 +189,10 @@ export const S = {
     "Baker's Percentage",
     'King Arthur Baking',
     'technique',
-    t('Fırıncı yüzdesi: her malzeme unun yüzdesi olarak (örnek ekmek %66 su, %2 tuz).', "Baker's percentage: every ingredient as a percentage of flour (example bread 66 % water, 2 % salt)."),
+    t(
+      'Fırıncı yüzdesi: her malzeme unun yüzdesi olarak (örnek ekmek %66 su, %2 tuz).',
+      "Baker's percentage: every ingredient as a percentage of flour (example bread 66 % water, 2 % salt).",
+    ),
   ),
   kaInstantYeast: src(
     'https://www.kingarthurbaking.com/blog/2022/08/15/active-dry-versus-instant-yeast',
@@ -219,7 +213,10 @@ export const S = {
     'Pizza Crust Recipe',
     'King Arthur Baking',
     'recipe',
-    t('Instant mayalı, aynı gün yaklaşık 1 saat + 90 dakikada hazırlanan pizza hamuru.', 'Instant-yeast pizza dough ready the same day in about 1 hour + 90 minutes.'),
+    t(
+      'Instant mayalı, aynı gün yaklaşık 1 saat + 90 dakikada hazırlanan pizza hamuru.',
+      'Instant-yeast pizza dough ready the same day in about 1 hour + 90 minutes.',
+    ),
   ),
   kaYeastRef: src(
     'https://www.kingarthurbaking.com/pro/reference/yeast',
@@ -240,21 +237,27 @@ export const S = {
     'Preferment',
     'King Arthur Baking',
     'technique',
-    t('Biga, poolish ve levain tanımları; poolish %100 hidrasyon, bigada tuz yok.', 'Biga, poolish and levain definitions; poolish at 100 % hydration, no salt in biga.'),
+    t(
+      'Biga, poolish ve levain tanımları; poolish %100 hidrasyon, bigada tuz yok.',
+      'Biga, poolish and levain definitions; poolish at 100 % hydration, no salt in biga.',
+    ),
   ),
   weekendBakery: src(
     'https://www.weekendbakery.com/posts/more-artisan-bread-baking-tips-poolish-biga/',
     'Artisan bread baking tips: Poolish & biga',
     'Weekend Bakery',
     'technique',
-    t('Poolish 1:1 un-su; süreye göre instant maya oranları (12 saate kadar %0,1–0,2).', 'Poolish 1:1 flour to water; instant yeast by time (up to 12 h: 0.1–0.2 %).'),
+    t(
+      'Poolish 1:1 un-su; süreye göre instant maya oranları (12 saate kadar %0,1–0,2).',
+      'Poolish 1:1 flour to water; instant yeast by time (up to 12 h: 0.1–0.2 %).',
+    ),
   ),
   gozneyBiga: src(
     'https://gozney.com/blogs/recipes/100-biga-pizza-dough-recipe',
     '100% Biga Pizza Dough Recipe',
     'Gozney',
     'recipe',
-    t('%100 biga: un %100, su %45, maya %1; 16–18 °C\'de 16–18 saat.', '100 % biga: flour 100 %, water 45 %, yeast 1 %; 16–18 h at 16–18 °C.'),
+    t("%100 biga: un %100, su %45, maya %1; 16–18 °C'de 16–18 saat.", '100 % biga: flour 100 %, water 45 %, yeast 1 %; 16–18 h at 16–18 °C.'),
   ),
   scattiBiga: src(
     'https://www.scattidigusto.it/2017/01/27/lezioni-di-pizza-biga-vincente/',
@@ -275,14 +278,20 @@ export const S = {
     'Absolutely No-Knead Crusty-Chewy Bread Recipe',
     'King Arthur Baking',
     'technique',
-    t('Yoğurmasız: çok az instant maya, serin oda sıcaklığında 10–12 saat dinlenme.', 'No-knead: very little instant yeast, 10–12 h rest at cool room temperature.'),
+    t(
+      'Yoğurmasız: çok az instant maya, serin oda sıcaklığında 10–12 saat dinlenme.',
+      'No-knead: very little instant yeast, 10–12 h rest at cool room temperature.',
+    ),
   ),
   kaRefrigerate: src(
     'https://www.kingarthurbaking.com/blog/2021/09/28/how-to-refrigerate-bread-dough-to-bake-later',
     'Can you refrigerate bread dough and bake it later?',
     'King Arthur Baking',
     'technique',
-    t('Oda sıcaklığındaki mayalanmanın yerine 8–12 saat buzdolabı; sonra ısınma süresi.', 'Swap a room-temperature rise for 8–12 h in the fridge, then warm up before shaping.'),
+    t(
+      'Oda sıcaklığındaki mayalanmanın yerine 8–12 saat buzdolabı; sonra ısınma süresi.',
+      'Swap a room-temperature rise for 8–12 h in the fridge, then warm up before shaping.',
+    ),
   ),
   pmqLehmann: src(
     'https://www.pmq.com/in-lehmanns-terms-2',
@@ -296,28 +305,40 @@ export const S = {
     'Cooking Safely',
     'U.S. Department of Veterans Affairs',
     'safety',
-    t('Kıyma için güvenli iç sıcaklık 71 °C (160 °F); artıklar 74 °C (165 °F); 2 saat kuralı.', 'Safe internal temperature for ground meat 71 °C (160 °F); leftovers 74 °C (165 °F); the 2-hour rule.'),
+    t(
+      'Kıyma için güvenli iç sıcaklık 71 °C (160 °F); artıklar 74 °C (165 °F); 2 saat kuralı.',
+      'Safe internal temperature for ground meat 71 °C (160 °F); leftovers 74 °C (165 °F); the 2-hour rule.',
+    ),
   ),
   whoFiveKeys: src(
     'https://www.who.int/docs/librariesprovider2/default-document-library/5keys_en.pdf',
     'Five keys to safer food',
     'World Health Organization',
     'safety',
-    t('Gıdayı 70 °C\'ye kadar pişirmek; kıymaya özel dikkat; pişmiş gıdayı 2 saatten fazla oda sıcaklığında bırakmamak.', 'Cook food to 70 °C; minced meat needs special attention; do not leave cooked food at room temperature over 2 hours.'),
+    t(
+      "Gıdayı 70 °C'ye kadar pişirmek; kıymaya özel dikkat; pişmiş gıdayı 2 saatten fazla oda sıcaklığında bırakmamak.",
+      'Cook food to 70 °C; minced meat needs special attention; do not leave cooked food at room temperature over 2 hours.',
+    ),
   ),
   tobSafety: src(
     'https://guvenilirgida.tarimorman.gov.tr/Haber/Detay/15501',
     'Evde gıda güvenilirliği için 4 adım',
     'T.C. Tarım ve Orman Bakanlığı',
     'safety',
-    t('Pişmiş gıdayı 2 saat içinde soğut (32 °C üzerinde 1 saat), sığ kaplar, buzdolabı 4 °C veya altı.', 'Cool cooked food within 2 hours (1 hour above 32 °C), shallow containers, fridge at 4 °C or below.'),
+    t(
+      'Pişmiş gıdayı 2 saat içinde soğut (32 °C üzerinde 1 saat), sığ kaplar, buzdolabı 4 °C veya altı.',
+      'Cool cooked food within 2 hours (1 hour above 32 °C), shallow containers, fridge at 4 °C or below.',
+    ),
   ),
   fdaFlour: src(
     'https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know',
     'Handling Flour Safely: What You Need to Know',
     'U.S. Food and Drug Administration',
     'safety',
-    t('Çiğ un, hamur veya karışımı tadına bakma; güvenli yol pişirmektir.', 'Never eat or taste raw flour, dough or batter; cooking is the reliable way to make it safe.'),
+    t(
+      'Çiğ un, hamur veya karışımı tadına bakma; güvenli yol pişirmektir.',
+      'Never eat or taste raw flour, dough or batter; cooking is the reliable way to make it safe.',
+    ),
   ),
   cdcDough: src(
     'https://www.cdc.gov/food-safety/foods/no-raw-dough.html',
@@ -350,7 +371,7 @@ export const REASONS: Record<ReasonKey, L10n> = {
   ),
   yeastedStyle: t(
     'Bu stilin süreleri ve maya miktarı ticari mayaya göre kurulu. Ekşi maya kullanınca fermantasyon süreleri, asitlik ve doku tamamen değişir; ekşi mayalı akış ayrı bir tarif gerektirir (bkz. B02, B01).',
-    'This style\'s timings and yeast level are built around commercial yeast. Sourdough changes fermentation times, acidity and texture entirely and needs its own recipe (see B02, B01).',
+    "This style's timings and yeast level are built around commercial yeast. Sourdough changes fermentation times, acidity and texture entirely and needs its own recipe (see B02, B01).",
   ),
   sourdoughOnly: t(
     'Bu ekmek aktif ekşi mayayla (levain) tanımlanır. Ticari mayalı ön maya veya doğrudan hamur tarifin karakterini ve zamanlamasını değiştirir.',
@@ -370,7 +391,7 @@ export const REASONS: Record<ReasonKey, L10n> = {
   ),
   noKneadNeedsWet: t(
     'Yoğurmasız yöntemde gluten zamanla ve yüksek hidrasyonla gelişir (King Arthur örneği yaklaşık %100 su). Bu hamurun hidrasyonu yoğurmadan yeterli gelişim için düşük.',
-    'In the no-knead method the gluten develops over time with high hydration (King Arthur\'s example is about 100 % water). This dough is too low in hydration to develop without kneading.',
+    "In the no-knead method the gluten develops over time with high hydration (King Arthur's example is about 100 % water). This dough is too low in hydration to develop without kneading.",
   ),
   noKneadThinDough: t(
     'Bu stil ince ve eşit açılmak için güçlü, elastik bir gluten ağı ister. Yoğurmasız yöntem bu hamurda açarken yırtılma ve düzensiz kalınlık riski yaratır.',
@@ -386,11 +407,11 @@ export const REASONS: Record<ReasonKey, L10n> = {
   ),
   fullBigaLowWater: t(
     '%100 bigada suyun büyük bölümü (%45 civarı) ön mayada bağlanır. Bu hamurun düşük hidrasyonunda son hamura tuz, şeker ve yağı dağıtacak kadar su kalmaz.',
-    'In a 100 % biga most of the water (around 45 %) is locked in the preferment. At this dough\'s low hydration too little water is left for the final dough to dissolve the salt, sugar and oil.',
+    "In a 100 % biga most of the water (around 45 %) is locked in the preferment. At this dough's low hydration too little water is left for the final dough to dissolve the salt, sugar and oil.",
   ),
   alreadyCold: t(
     'Bu tarifin standart akışı zaten uzun bir buzdolabı aşaması içeriyor; ayrıca soğuk fermantasyon eklemek aynı aşamayı ikiler.',
-    'This recipe\'s standard flow already includes a long fridge stage; adding cold fermentation again would duplicate it.',
+    "This recipe's standard flow already includes a long fridge stage; adding cold fermentation again would duplicate it.",
   ),
 };
 

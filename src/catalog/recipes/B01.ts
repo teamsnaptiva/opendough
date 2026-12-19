@@ -112,15 +112,9 @@ export const B01: CatalogRecipe = {
       ),
       { cue: t('Çukurlar derin ama hamur sönmemiş.', 'Deep dimples, but the dough has not collapsed.') },
     ),
-    step(
-      'top',
-      'top',
-      'active',
-      1,
-      t('Yağ ve tuz', 'Oil and salt'),
-      t('Yüzeye {adds} serp.', 'Finish the surface with {adds}.'),
-      { adds: [{ ing: 'topping:oil' }, { ing: 'topping:flakysalt' }, { ing: 'topping:rosemary' }] },
-    ),
+    step('top', 'top', 'active', 1, t('Yağ ve tuz', 'Oil and salt'), t('Yüzeye {adds} serp.', 'Finish the surface with {adds}.'), {
+      adds: [{ ing: 'topping:oil' }, { ing: 'topping:flakysalt' }, { ing: 'topping:rosemary' }],
+    }),
     step(
       'bake',
       'bake',
@@ -139,7 +133,10 @@ export const B01: CatalogRecipe = {
       'passive',
       10,
       t('Dinlendir', 'Cool'),
-      t('Focaccia\'yı tepsiden çıkarıp tel ızgarada dinlendir ki altı nemlenmesin.', 'Lift the focaccia out of the pan onto a rack so the bottom does not steam.'),
+      t(
+        "Focaccia'yı tepsiden çıkarıp tel ızgarada dinlendir ki altı nemlenmesin.",
+        'Lift the focaccia out of the pan onto a rack so the bottom does not steam.',
+      ),
       { perRound: true },
     ),
   ],
@@ -153,7 +150,7 @@ export const B01: CatalogRecipe = {
   ],
   bakeNotes: t(
     'Fırın sıcaklığı uygulamanın varsayımıdır; tepsi büyüdükçe hamur yükünü (g/cm²) koruyarak hamur miktarını ölçekle.',
-    'The oven temperature is the app\'s assumption; for a larger pan, scale the dough by keeping the dough load (g/cm²) the same.',
+    "The oven temperature is the app's assumption; for a larger pan, scale the dough by keeping the dough load (g/cm²) the same.",
   ),
   troubleshooting: [
     {
@@ -185,10 +182,17 @@ export const B01: CatalogRecipe = {
         tempC: [24, 26],
       },
     },
-    cold: coldSupport('fold3', ['bulk'], [8, 24], 16, [60, 90], t(
-      'King Arthur bu focaccia\'yı tarifin kendi maya oranıyla 8–24 saat buzdolabında bekletip ardından 2–3 saat tepside mayalandırıyor. Oranı kendin gir.',
-      'King Arthur refrigerates this focaccia for 8–24 hours with the recipe\'s own yeast, then gives it a 2–3 hour pan rise. Enter your own amount.',
-    )),
+    cold: coldSupport(
+      'fold3',
+      ['bulk'],
+      [8, 24],
+      16,
+      [60, 90],
+      t(
+        "King Arthur bu focaccia'yı tarifin kendi maya oranıyla 8–24 saat buzdolabında bekletip ardından 2–3 saat tepside mayalandırıyor. Oranı kendin gir.",
+        "King Arthur refrigerates this focaccia for 8–24 hours with the recipe's own yeast, then gives it a 2–3 hour pan rise. Enter your own amount.",
+      ),
+    ),
     noKnead: {
       replaces: ['mix', 'rest1', 'fold1', 'rest2', 'fold2', 'rest3', 'fold3', 'bulk'],
       restHours: [10, 12],
@@ -212,8 +216,8 @@ export const B01: CatalogRecipe = {
     S.kaNoKnead,
   ],
   adaptation: t(
-    'Oranlar King Arthur Baking\'in Big and Bubbly Focaccia tarifinden hesaplanmıştır. Tepsi yükü (yaklaşık 1,3 g/cm²) sayfada verilmez; tarifin hamur ağırlığı ve 23 × 23 cm tepsiden bizim hesapladığımız değerdir. Tarif tuzlu su (salamura) kullanmaz; biberiye kaynakta olmayan isteğe bağlı bir öneridir. Fırın sıcaklığı uygulamanın varsayımıdır.',
-    'The ratios are worked out from King Arthur Baking\'s Big and Bubbly Focaccia. The dough load (about 1.3 g/cm²) is not stated on the page; we derived it from the recipe\'s dough weight and a 23 × 23 cm pan. The recipe uses no brine; rosemary is an optional suggestion not in the source. The oven temperature is the app\'s assumption.',
+    "Oranlar King Arthur Baking'in Big and Bubbly Focaccia tarifinden hesaplanmıştır. Tepsi yükü (yaklaşık 1,3 g/cm²) sayfada verilmez; tarifin hamur ağırlığı ve 23 × 23 cm tepsiden bizim hesapladığımız değerdir. Tarif tuzlu su (salamura) kullanmaz; biberiye kaynakta olmayan isteğe bağlı bir öneridir. Fırın sıcaklığı uygulamanın varsayımıdır.",
+    "The ratios are worked out from King Arthur Baking's Big and Bubbly Focaccia. The dough load (about 1.3 g/cm²) is not stated on the page; we derived it from the recipe's dough weight and a 23 × 23 cm pan. The recipe uses no brine; rosemary is an optional suggestion not in the source. The oven temperature is the app's assumption.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

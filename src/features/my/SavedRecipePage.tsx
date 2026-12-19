@@ -115,7 +115,10 @@ function SavedRecipeView({ saved, versions, catalog }: { saved: SavedRecipe; ver
   const changeSummary = (
     <div className="stack-sm">
       <h3>{t.recipe.versionSummary}</h3>
-      {!diff.scaleChanged && !diff.ratioChanged && diff.methods.length === 0 && !diff.rows.some((r) => r.section !== 'dough' && Math.abs(r.deltaGrams ?? 0) > 1e-9) ? (
+      {!diff.scaleChanged &&
+      !diff.ratioChanged &&
+      diff.methods.length === 0 &&
+      !diff.rows.some((r) => r.section !== 'dough' && Math.abs(r.deltaGrams ?? 0) > 1e-9) ? (
         <p className="small muted">{t.recipe.noChanges}</p>
       ) : (
         <ul className="bullets small">
@@ -154,10 +157,14 @@ function SavedRecipeView({ saved, versions, catalog }: { saved: SavedRecipe; ver
               label={saved.favorite ? t.my.unfavorite : t.my.makeFavorite}
               onClick={() => updateRecipeMeta(saved.id, { favorite: !saved.favorite }).catch(storageFailed)}
             />
-            <IconButton icon="edit" label={t.my.rename} onClick={() => {
-              setNewName(saved.name);
-              setRenaming(true);
-            }} />
+            <IconButton
+              icon="edit"
+              label={t.my.rename}
+              onClick={() => {
+                setNewName(saved.name);
+                setRenaming(true);
+              }}
+            />
           </>
         }
         banner={
@@ -187,7 +194,13 @@ function SavedRecipeView({ saved, versions, catalog }: { saved: SavedRecipe; ver
                 </div>
               </Notice>
             )}
-            <Disclosure title={<span className="row"><Icon name="history" /> {t.my.history} · {t.my.versions(versions.length)}</span>}>
+            <Disclosure
+              title={
+                <span className="row">
+                  <Icon name="history" /> {t.my.history} · {t.my.versions(versions.length)}
+                </span>
+              }
+            >
               <div className="stack-sm">
                 {versions.length > 1 && (
                   <div>
@@ -204,7 +217,11 @@ function SavedRecipeView({ saved, versions, catalog }: { saved: SavedRecipe; ver
                         <div className="row-between">
                           <span className="strong">
                             {t.my.version(v.number)} · {t.my.kinds[v.kind]}
-                            {v.id === current.id && <span className="chip ok" style={{ marginLeft: 8 }}>{t.my.current}</span>}
+                            {v.id === current.id && (
+                              <span className="chip ok" style={{ marginLeft: 8 }}>
+                                {t.my.current}
+                              </span>
+                            )}
                           </span>
                           <span className="tiny muted">{formatDateTime(v.createdAt, lang)}</span>
                         </div>
@@ -217,7 +234,13 @@ function SavedRecipeView({ saved, versions, catalog }: { saved: SavedRecipe; ver
                             </Link>
                           )}
                           {v.id !== current.id && (
-                            <Button size="sm" variant="ghost" icon="branch" title={t.my.branchHelp} onClick={() => setWork({ cfg: structuredClone(v.config), parentId: v.id })}>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              icon="branch"
+                              title={t.my.branchHelp}
+                              onClick={() => setWork({ cfg: structuredClone(v.config), parentId: v.id })}
+                            >
                               {t.my.branch}
                             </Button>
                           )}
@@ -237,8 +260,19 @@ function SavedRecipeView({ saved, versions, catalog }: { saved: SavedRecipe; ver
         }
         actions={
           <>
-            <ActionButton icon="book" variant={dirty || branching ? 'primary' : 'secondary'} label={t.recipe.saveVersion} disabled={!dirty && !branching} onClick={() => setSaving(true)} />
-            <ActionButton icon="journal" variant="secondary" label={t.recipe.logBake} onClick={() => navigate(`/bakes/new?recipe=${saved.id}&version=${parent.id}`)} />
+            <ActionButton
+              icon="book"
+              variant={dirty || branching ? 'primary' : 'secondary'}
+              label={t.recipe.saveVersion}
+              disabled={!dirty && !branching}
+              onClick={() => setSaving(true)}
+            />
+            <ActionButton
+              icon="journal"
+              variant="secondary"
+              label={t.recipe.logBake}
+              onClick={() => navigate(`/bakes/new?recipe=${saved.id}&version=${parent.id}`)}
+            />
             <ActionButton
               icon="download"
               variant="secondary"

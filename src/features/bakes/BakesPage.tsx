@@ -17,8 +17,7 @@ export function BakesPage() {
   const [selected, setSelected] = useState<string[]>([]);
   const list = (bakes ?? []).filter((b) => !style || b.code === style);
   const codes = [...new Set((bakes ?? []).map((b) => b.code))];
-  const toggle = (id: string) =>
-    setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= 2 ? [s[1]!, id] : [...s, id]));
+  const toggle = (id: string) => setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= 2 ? [s[1]!, id] : [...s, id]));
 
   return (
     <div className="stack">
@@ -72,7 +71,11 @@ export function BakesPage() {
               const checked = selected.includes(b.id);
               return (
                 <li key={b.id} className="list-row" style={{ listStyle: 'none' }}>
-                  <label className="check" style={{ minHeight: 44 }} aria-label={`${t.bakes.selectForCompare}: ${b.recipeName} ${formatDateTime(b.date, lang)}`}>
+                  <label
+                    className="check"
+                    style={{ minHeight: 44 }}
+                    aria-label={`${t.bakes.selectForCompare}: ${b.recipeName} ${formatDateTime(b.date, lang)}`}
+                  >
                     <input type="checkbox" checked={checked} onChange={() => toggle(b.id)} />
                   </label>
                   {r && <img className="thumb" src={illustrationUrl(r.code)} alt="" width={48} height={48} loading="lazy" />}

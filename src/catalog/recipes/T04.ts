@@ -18,12 +18,7 @@ export const T04: CatalogRecipe = {
     'Ekmeklik un. Kenarların katlanıp şeklini koruması için orta-güçlü bir un uygundur.',
     'Bread flour. A medium-strong flour lets the folded edges hold their shape.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 65, N.water),
-    ing('salt', 'salt', 1.5, N.salt),
-    ing('yeast', 'yeast', 0.5, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 65, N.water), ing('salt', 'salt', 1.5, N.salt), ing('yeast', 'yeast', 0.5, N.yeast)],
   yeastType: 'instant',
   fillingLimitRatio: 1,
   sections: [
@@ -122,7 +117,7 @@ export const T04: CatalogRecipe = {
       t('Kayık biçimi ver', 'Shape the boat'),
       t(
         'Bezeyi uzun bir oval olarak aç. Uzun kenarları bir parmak genişliğinde (1–2 cm) içe katla ve iki ucu sıkıştırarak kayık biçimi ver. Soğumuş harcı katlanan kenara kadar eşit yay.',
-        'Open the ball into a long oval. Fold the long edges inwards by a finger\'s width (1–2 cm) and pinch both ends to form a boat. Spread the cooled filling evenly up to the folded rim.',
+        "Open the ball into a long oval. Fold the long edges inwards by a finger's width (1–2 cm) and pinch both ends to form a boat. Spread the cooled filling evenly up to the folded rim.",
       ),
       { perRound: true, cue: t('Kenarlar kalkık ve kapalı, harç eşit dağılmış.', 'Raised, closed edges with evenly spread filling.') },
     ),
@@ -134,7 +129,7 @@ export const T04: CatalogRecipe = {
       t('Pişir', 'Bake'),
       t(
         'Fırının en yüksek ayarında, mümkünse taş üzerinde pişir. İstersen son birkaç dakikada ortasına {adds} kır ve beyazı pişene kadar beklet.',
-        'Bake at your oven\'s highest setting, on a stone if you have one. If you like, crack {adds} into the middle for the last few minutes and bake until the white is set.',
+        "Bake at your oven's highest setting, on a stone if you have one. If you like, crack {adds} into the middle for the last few minutes and bake until the white is set.",
       ),
       {
         perRound: true,
@@ -162,13 +157,16 @@ export const T04: CatalogRecipe = {
     t('Pide küreği veya düz tepsi', 'Pide peel or flat tray'),
   ],
   bakeNotes: t(
-    'Tescilli yakın örneklerde açık pide yüksek ısıda pişer: Ordu pidesi 250–350 °C\'de 8–10 dk, Derepazarı pidesi 270–300 °C\'de 12–20 dk. Ev fırınında en yüksek ayarı kullan ve alt tarafı kontrol et.',
-    'In the related registered pides the open pide bakes hot: Ordu pide 8–10 min at 250–350 °C, Derepazarı pide 12–20 min at 270–300 °C. Use your home oven\'s highest setting and check the underside.',
+    "Tescilli yakın örneklerde açık pide yüksek ısıda pişer: Ordu pidesi 250–350 °C'de 8–10 dk, Derepazarı pidesi 270–300 °C'de 12–20 dk. Ev fırınında en yüksek ayarı kullan ve alt tarafı kontrol et.",
+    "In the related registered pides the open pide bakes hot: Ordu pide 8–10 min at 250–350 °C, Derepazarı pide 12–20 min at 270–300 °C. Use your home oven's highest setting and check the underside.",
   ),
   troubleshooting: [
     {
       problem: t('Kenarlar pişerken açılıyor', 'Edges unfold while baking'),
-      fix: t('Katlamayı daha sıkı bastır ve uçları iyice sıkıştır; kenara yağ bulaştırma.', 'Press the fold harder and pinch the ends well; keep fat off the edges.'),
+      fix: t(
+        'Katlamayı daha sıkı bastır ve uçları iyice sıkıştır; kenara yağ bulaştırma.',
+        'Press the fold harder and pinch the ends well; keep fat off the edges.',
+      ),
     },
     {
       problem: t('Orta kısım hamur kalıyor', 'Middle stays doughy'),
@@ -198,8 +196,8 @@ export const T04: CatalogRecipe = {
       'Türk Patent ve Marka Kurumu',
       'registry',
       t(
-        'Açık kıymalı Derepazarı pidesi: 250–270 g hamur, 60 × 20 cm, en az 200 g harç, kenarlar parmak genişliğinde katlanır, 270–300 °C\'de 12–20 dk.',
-        'Open minced-meat Derepazarı pide: 250–270 g dough, 60 × 20 cm, at least 200 g filling, edges folded a finger\'s width, 12–20 min at 270–300 °C.',
+        "Açık kıymalı Derepazarı pidesi: 250–270 g hamur, 60 × 20 cm, en az 200 g harç, kenarlar parmak genişliğinde katlanır, 270–300 °C'de 12–20 dk.",
+        "Open minced-meat Derepazarı pide: 250–270 g dough, 60 × 20 cm, at least 200 g filling, edges folded a finger's width, 12–20 min at 270–300 °C.",
       ),
     ),
     src(
@@ -208,7 +206,7 @@ export const T04: CatalogRecipe = {
       'Türk Patent ve Marka Kurumu',
       'registry',
       t(
-        'Ordu pidesi: %50–80 su, %1–2 tuz, %2–2,5 yaş maya; 200 g hamur, 100–150 g harç; kenarlar 1–2 cm içe katlanır; 250–350 °C\'de 8–10 dk.',
+        "Ordu pidesi: %50–80 su, %1–2 tuz, %2–2,5 yaş maya; 200 g hamur, 100–150 g harç; kenarlar 1–2 cm içe katlanır; 250–350 °C'de 8–10 dk.",
         'Ordu pide: 50–80 % water, 1–2 % salt, 2–2.5 % fresh yeast; 200 g dough, 100–150 g filling; edges folded in 1–2 cm; 8–10 min at 250–350 °C.',
       ),
     ),

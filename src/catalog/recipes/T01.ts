@@ -19,12 +19,7 @@ export const T01: CatalogRecipe = {
     'Ekmeklik un. İnce açılıp yırtılmadan kapanabilmesi için orta-güçlü bir un uygundur.',
     'Bread flour. A medium-strong flour opens thin and closes without tearing.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 62, N.water),
-    ing('salt', 'salt', 2, N.salt),
-    ing('yeast', 'yeast', 2 / 3, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 62, N.water), ing('salt', 'salt', 2, N.salt), ing('yeast', 'yeast', 2 / 3, N.yeast)],
   yeastType: 'instant',
   fillingLimitRatio: 1,
   sections: [
@@ -74,13 +69,7 @@ export const T01: CatalogRecipe = {
       ),
       {
         during: 'rest1',
-        adds: [
-          { ing: 'filling:mince' },
-          { ing: 'filling:onion' },
-          { ing: 'filling:pepper' },
-          { ing: 'filling:salt' },
-          { ing: 'filling:blackpepper' },
-        ],
+        adds: [{ ing: 'filling:mince' }, { ing: 'filling:onion' }, { ing: 'filling:pepper' }, { ing: 'filling:salt' }, { ing: 'filling:blackpepper' }],
         cue: t('Kıymada pembe kalmamış, tavada su yok.', 'No pink left in the mince, no liquid in the pan.'),
       },
     ),
@@ -130,11 +119,18 @@ export const T01: CatalogRecipe = {
         'Önceden ısıtılmış fırında, mümkünse taş üzerinde, yüzey kızarıp alt taraf pişene kadar pişir. Fırından çıkınca üstüne {adds} sür.',
         'Bake in a preheated oven, on a stone if you have one, until the top is browned and the base is cooked. Brush with {adds} as it comes out.',
       ),
-      { perRound: true, adds: [{ ing: 'topping:butter' }], cue: t('Yüzey koyu altın, alt taraf kızarık ve sert.', 'Deep golden top, browned and firm underside.') },
+      {
+        perRound: true,
+        adds: [{ ing: 'topping:butter' }],
+        cue: t('Yüzey koyu altın, alt taraf kızarık ve sert.', 'Deep golden top, browned and firm underside.'),
+      },
     ),
   ],
   cues: [
-    t('Hamur %62 hidrasyonda sıkıca ama elastik; açarken geri çekilmiyor.', 'At 62 % hydration the dough is firm but elastic and does not spring back when opened.'),
+    t(
+      'Hamur %62 hidrasyonda sıkıca ama elastik; açarken geri çekilmiyor.',
+      'At 62 % hydration the dough is firm but elastic and does not spring back when opened.',
+    ),
     t('Harç kuru ve soğuk; hamura su salmıyor.', 'The filling is dry and cool and does not weep into the dough.'),
   ],
   equipment: [
@@ -143,13 +139,16 @@ export const T01: CatalogRecipe = {
     t('Pizza taşı veya ters çevrilmiş tepsi', 'Pizza stone or an inverted baking tray'),
   ],
   bakeNotes: t(
-    'Derepazarı Pidesi tescilinde (No. 324) kapalı kıymalı pide 270–300 °C\'de 12–20 dakika pişirilir. Ev fırınında en yüksek sıcaklığı kullan ve alt tarafın pişmesini kontrol et.',
-    'In the Derepazarı Pidesi registration (No. 324) the closed minced-meat pide bakes at 270–300 °C for 12–20 minutes. Use your home oven\'s highest setting and check that the underside is done.',
+    "Derepazarı Pidesi tescilinde (No. 324) kapalı kıymalı pide 270–300 °C'de 12–20 dakika pişirilir. Ev fırınında en yüksek sıcaklığı kullan ve alt tarafın pişmesini kontrol et.",
+    "In the Derepazarı Pidesi registration (No. 324) the closed minced-meat pide bakes at 270–300 °C for 12–20 minutes. Use your home oven's highest setting and check that the underside is done.",
   ),
   troubleshooting: [
     {
       problem: t('Pişerken dikiş açılıyor', 'Seam opens in the oven'),
-      fix: t('Harç sıcak veya yağlı olabilir: tamamen soğut, kenarlara yağ bulaştırma ve dikişi daha geniş bastır.', 'The filling may be warm or greasy: cool it fully, keep fat off the edges and press a wider seam.'),
+      fix: t(
+        'Harç sıcak veya yağlı olabilir: tamamen soğut, kenarlara yağ bulaştırma ve dikişi daha geniş bastır.',
+        'The filling may be warm or greasy: cool it fully, keep fat off the edges and press a wider seam.',
+      ),
     },
     {
       problem: t('Alt taraf hamur kalıyor', 'Underside stays doughy'),
@@ -157,7 +156,10 @@ export const T01: CatalogRecipe = {
     },
     {
       problem: t('Harç kuru ve sert', 'Filling is dry and hard'),
-      fix: t('Kıymayı yalnızca pişene kadar kavur; fazla kavurma suyu tamamen alır.', 'Cook the mince only until done; over-frying drives off all its moisture.'),
+      fix: t(
+        'Kıymayı yalnızca pişene kadar kavur; fazla kavurma suyu tamamen alır.',
+        'Cook the mince only until done; over-frying drives off all its moisture.',
+      ),
     },
   ],
   methods: {
@@ -189,8 +191,8 @@ export const T01: CatalogRecipe = {
       'Türk Patent ve Marka Kurumu',
       'registry',
       t(
-        'Komşu Rize\'nin tescilli kapalı kıymalı pidesi: önceden pişirilmiş harç, hava almayacak şekilde mühürleme, 270–300 °C\'de 12–20 dk.',
-        'Neighbouring Rize\'s registered closed minced-meat pide: pre-cooked filling, airtight sealing, 12–20 min at 270–300 °C.',
+        "Komşu Rize'nin tescilli kapalı kıymalı pidesi: önceden pişirilmiş harç, hava almayacak şekilde mühürleme, 270–300 °C'de 12–20 dk.",
+        "Neighbouring Rize's registered closed minced-meat pide: pre-cooked filling, airtight sealing, 12–20 min at 270–300 °C.",
       ),
     ),
     src(
@@ -205,7 +207,7 @@ export const T01: CatalogRecipe = {
     S.tobSafety,
   ],
   adaptation: t(
-    'Belirtimdeki iki parçalık ev reçetesidir (300 g un, 186 g su, 6 g tuz, 2 g instant maya). Trabzon kıymalı pidesi için tescil yoktur, yalnızca 2026\'da yapılmış bir başvuru vardır. Kapatma ve pişmiş harç kuralları komşu Derepazarı tesciline dayanır. Bu tarif resmî bir Trabzon tanımı değildir.',
+    "Belirtimdeki iki parçalık ev reçetesidir (300 g un, 186 g su, 6 g tuz, 2 g instant maya). Trabzon kıymalı pidesi için tescil yoktur, yalnızca 2026'da yapılmış bir başvuru vardır. Kapatma ve pişmiş harç kuralları komşu Derepazarı tesciline dayanır. Bu tarif resmî bir Trabzon tanımı değildir.",
     'The two-piece home recipe from the specification (300 g flour, 186 g water, 6 g salt, 2 g instant yeast). Trabzon minced-meat pide has no registration, only an application filed in 2026. The closing and cooked-filling rules follow the neighbouring Derepazarı registration. This recipe is not an official Trabzon definition.',
   ),
   safety: [COOKED_MINCE_NOTE, RAW_DOUGH_NOTE],

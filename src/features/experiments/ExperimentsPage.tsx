@@ -60,7 +60,14 @@ export function ExperimentsPage() {
         }
       />
       {list && list.length === 0 ? (
-        <Empty icon="flask" action={<Button variant="primary" icon="plus" onClick={() => setEdit(blank())}>{t.experiments.new}</Button>}>
+        <Empty
+          icon="flask"
+          action={
+            <Button variant="primary" icon="plus" onClick={() => setEdit(blank())}>
+              {t.experiments.new}
+            </Button>
+          }
+        >
           {t.experiments.empty}
         </Empty>
       ) : (
@@ -82,9 +89,24 @@ export function ExperimentsPage() {
                 </span>
               </summary>
               <div className="disclosure-body stack-sm">
-                {e.variable && <p className="small"><strong>{t.experiments.variable}: </strong>{e.variable}</p>}
-                {e.expected && <p className="small"><strong>{t.experiments.expected}: </strong>{e.expected}</p>}
-                {e.observation && <p className="small"><strong>{t.experiments.observation}: </strong>{e.observation}</p>}
+                {e.variable && (
+                  <p className="small">
+                    <strong>{t.experiments.variable}: </strong>
+                    {e.variable}
+                  </p>
+                )}
+                {e.expected && (
+                  <p className="small">
+                    <strong>{t.experiments.expected}: </strong>
+                    {e.expected}
+                  </p>
+                )}
+                {e.observation && (
+                  <p className="small">
+                    <strong>{t.experiments.observation}: </strong>
+                    {e.observation}
+                  </p>
+                )}
                 <h3>{t.experiments.bakes}</h3>
                 {e.bakeIds.length === 0 ? (
                   <p className="small muted">{t.experiments.noBakes}</p>
@@ -111,7 +133,9 @@ export function ExperimentsPage() {
                       onChange={setLink}
                       options={[
                         { value: '', label: t.common.choose },
-                        ...(bakes ?? []).filter((b) => !e.bakeIds.includes(b.id)).map((b) => ({ value: b.id, label: `${b.recipeName} · ${formatDateTime(b.date, lang)}` })),
+                        ...(bakes ?? [])
+                          .filter((b) => !e.bakeIds.includes(b.id))
+                          .map((b) => ({ value: b.id, label: `${b.recipeName} · ${formatDateTime(b.date, lang)}` })),
                       ]}
                     />
                   </div>
@@ -159,8 +183,19 @@ export function ExperimentsPage() {
       >
         {edit && (
           <>
-            <TextField label={t.experiments.titleField} value={edit.title} onChange={(v) => setEdit({ ...edit, title: v })} error={edit.title.trim() ? null : t.numberErrors.empty} />
-            <TextField label={t.experiments.variable} value={edit.variable} onChange={(v) => setEdit({ ...edit, variable: v })} hint={t.experiments.variableHelp} maxLength={500} />
+            <TextField
+              label={t.experiments.titleField}
+              value={edit.title}
+              onChange={(v) => setEdit({ ...edit, title: v })}
+              error={edit.title.trim() ? null : t.numberErrors.empty}
+            />
+            <TextField
+              label={t.experiments.variable}
+              value={edit.variable}
+              onChange={(v) => setEdit({ ...edit, variable: v })}
+              hint={t.experiments.variableHelp}
+              maxLength={500}
+            />
             <TextArea label={t.experiments.expected} value={edit.expected} onChange={(v) => setEdit({ ...edit, expected: v })} rows={2} maxLength={2000} />
             <TextArea label={t.experiments.observation} value={edit.observation} onChange={(v) => setEdit({ ...edit, observation: v })} rows={3} />
             <Segmented

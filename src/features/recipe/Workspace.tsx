@@ -6,6 +6,7 @@ import { Illustration } from '../../components/Illustration';
 import { Button, TabPanel, Tabs, useFeedback } from '../../components/ui';
 import { computeRecipe } from '../../domain/compute';
 import { formatPercent } from '../../domain/numbers';
+import { adjustFlowForRoom, referenceRoomC } from '../../domain/fermentation';
 import { buildTimeline } from '../../domain/schedule';
 import type { BakeSession } from '../../domain/session';
 import type { CatalogRecipe, RecipeConfig } from '../../domain/types';
@@ -50,7 +51,11 @@ export function Workspace(p: WorkspaceProps) {
       { replace: true },
     );
   const [ovenId, setOvenId] = useState<string | null>(settings.defaultOvenId);
-  const comp = useMemo(() => computeRecipe(p.recipe, p.cfg), [p.recipe, p.cfg]);
+  const base = useMemo(() => computeRecipe(p.recipe, p.cfg), [p.recipe, p.cfg]);
+  const refC = referenceRoomC(p.recipe.temperatures.roomC);
+  const roomC = settings.roomC ?? refC;
+  // fermentation times follow the user's room temperature everywhere: plan, steps and bake mode
+  const comp = useMemo(() => ({ ...base, flow: adjustFlowForRoom(base.flow, roomC, refC) }), [base, roomC, refC]);
   const tl = useMemo(() => buildTimeline(comp.flow, { count: p.cfg.scale.count, capacity: 1, preheatMinutes: null }), [comp.flow, p.cfg.scale.count]);
   const idBase = `ws-${p.recipe.code}`;
 
@@ -68,7 +73,7 @@ export function Workspace(p: WorkspaceProps) {
       }
       const ovens = await listAll('ovens');
       const oven = ovens.find((o) => o.id === ovenId);
-      const session = createSession(p.recipe, p.cfg, p.sessionName, p.sessionSource, oven?.capacity ?? 1, Date.now());
+      const session = createSession(p.recipe, p.cfg, p.sessionName, p.sessionSource, oven?.capacity ?? 1, Date.now(), comp.flow);
       await saveSession(session);
       navigate('/bake');
     } catch (e) {
@@ -111,13 +116,7 @@ export function Workspace(p: WorkspaceProps) {
         </div>
       </header>
 
-      <Tabs<Tab>
-        idBase={idBase}
-        label={p.title}
-        value={tab}
-        onChange={setTab}
-        tabs={TABS.map((x) => ({ value: x, label: t.recipe.tabs[x] }))}
-      />
+      <Tabs<Tab> idBase={idBase} label={p.title} value={tab} onChange={setTab} tabs={TABS.map((x) => ({ value: x, label: t.recipe.tabs[x] }))} />
 
       {tab === 'formula' && (
         <TabPanel idBase={idBase} value="formula">

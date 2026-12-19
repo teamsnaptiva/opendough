@@ -105,9 +105,7 @@ export const bakeSchema = z.object({
     stretch: score,
   }),
   nextChange: z.string().max(2000),
-  pizzas: z.array(
-    z.object({ id, label: z.string().max(200), toppings: z.string().max(2000), tasteNote: z.string().max(2000), score }),
-  ),
+  pizzas: z.array(z.object({ id, label: z.string().max(200), toppings: z.string().max(2000), tasteNote: z.string().max(2000), score })),
   experimentId: id.nullable(),
 });
 
@@ -175,6 +173,7 @@ export const settingsSchema = z.object({
   wakeLock: z.boolean(),
   sound: z.boolean(),
   lastBackupAt: nnum,
+  roomC: nnum.optional().default(null),
 });
 
 const sessionStepSchema = z.object({
@@ -198,10 +197,7 @@ export const sessionSchema = z.object({
   id,
   createdAt: num,
   recipeName: z.string(),
-  source: z.union([
-    z.object({ kind: z.literal('catalog'), code: z.string() }),
-    z.object({ kind: z.literal('saved'), recipeId: id, versionId: id }),
-  ]),
+  source: z.union([z.object({ kind: z.literal('catalog'), code: z.string() }), z.object({ kind: z.literal('saved'), recipeId: id, versionId: id })]),
   config: configSchema,
   steps: z.array(sessionStepSchema),
   current: z.number().int().min(0),
@@ -215,5 +211,8 @@ export const photoExportSchema = z.object({
   height: z.number().int().positive(),
   createdAt: num,
   /** base64 without the data: prefix */
-  data: z.string().min(1).regex(/^[A-Za-z0-9+/]+={0,2}$/, 'base64'),
+  data: z
+    .string()
+    .min(1)
+    .regex(/^[A-Za-z0-9+/]+={0,2}$/, 'base64'),
 });

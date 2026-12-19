@@ -18,7 +18,12 @@ const commands = read('reports/commands.json');
 const results = []; // { title, status, suite }
 if (vitest) {
   for (const file of vitest.testResults ?? []) {
-    for (const a of file.assertionResults ?? []) results.push({ title: [...(a.ancestorTitles ?? []), a.title].join(' > '), status: a.status === 'passed' ? 'passed' : a.status === 'failed' ? 'failed' : 'skipped', suite: 'unit' });
+    for (const a of file.assertionResults ?? [])
+      results.push({
+        title: [...(a.ancestorTitles ?? []), a.title].join(' > '),
+        status: a.status === 'passed' ? 'passed' : a.status === 'failed' ? 'failed' : 'skipped',
+        suite: 'unit',
+      });
   }
 }
 function walk(suite, path) {
@@ -63,9 +68,14 @@ const lines = [];
 lines.push('# OpenDough acceptance report', '');
 lines.push(`Generated: ${new Date().toISOString()}  `);
 lines.push(`Unit results: ${vitest ? `${results.filter((x) => x.suite === 'unit').length} tests` : 'missing (reports/vitest.json not found)'}  `);
-lines.push(`E2E results: ${pw ? `${results.filter((x) => x.suite === 'e2e').length} test runs (Chromium + WebKit)` : 'missing (reports/playwright.json not found)'}  `);
+lines.push(
+  `E2E results: ${pw ? `${results.filter((x) => x.suite === 'e2e').length} test runs (Chromium + WebKit)` : 'missing (reports/playwright.json not found)'}  `,
+);
 lines.push(`Requirements: ${rows.length}, passing: ${rows.length - failing}, not passing: ${failing}`, '');
-lines.push('A requirement is PASS only when every mapped test ran and passed and every mapped command exited 0. Nothing that did not run is counted as passed.', '');
+lines.push(
+  'A requirement is PASS only when every mapped test ran and passed and every mapped command exited 0. Nothing that did not run is counted as passed.',
+  '',
+);
 if (commands) {
   lines.push('## Commands', '', '| Command | Exit code | Duration |', '|---|---:|---:|');
   for (const c of commands) lines.push(`| \`${esc(c.cmd)}\` | ${c.exitCode} | ${(c.ms / 1000).toFixed(1)} s |`);

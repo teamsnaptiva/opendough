@@ -1,6 +1,19 @@
 import { useState } from 'react';
 import { useApp } from '../../app/AppContext';
-import { Button, Dialog, Empty, IconButton, Notice, NumberField, PageHead, Segmented, SelectField, TextArea, TextField, useFeedback } from '../../components/ui';
+import {
+  Button,
+  Dialog,
+  Empty,
+  IconButton,
+  Notice,
+  NumberField,
+  PageHead,
+  Segmented,
+  SelectField,
+  TextArea,
+  TextField,
+  useFeedback,
+} from '../../components/ui';
 import { formatNumber, RULES } from '../../domain/numbers';
 import { validateOven, type OvenProfile } from '../../domain/ovens';
 import { OVEN_TYPES, type OvenType } from '../../domain/types';
@@ -61,7 +74,14 @@ export function OvensPage() {
       />
       <Notice>{t.ovens.brandNote}</Notice>
       {ovens && ovens.length === 0 ? (
-        <Empty icon="oven" action={<Button variant="primary" icon="plus" onClick={() => setEdit(blank())}>{t.ovens.add}</Button>}>
+        <Empty
+          icon="oven"
+          action={
+            <Button variant="primary" icon="plus" onClick={() => setEdit(blank())}>
+              {t.ovens.add}
+            </Button>
+          }
+        >
           {t.ovens.empty}
         </Empty>
       ) : (
@@ -71,12 +91,18 @@ export function OvensPage() {
               <div className="main">
                 <div className="title">
                   {o.name}
-                  {settings.defaultOvenId === o.id && <span className="chip ok" style={{ marginLeft: 8 }}>{t.ovens.default}</span>}
+                  {settings.defaultOvenId === o.id && (
+                    <span className="chip ok" style={{ marginLeft: 8 }}>
+                      {t.ovens.default}
+                    </span>
+                  )}
                 </div>
                 <div className="sub">
                   {t.ovenTypes[o.type]} ·{' '}
-                  {o.shape === 'circle' ? `Ø ${formatNumber(o.diameterCm ?? 0, lang)} cm` : `${formatNumber(o.widthCm ?? 0, lang)} × ${formatNumber(o.depthCm ?? 0, lang)} cm`} ·{' '}
-                  {t.ovens.summary(formatNumber(o.maxTempC, lang), o.capacity)}
+                  {o.shape === 'circle'
+                    ? `Ø ${formatNumber(o.diameterCm ?? 0, lang)} cm`
+                    : `${formatNumber(o.widthCm ?? 0, lang)} × ${formatNumber(o.depthCm ?? 0, lang)} cm`}{' '}
+                  · {t.ovens.summary(formatNumber(o.maxTempC, lang), o.capacity)}
                 </div>
               </div>
               {settings.defaultOvenId !== o.id && (
@@ -117,13 +143,29 @@ export function OvensPage() {
       >
         {edit && (
           <>
-            <TextField label={t.ovens.name} value={edit.name} onChange={(v) => setEdit({ ...edit, name: v })} error={edit.name.trim() ? null : t.numberErrors.empty} />
-            <SelectField<OvenType> label={t.ovens.type} value={edit.type} onChange={(v) => setEdit({ ...edit, type: v })} options={OVEN_TYPES.map((o) => ({ value: o, label: t.ovenTypes[o] }))} />
+            <TextField
+              label={t.ovens.name}
+              value={edit.name}
+              onChange={(v) => setEdit({ ...edit, name: v })}
+              error={edit.name.trim() ? null : t.numberErrors.empty}
+            />
+            <SelectField<OvenType>
+              label={t.ovens.type}
+              value={edit.type}
+              onChange={(v) => setEdit({ ...edit, type: v })}
+              options={OVEN_TYPES.map((o) => ({ value: o, label: t.ovenTypes[o] }))}
+            />
             <Segmented
               legend={t.ovens.shape}
               value={edit.shape}
               onChange={(v) =>
-                setEdit({ ...edit, shape: v, diameterCm: v === 'circle' ? edit.diameterCm ?? 33 : edit.diameterCm, widthCm: v === 'rect' ? edit.widthCm ?? 44 : edit.widthCm, depthCm: v === 'rect' ? edit.depthCm ?? 36 : edit.depthCm })
+                setEdit({
+                  ...edit,
+                  shape: v,
+                  diameterCm: v === 'circle' ? (edit.diameterCm ?? 33) : edit.diameterCm,
+                  widthCm: v === 'rect' ? (edit.widthCm ?? 44) : edit.widthCm,
+                  depthCm: v === 'rect' ? (edit.depthCm ?? 36) : edit.depthCm,
+                })
               }
               options={[
                 { value: 'rect', label: t.ovens.rect },
@@ -140,8 +182,20 @@ export function OvensPage() {
                 </>
               )}
               <NumberField label={t.ovens.maxTemp} value={edit.maxTempC} rule={{ min: 1, max: 600 }} onCommit={(v) => setEdit({ ...edit, maxTempC: v })} />
-              <NumberField label={t.ovens.capacity} value={edit.capacity} rule={RULES.count} stepper maxFraction={0} onCommit={(v) => setEdit({ ...edit, capacity: v })} />
-              <NumberField label={t.ovens.preheat} value={edit.preheatMinutes} rule={{ min: 0, max: 240 }} onCommit={(v) => setEdit({ ...edit, preheatMinutes: v })} />
+              <NumberField
+                label={t.ovens.capacity}
+                value={edit.capacity}
+                rule={RULES.count}
+                stepper
+                maxFraction={0}
+                onCommit={(v) => setEdit({ ...edit, capacity: v })}
+              />
+              <NumberField
+                label={t.ovens.preheat}
+                value={edit.preheatMinutes}
+                rule={{ min: 0, max: 240 }}
+                onCommit={(v) => setEdit({ ...edit, preheatMinutes: v })}
+              />
             </div>
             {err('maxTempC') && <p className="error small">{t.ovens.maxTemp}</p>}
             <TextArea label={t.common.notes} value={edit.notes} onChange={(v) => setEdit({ ...edit, notes: v })} rows={2} maxLength={2000} />

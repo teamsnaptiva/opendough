@@ -45,17 +45,17 @@ const PF_MIX: Record<Exclude<Build, 'direct'>, { title: L10n; text: L10n; cue: L
 const PF_REST: Record<Exclude<Build, 'direct'>, { title: L10n; text: L10n; cue: L10n }> = {
   partialBiga: {
     title: { tr: 'Biga fermantasyonu', en: 'Biga fermentation' },
-    text: { tr: 'Kabı kapat, yaklaşık {temp} °C\'de {hours} saat beklet.', en: 'Cover and leave at about {temp} °C for {hours} hours.' },
+    text: { tr: "Kabı kapat, yaklaşık {temp} °C'de {hours} saat beklet.", en: 'Cover and leave at about {temp} °C for {hours} hours.' },
     cue: { tr: 'Hacmi artmış, içi lifli ve hafif alkol kokulu.', en: 'Grown in volume, stringy inside, with a light alcohol smell.' },
   },
   fullBiga: {
     title: { tr: 'Biga fermantasyonu', en: 'Biga fermentation' },
-    text: { tr: 'Kabı kapat, yaklaşık {temp} °C\'de {hours} saat beklet.', en: 'Cover and leave at about {temp} °C for {hours} hours.' },
+    text: { tr: "Kabı kapat, yaklaşık {temp} °C'de {hours} saat beklet.", en: 'Cover and leave at about {temp} °C for {hours} hours.' },
     cue: { tr: 'Hacmi artmış, içi lifli ve hafif alkol kokulu.', en: 'Grown in volume, stringy inside, with a light alcohol smell.' },
   },
   poolish: {
     title: { tr: 'Poolish fermantasyonu', en: 'Poolish fermentation' },
-    text: { tr: 'Kabı kapat, yaklaşık {temp} °C\'de {hours} saat beklet.', en: 'Cover and leave at about {temp} °C for {hours} hours.' },
+    text: { tr: "Kabı kapat, yaklaşık {temp} °C'de {hours} saat beklet.", en: 'Cover and leave at about {temp} °C for {hours} hours.' },
     cue: {
       tr: 'Yüzey kabarcıklarla dolu, ortası hafifçe çökmeye başlamış.',
       en: 'Surface covered in bubbles, the centre just starting to sink.',
@@ -63,7 +63,7 @@ const PF_REST: Record<Exclude<Build, 'direct'>, { title: L10n; text: L10n; cue: 
   },
   sourdough: {
     title: { tr: 'Levain olgunlaşması', en: 'Levain ripening' },
-    text: { tr: 'Kabı kapat, yaklaşık {temp} °C\'de {hours} saat beklet.', en: 'Cover and leave at about {temp} °C for {hours} hours.' },
+    text: { tr: "Kabı kapat, yaklaşık {temp} °C'de {hours} saat beklet.", en: 'Cover and leave at about {temp} °C for {hours} hours.' },
     cue: { tr: 'En az iki katına çıkmış, kubbeli ve kabarcıklı.', en: 'At least doubled, domed and bubbly.' },
   },
 };

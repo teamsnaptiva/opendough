@@ -109,7 +109,9 @@ function CatalogRecipeView({ recipe }: { recipe: CatalogRecipe }) {
               icon="download"
               variant="secondary"
               label={t.recipe.exportMd}
-              onClick={() => downloadText(`${safeFilename(recipe.name[lang])}.md`, recipeToMarkdown(recipe, cfg, { name: recipe.name[lang] }, lang), 'text/markdown')}
+              onClick={() =>
+                downloadText(`${safeFilename(recipe.name[lang])}.md`, recipeToMarkdown(recipe, cfg, { name: recipe.name[lang] }, lang), 'text/markdown')
+              }
             />
           </>
         }

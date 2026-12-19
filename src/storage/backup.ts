@@ -14,7 +14,6 @@ import type { Settings } from '../domain/settings';
 import { getDB, type StoredPhoto } from './db';
 import { APP_VERSION, guard, notify } from './repo';
 
-
 export async function exportBackup(): Promise<Backup> {
   const db = await getDB();
   const [recipes, versions, bakes, experiments, flours, prices, ovens, photos, settingsRec, sessionRec] = await Promise.all([
@@ -99,4 +98,3 @@ export async function applyImport(plan: ImportPlan): Promise<void> {
   });
   notify(...STORE_NAMES, 'settings', 'session');
 }
-

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../app/AppContext';
 import { Icon } from '../../components/Icon';
-import { Button, IconButton, Notice, NumberField, Segmented, SelectField, TableWrap, TextField } from '../../components/ui';
+import { Button, IconButton, Notice, NumberField, Segmented, SelectField, TableWrap, TextField, useFeedback } from '../../components/ui';
 import { REASONS } from '../../catalog/common';
 import {
   defaultBuildParams,
@@ -12,6 +12,7 @@ import {
   type Line,
   type RecipeComputation,
 } from '../../domain/compute';
+import { guideFor, midpoint, type YeastGuideRow } from '../../domain/fermentation';
 import type { IngredientRole } from '../../domain/formula';
 import { BUILD_LABELS, PROCESS_LABELS, YEAST_LABELS } from '../../domain/labels';
 import { formatGrams, formatNumber, formatPercent, RULES } from '../../domain/numbers';
@@ -107,7 +108,13 @@ export function ScalerCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
           <NumberField label={t.recipe.countUnit(unit)} value={cfg.scale.count} onCommit={setCount} rule={RULES.count} stepper maxFraction={0} />
           <div className="quick-counts" role="group" aria-label={t.recipe.quickCount}>
             {[2, 4, 6].map((n) => (
-              <Button key={n} size="sm" variant={cfg.scale.count === n ? 'primary' : 'secondary'} aria-pressed={cfg.scale.count === n} onClick={() => setCount(n)}>
+              <Button
+                key={n}
+                size="sm"
+                variant={cfg.scale.count === n ? 'primary' : 'secondary'}
+                aria-pressed={cfg.scale.count === n}
+                onClick={() => setCount(n)}
+              >
                 {n}
               </Button>
             ))}
@@ -313,7 +320,11 @@ export function PercentCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
                 hint={grams(c.id) !== undefined ? formatGrams(grams(c.id)!, lang) : undefined}
               />
             </div>
-            <IconButton icon="trash" label={`${t.common.remove}: ${c.name}`} onClick={() => setCfg((x) => ({ ...x, custom: x.custom.filter((y) => y.id !== c.id) }))} />
+            <IconButton
+              icon="trash"
+              label={`${t.common.remove}: ${c.name}`}
+              onClick={() => setCfg((x) => ({ ...x, custom: x.custom.filter((y) => y.id !== c.id) }))}
+            />
           </div>
         ))}
       </div>
@@ -326,6 +337,7 @@ export function PercentCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
             options={(['instant', 'activeDry', 'fresh'] as const).map((y) => ({ value: y, label: YEAST_LABELS[y][lang] }))}
           />
           <p className="tiny muted">{t.recipe.yeastAssumption}</p>
+          {directYeast && <YeastGuide context="room" onUse={(v) => setPct('yeast', v)} />}
         </div>
       )}
       {!hasYeast && <p className="small muted">{t.recipe.yeastNone}</p>}
@@ -367,7 +379,12 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
   const bp = cfg.buildParams;
   const setBp = (patch: Partial<RecipeConfig['buildParams']>) => setCfg((c) => ({ ...c, buildParams: { ...c.buildParams, ...patch } }));
   const chooseBuild = (b: Build) =>
-    setCfg((c) => ({ ...c, build: b, buildParams: defaultBuildParams(recipe, b), process: b !== 'direct' && c.process === 'noKnead' ? 'standard' : c.process }));
+    setCfg((c) => ({
+      ...c,
+      build: b,
+      buildParams: defaultBuildParams(recipe, b),
+      process: b !== 'direct' && c.process === 'noKnead' ? 'standard' : c.process,
+    }));
   const support = cfg.build === 'direct' ? null : cfg.build === 'sourdough' ? recipe.methods.builds.sourdough : recipe.methods.builds[cfg.build];
   const yeastIn = (pct: number) => convertYeast(pct, 'instant', cfg.yeastType);
   const yeastOut = (pct: number) => convertYeast(pct, cfg.yeastType, 'instant');
@@ -384,38 +401,58 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
         <legend className="field-label" style={{ marginBottom: 6 }}>
           {t.recipe.build}
         </legend>
-        {BUILDS.map((b) => {
-          const ok = isBuildSupported(recipe, b);
-          const reason = recipe.methods.reasons[b];
-          return (
-            <label key={b} className="option">
-              <input type="radio" name="build" value={b} checked={cfg.build === b} disabled={!ok} onChange={() => chooseBuild(b)} />
-              <span>
-                <span className="option-title">{BUILD_LABELS[b][lang]}</span>
-                {!ok && reason && (
-                  <span className="option-desc" style={{ display: 'block' }}>
-                    <span className="strong">{t.recipe.unsupported}. </span>
-                    {REASONS[reason][lang]}
-                  </span>
-                )}
-              </span>
-            </label>
-          );
-        })}
+        {BUILDS.filter((b) => isBuildSupported(recipe, b)).map((b) => (
+          <label key={b} className="option">
+            <input type="radio" name="build" value={b} checked={cfg.build === b} onChange={() => chooseBuild(b)} />
+            <span className="option-title">{BUILD_LABELS[b][lang]}</span>
+          </label>
+        ))}
       </fieldset>
 
       {support && cfg.build !== 'sourdough' && 'flourPct' in support && (
         <div className="card tint flat stack-sm">
-          <p className="small">{t.recipe.prefHelp(`${formatNumber(support.tempC[0], lang)}–${formatNumber(support.tempC[1], lang)}`, `${formatNumber(support.hours[0], lang)}–${formatNumber(support.hours[1], lang)}`)}</p>
+          <p className="small">
+            {t.recipe.prefHelp(
+              `${formatNumber(support.tempC[0], lang)}–${formatNumber(support.tempC[1], lang)}`,
+              `${formatNumber(support.hours[0], lang)}–${formatNumber(support.hours[1], lang)}`,
+            )}
+          </p>
           <div className="grid-3">
             <NumberField label={t.recipe.prefFlourPct} value={bp.flourPct} rule={{ min: 0, max: 100 }} suffix="%" onCommit={(v) => setBp({ flourPct: v })} />
-            <NumberField label={t.recipe.prefHydration} value={bp.hydrationPct} rule={{ min: 0, max: 200 }} suffix="%" onCommit={(v) => setBp({ hydrationPct: v })} />
-            <NumberField label={`${t.recipe.prefYeast} · ${yName}`} value={yeastIn(bp.yeastPct)} rule={RULES.percent} suffix="%" step={0.05} onCommit={(v) => setBp({ yeastPct: yeastOut(v) })} />
+            <NumberField
+              label={t.recipe.prefHydration}
+              value={bp.hydrationPct}
+              rule={{ min: 0, max: 200 }}
+              suffix="%"
+              onCommit={(v) => setBp({ hydrationPct: v })}
+            />
+            <NumberField
+              label={`${t.recipe.prefYeast} · ${yName}`}
+              value={yeastIn(bp.yeastPct)}
+              rule={RULES.percent}
+              suffix="%"
+              step={0.05}
+              onCommit={(v) => setBp({ yeastPct: yeastOut(v) })}
+            />
             {cfg.process !== 'coldFerment' && (
-              <NumberField label={`${t.recipe.finalYeast} · ${yName}`} value={yeastIn(bp.finalYeastPct)} rule={RULES.percent} suffix="%" step={0.05} onCommit={(v) => setBp({ finalYeastPct: yeastOut(v) })} />
+              <NumberField
+                label={`${t.recipe.finalYeast} · ${yName}`}
+                value={yeastIn(bp.finalYeastPct)}
+                rule={RULES.percent}
+                suffix="%"
+                step={0.05}
+                onCommit={(v) => setBp({ finalYeastPct: yeastOut(v) })}
+              />
             )}
-            <NumberField label={t.recipe.prefHours} value={bp.hours} rule={{ min: support.hours[0], max: support.hours[1] }} onCommit={(v) => setBp({ hours: v })} hint={`${formatNumber(support.hours[0], lang)}–${formatNumber(support.hours[1], lang)}`} />
+            <NumberField
+              label={t.recipe.prefHours}
+              value={bp.hours}
+              rule={{ min: support.hours[0], max: support.hours[1] }}
+              onCommit={(v) => setBp({ hours: v })}
+              hint={`${formatNumber(support.hours[0], lang)}–${formatNumber(support.hours[1], lang)}`}
+            />
           </div>
+          {cfg.build === 'poolish' && <YeastGuide context="poolish" onUse={(v) => setBp({ yeastPct: v })} />}
         </div>
       )}
       {cfg.build === 'sourdough' && recipe.methods.builds.sourdough && (
@@ -428,7 +465,13 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
           </p>
           <div className="grid-3">
             <NumberField label={t.recipe.levainPct} value={bp.levainPct} rule={{ min: 0, max: 100 }} suffix="%" onCommit={(v) => setBp({ levainPct: v })} />
-            <NumberField label={t.recipe.starterHydration} value={bp.starterHydrationPct} rule={{ min: 0, max: 400 }} suffix="%" onCommit={(v) => setBp({ starterHydrationPct: v })} />
+            <NumberField
+              label={t.recipe.starterHydration}
+              value={bp.starterHydrationPct}
+              rule={{ min: 0, max: 400 }}
+              suffix="%"
+              onCommit={(v) => setBp({ starterHydrationPct: v })}
+            />
             <NumberField
               label={t.recipe.prefHours}
               value={bp.hours}
@@ -439,9 +482,24 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
           <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
             <legend className="field-label">{t.recipe.feedRatio}</legend>
             <div className="grid-3">
-              <NumberField label={t.recipe.feedStarter} value={bp.feed.starter} rule={{ min: 0, max: 100 }} onCommit={(v) => setBp({ feed: { ...bp.feed, starter: v } })} />
-              <NumberField label={t.recipe.feedFlour} value={bp.feed.flour} rule={{ min: 0, max: 100 }} onCommit={(v) => setBp({ feed: { ...bp.feed, flour: v } })} />
-              <NumberField label={t.recipe.feedWater} value={bp.feed.water} rule={{ min: 0, max: 100 }} onCommit={(v) => setBp({ feed: { ...bp.feed, water: v } })} />
+              <NumberField
+                label={t.recipe.feedStarter}
+                value={bp.feed.starter}
+                rule={{ min: 0, max: 100 }}
+                onCommit={(v) => setBp({ feed: { ...bp.feed, starter: v } })}
+              />
+              <NumberField
+                label={t.recipe.feedFlour}
+                value={bp.feed.flour}
+                rule={{ min: 0, max: 100 }}
+                onCommit={(v) => setBp({ feed: { ...bp.feed, flour: v } })}
+              />
+              <NumberField
+                label={t.recipe.feedWater}
+                value={bp.feed.water}
+                rule={{ min: 0, max: 100 }}
+                onCommit={(v) => setBp({ feed: { ...bp.feed, water: v } })}
+              />
             </div>
           </fieldset>
           <p className="small">
@@ -456,10 +514,8 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
         <legend className="field-label" style={{ marginBottom: 6 }}>
           {t.recipe.process}
         </legend>
-        {PROCESSES.map((p: Process) => {
-          const supported = isProcessSupported(recipe, p);
+        {PROCESSES.filter((p) => isProcessSupported(recipe, p)).map((p: Process) => {
           const blockedByBuild = p === 'noKnead' && cfg.build !== 'direct';
-          const reason = recipe.methods.reasons[p];
           return (
             <label key={p} className="option">
               <input
@@ -467,18 +523,12 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
                 name="process"
                 value={p}
                 checked={cfg.process === p}
-                disabled={!supported || blockedByBuild}
+                disabled={blockedByBuild}
                 onChange={() => setCfg((c) => ({ ...c, process: p }))}
               />
               <span>
                 <span className="option-title">{PROCESS_LABELS[p][lang]}</span>
-                {!supported && reason && (
-                  <span className="option-desc" style={{ display: 'block' }}>
-                    <span className="strong">{t.recipe.unsupported}. </span>
-                    {REASONS[reason][lang]}
-                  </span>
-                )}
-                {supported && blockedByBuild && (
+                {blockedByBuild && (
                   <span className="option-desc" style={{ display: 'block' }}>
                     {t.recipe.noKneadDirectOnly}
                   </span>
@@ -488,10 +538,12 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
           );
         })}
       </fieldset>
+      <UnsupportedMethods recipe={recipe} />
 
       {cfg.process === 'coldFerment' && recipe.methods.cold && (
         <div className="card tint flat stack-sm">
           <Notice kind="warn">{recipe.methods.cold.hint[lang]}</Notice>
+          <YeastGuide context="cold" onUse={(v) => setCfg((c) => ({ ...c, coldYeastPct: v }))} />
           <div className="grid-2">
             <NumberField
               label={`${t.recipe.coldYeast} · ${yName}`}
@@ -529,6 +581,107 @@ export function MethodCard({ recipe, cfg, setCfg, comp }: FormulaProps) {
       )}
       <ErrorList errors={comp.errors.filter((e) => e.code === 'preferment' || e.code === 'coldYeastRequired' || e.code === 'noKneadDirectOnly')} />
     </section>
+  );
+}
+
+/** Methods this recipe does not support, grouped by reason so each explanation appears once. */
+function UnsupportedMethods({ recipe }: { recipe: CatalogRecipe }) {
+  const { t, lang } = useApp();
+  const groups = new Map<string, string[]>();
+  for (const b of BUILDS) {
+    const r = recipe.methods.reasons[b];
+    if (!isBuildSupported(recipe, b) && r) groups.set(r, [...(groups.get(r) ?? []), BUILD_LABELS[b][lang]]);
+  }
+  for (const p of PROCESSES) {
+    const r = recipe.methods.reasons[p];
+    if (!isProcessSupported(recipe, p) && r) groups.set(r, [...(groups.get(r) ?? []), PROCESS_LABELS[p][lang]]);
+  }
+  if (groups.size === 0) return null;
+  const names = [...groups.values()].flat();
+  return (
+    <details className="disclosure">
+      <summary>
+        <span>
+          {t.recipe.unsupportedTitle} <span className="muted small">({names.length})</span>
+        </span>
+      </summary>
+      <div className="disclosure-body stack-sm">
+        {[...groups.entries()].map(([reason, list]) => (
+          <div key={reason} className="stack-sm" style={{ gap: 4 }}>
+            <p className="small strong">{list.join(', ')}</p>
+            <p className="small muted">{REASONS[reason as keyof typeof REASONS][lang]}</p>
+          </div>
+        ))}
+      </div>
+    </details>
+  );
+}
+
+/** Published yeast reference points with their sources; a row is applied only when the user chooses it. */
+function YeastGuide({ context, onUse }: { context: YeastGuideRow['context']; onUse: (instantPct: number) => void }) {
+  const { t, lang } = useApp();
+  const { toast } = useFeedback();
+  const rows = guideFor(context);
+  return (
+    <details className="disclosure">
+      <summary>{t.recipe.yeastGuide}</summary>
+      <div className="disclosure-body stack-sm">
+        <p className="tiny muted">{t.recipe.yeastGuideHelp}</p>
+        <TableWrap label={t.recipe.yeastGuide}>
+          <table className="table">
+            <thead>
+              <tr>
+                <th scope="col">{t.recipe.guideCondition}</th>
+                <th scope="col" className="r">
+                  {t.recipe.guideYeast}
+                </th>
+                <th scope="col">{t.recipe.guideSource}</th>
+                <th scope="col">
+                  <span className="sr-only">{t.recipe.useValue}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => {
+                const v = midpoint(row);
+                const pct =
+                  row.pct[0] === row.pct[1] ? formatPercent(row.pct[0], lang, 2) : `${formatPercent(row.pct[0], lang, 2)}–${formatNumber(row.pct[1], lang, 2)}`;
+                return (
+                  <tr key={row.id}>
+                    <th scope="row" style={{ fontWeight: 560 }}>
+                      {row.condition[lang]}
+                    </th>
+                    <td className="r">
+                      <span className="strong">{pct}</span>
+                      <span className="tiny muted" style={{ display: 'block' }}>
+                        {row.yeastNote[lang]}
+                      </span>
+                    </td>
+                    <td className="small">
+                      <a href={row.source.url} target="_blank" rel="noopener noreferrer">
+                        {row.source.publisher}
+                      </a>
+                    </td>
+                    <td>
+                      <Button
+                        size="sm"
+                        aria-label={`${t.recipe.useValue}: ${row.condition[lang]}`}
+                        onClick={() => {
+                          onUse(v);
+                          toast(t.recipe.usedValue(formatNumber(v, lang, 3)));
+                        }}
+                      >
+                        {t.recipe.useValue}
+                      </Button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </TableWrap>
+      </div>
+    </details>
   );
 }
 

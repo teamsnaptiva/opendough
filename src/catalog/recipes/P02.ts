@@ -15,16 +15,8 @@ export const P02: CatalogRecipe = {
   defaultCount: 2,
   defaultPieceWeight: 250,
   shape: { kind: 'round', diameterCm: 30 },
-  flourSpec: t(
-    'Uzun fermantasyona dayanıklı, güçlü Tip 0 veya 00 pizza unu.',
-    'A strong Type 0 or 00 pizza flour that tolerates long fermentation.',
-  ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour00),
-    ing('water', 'water', 70, N.water),
-    ing('salt', 'salt', 2.3, N.salt),
-    ing('yeast', 'yeast', 0.15, N.yeast),
-  ],
+  flourSpec: t('Uzun fermantasyona dayanıklı, güçlü Tip 0 veya 00 pizza unu.', 'A strong Type 0 or 00 pizza flour that tolerates long fermentation.'),
+  dough: [ing('flour', 'flour', 100, N.flour00), ing('water', 'water', 70, N.water), ing('salt', 'salt', 2.3, N.salt), ing('yeast', 'yeast', 0.15, N.yeast)],
   yeastType: 'instant',
   sections: [
     {
@@ -115,7 +107,7 @@ export const P02: CatalogRecipe = {
       2,
       t('Havayı kenara iterek aç', 'Open, pushing the air to the rim'),
       t(
-        'Bezeyi bol unlu tezgaha koy. Parmak uçlarınla yalnızca merkeze bastırarak havayı kenara it; 3 cm\'lik kenar bandına hiç dokunma. Hamuru çevirerek genişlet, kenarı ezmeden kaldır.',
+        "Bezeyi bol unlu tezgaha koy. Parmak uçlarınla yalnızca merkeze bastırarak havayı kenara it; 3 cm'lik kenar bandına hiç dokunma. Hamuru çevirerek genişlet, kenarı ezmeden kaldır.",
         'Set the ball on a well-floured counter. Press only the centre with your fingertips to push the air outwards; never touch the outer 3 cm band. Turn and widen the dough and lift it without flattening the rim.',
       ),
       { perRound: true, cue: t('Kenar şişkin ve yüksek, içinde hava cepleri.', 'Rim inflated and high, with air pockets inside.') },
@@ -139,14 +131,17 @@ export const P02: CatalogRecipe = {
       [1, 8],
       t('Pişir', 'Bake'),
       t(
-        'Pizza fırınında yaklaşık 450 °C\'de 60–90 saniye, elektrikli ev fırınında 280–300 °C\'de 7–8 dakika pişir.',
+        "Pizza fırınında yaklaşık 450 °C'de 60–90 saniye, elektrikli ev fırınında 280–300 °C'de 7–8 dakika pişir.",
         'Bake for 60–90 seconds at about 450 °C in a pizza oven, or 7–8 minutes at 280–300 °C in an electric home oven.',
       ),
       { perRound: true, cue: t('Kenar şişmiş, altın renkte ve benekli.', 'Rim puffed, golden and spotted.') },
     ),
   ],
   cues: [
-    t('Poolish olgunlaştığında yüzeyi kabarcıklarla dolar ve ortası hafifçe çöker.', 'A ripe poolish is covered in bubbles with a centre that just starts to sink.'),
+    t(
+      'Poolish olgunlaştığında yüzeyi kabarcıklarla dolar ve ortası hafifçe çöker.',
+      'A ripe poolish is covered in bubbles with a centre that just starts to sink.',
+    ),
     t('Kademeli sudan sonra hamur yapışkan değil, parlak ve esnek.', 'After the staged water the dough is glossy and stretchy rather than sticky.'),
   ],
   equipment: [
@@ -155,13 +150,16 @@ export const P02: CatalogRecipe = {
     t('0,01 g hassasiyetli terazi', 'Scale with 0.01 g resolution'),
   ],
   bakeNotes: t(
-    'Gozney canotto hamurunu pizza fırınında yaklaşık 450 °C\'de 60–90 saniye pişirir; Renato Bosco\'nun tarifi elektrikli fırında 280–300 °C\'de 7–8 dakika verir.',
-    'Gozney bakes its canotto dough at about 450 °C for 60–90 seconds in a pizza oven; Renato Bosco\'s recipe gives 7–8 minutes at 280–300 °C in an electric oven.',
+    "Gozney canotto hamurunu pizza fırınında yaklaşık 450 °C'de 60–90 saniye pişirir; Renato Bosco'nun tarifi elektrikli fırında 280–300 °C'de 7–8 dakika verir.",
+    "Gozney bakes its canotto dough at about 450 °C for 60–90 seconds in a pizza oven; Renato Bosco's recipe gives 7–8 minutes at 280–300 °C in an electric oven.",
   ),
   troubleshooting: [
     {
       problem: t('Hamur suyu almıyor, kopuyor', 'Dough will not take the water and breaks apart'),
-      fix: t('Kalan suyu daha küçük parçalara böl ve gluten yeniden toparlanmadan yeni su ekleme.', 'Split the remaining water into smaller additions and wait for the gluten to come back together before adding more.'),
+      fix: t(
+        'Kalan suyu daha küçük parçalara böl ve gluten yeniden toparlanmadan yeni su ekleme.',
+        'Split the remaining water into smaller additions and wait for the gluten to come back together before adding more.',
+      ),
     },
     {
       problem: t('Kenar şişmiyor', 'Rim does not inflate'),
@@ -169,7 +167,10 @@ export const P02: CatalogRecipe = {
     },
     {
       problem: t('Poolish çökmüş ve ekşi kokuyor', 'Poolish collapsed and smells sour'),
-      fix: t('Aşırı olgunlaşmış: bir sonraki sefer süreyi kısalt veya daha serin bir yerde beklet.', 'Over-ripe: next time shorten the time or keep it somewhere cooler.'),
+      fix: t(
+        'Aşırı olgunlaşmış: bir sonraki sefer süreyi kısalt veya daha serin bir yerde beklet.',
+        'Over-ripe: next time shorten the time or keep it somewhere cooler.',
+      ),
     },
   ],
   methods: {
@@ -180,10 +181,17 @@ export const P02: CatalogRecipe = {
       partialBiga: { flourPct: 40, hydrationPct: 45, yeastPct: 0.33, finalYeastPct: 0.1, hours: [16, 18], tempC: [16, 18] },
       fullBiga: { flourPct: 100, hydrationPct: 45, yeastPct: 0.33, finalYeastPct: 0, hours: [16, 18], tempC: [16, 18] },
     },
-    cold: coldSupport('divide', ['proof'], [24, 48], 24, [120, 240], t(
-      'Scatti di Gusto\'daki Renato Bosco tarifi 24 saatlik soğuk olgunlaştırma için yaklaşık %0,5 yaş maya kullanıyor. Oranı kendin gir.',
-      'Renato Bosco\'s recipe on Scatti di Gusto uses about 0.5 % fresh yeast for a 24-hour cold maturation. Enter your own amount.',
-    )),
+    cold: coldSupport(
+      'divide',
+      ['proof'],
+      [24, 48],
+      24,
+      [120, 240],
+      t(
+        "Scatti di Gusto'daki Renato Bosco tarifi 24 saatlik soğuk olgunlaştırma için yaklaşık %0,5 yaş maya kullanıyor. Oranı kendin gir.",
+        "Renato Bosco's recipe on Scatti di Gusto uses about 0.5 % fresh yeast for a 24-hour cold maturation. Enter your own amount.",
+      ),
+    ),
     reasons: { sourdough: 'yeastedStyle', noKnead: 'noKneadThinDough' },
   },
   sources: [
@@ -193,8 +201,8 @@ export const P02: CatalogRecipe = {
       'Scatti di Gusto',
       'recipe',
       t(
-        'Renato Bosco\'nun canotto tarifi: suyun 100–150 g\'ı tuzdan sonra, gluten gelişince eklenir; yüksek hidrasyon, soğuk olgunlaştırma, belirgin kenar.',
-        'Renato Bosco\'s canotto: 100–150 g of the water goes in after the salt once the gluten has developed; high hydration, cold maturation, pronounced rim.',
+        "Renato Bosco'nun canotto tarifi: suyun 100–150 g'ı tuzdan sonra, gluten gelişince eklenir; yüksek hidrasyon, soğuk olgunlaştırma, belirgin kenar.",
+        "Renato Bosco's canotto: 100–150 g of the water goes in after the salt once the gluten has developed; high hydration, cold maturation, pronounced rim.",
       ),
     ),
     src(
@@ -202,21 +210,27 @@ export const P02: CatalogRecipe = {
       'Canotto Style Neapolitan Dough Recipe',
       'Gozney',
       'recipe',
-      t('Poolish ve uzun oda sıcaklığı fermantasyonu; havayı kenara iterek açma; yüksek ısıda pişirme.', 'Poolish and a long room-temperature ferment; opening by pushing air to the rim; a high-heat bake.'),
+      t(
+        'Poolish ve uzun oda sıcaklığı fermantasyonu; havayı kenara iterek açma; yüksek ısıda pişirme.',
+        'Poolish and a long room-temperature ferment; opening by pushing air to the rim; a high-heat bake.',
+      ),
     ),
     src(
       'https://wordloaf.substack.com/p/bath-time',
       'Bath Time (On bassinage)',
       'Wordloaf (Andrew Janjigian)',
       'technique',
-      t('Bassinage: suyun %5–20\'sini hamur güçlenene kadar ayırıp sonra kademeli eklemek.', 'Bassinage: holding back 5–20 % of the water until the dough is strong, then adding it gradually.'),
+      t(
+        "Bassinage: suyun %5–20'sini hamur güçlenene kadar ayırıp sonra kademeli eklemek.",
+        'Bassinage: holding back 5–20 % of the water until the dough is strong, then adding it gradually.',
+      ),
     ),
     S.weekendBakery,
     S.gozneyBiga,
   ],
   adaptation: t(
-    'Ev uyarlamasıdır. %70 su ve %2,3 tuz kaynakların aralığından (Gozney yaklaşık %63, Bosco %70–75) seçildi; suyun %15\'i Bosco ve Janjigian\'ın önerdiği gibi sonradan eklenir. Poolish oranı ve maya miktarı Weekend Bakery tablosundaki 12 saatlik değerlere göre seçildi. İncelenen kaynakların hiçbiri canotto için katlama takvimi vermiyor; iki katlama uygulamanın kendi önerisidir.',
-    'A home adaptation. The 70 % water and 2.3 % salt were chosen within the sources\' range (Gozney about 63 %, Bosco 70–75 %); 15 % of the water goes in late, as Bosco and Janjigian suggest. The poolish share and yeast follow the 12-hour values in Weekend Bakery\'s table. None of the sources reviewed gives a fold schedule for canotto; the two folds are the app\'s own suggestion.',
+    "Ev uyarlamasıdır. %70 su ve %2,3 tuz kaynakların aralığından (Gozney yaklaşık %63, Bosco %70–75) seçildi; suyun %15'i Bosco ve Janjigian'ın önerdiği gibi sonradan eklenir. Poolish oranı ve maya miktarı Weekend Bakery tablosundaki 12 saatlik değerlere göre seçildi. İncelenen kaynakların hiçbiri canotto için katlama takvimi vermiyor; iki katlama uygulamanın kendi önerisidir.",
+    "A home adaptation. The 70 % water and 2.3 % salt were chosen within the sources' range (Gozney about 63 %, Bosco 70–75 %); 15 % of the water goes in late, as Bosco and Janjigian suggest. The poolish share and yeast follow the 12-hour values in Weekend Bakery's table. None of the sources reviewed gives a fold schedule for canotto; the two folds are the app's own suggestion.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

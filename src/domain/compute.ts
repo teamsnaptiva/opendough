@@ -2,17 +2,7 @@ import { computeDough, type DoughResult, type FormulaError, type IngredientRole,
 import { coldSteps, noKneadSteps, prefermentSteps } from './method-steps';
 import { formatGrams, formatNumber, localeOf, type Lang } from './numbers';
 import { computePreferment, type Build, type PrefermentError, type PrefermentResult } from './preferments';
-import type {
-  AddRef,
-  BuildParams,
-  CatalogRecipe,
-  L10n,
-  Phase,
-  Process,
-  ReasonKey,
-  RecipeConfig,
-  StepDef,
-} from './types';
+import type { AddRef, BuildParams, CatalogRecipe, L10n, Phase, Process, ReasonKey, RecipeConfig, StepDef } from './types';
 import { convertYeast } from './yeast';
 
 export type ComputeError =
@@ -195,9 +185,7 @@ export function computeRecipe(r: CatalogRecipe, cfg: RecipeConfig): RecipeComput
 
   // Overall formula with the method's effective yeast, converted to the chosen yeast type.
   const yeastType = cfg.yeastType;
-  const pfYeastShare = cfg.build === 'direct' || cfg.build === 'sourdough'
-    ? 0
-    : (cfg.buildParams.flourPct * cfg.buildParams.yeastPct) / 100;
+  const pfYeastShare = cfg.build === 'direct' || cfg.build === 'sourdough' ? 0 : (cfg.buildParams.flourPct * cfg.buildParams.yeastPct) / 100;
   const finalYeast = finalYeastInstantPct(cfg);
   const overallYeastInstant = pfYeastShare + finalYeast;
   const usesYeast = r.dough.some((i) => i.role === 'yeast') || overallYeastInstant > 0;
@@ -380,9 +368,7 @@ function resolveAmounts(
 
   const out = new Map<StepDef, Amount[]>();
   const flourLines = finalLines.filter((l) => l.role === 'flour');
-  const otherLines = finalLines.filter(
-    (l) => l.role !== 'flour' && l.id !== 'water' && l.id !== 'salt' && l.id !== 'yeast' && l.role !== 'preferment',
-  );
+  const otherLines = finalLines.filter((l) => l.role !== 'flour' && l.id !== 'water' && l.id !== 'salt' && l.id !== 'yeast' && l.role !== 'preferment');
   const leaven = (): Amount[] => {
     const res: Amount[] = [];
     const pfl = byId.get('preferment');
@@ -424,7 +410,10 @@ function resolveAmounts(
     }
     // steps repeated per oven round show the amount for one piece
     const scaled = st.perRound ? list.map((x) => ({ ...x, grams: x.grams / count })) : list;
-    out.set(st, scaled.filter((x) => x.grams > 1e-9));
+    out.set(
+      st,
+      scaled.filter((x) => x.grams > 1e-9),
+    );
   }
   return out;
 }
@@ -452,13 +441,7 @@ function rangeText(a: readonly [number, number] | { min: number; max: number }, 
   return min === max ? formatNumber(min, lang) : `${formatNumber(min, lang)}–${formatNumber(max, lang)}`;
 }
 
-function buildFlow(
-  r: CatalogRecipe,
-  cfg: RecipeConfig,
-  finalLines: Line[],
-  prefermentLines: Line[],
-  sections: SectionResult[],
-): FlowStep[] {
+function buildFlow(r: CatalogRecipe, cfg: RecipeConfig, finalLines: Line[], prefermentLines: Line[], sections: SectionResult[]): FlowStep[] {
   const { steps: selected, methodIds } = selectSteps(r, cfg);
   // parallel steps are listed right after the step they run alongside
   const parallel = selected.filter((s) => s.during);

@@ -52,7 +52,9 @@ export function DiffPage() {
     if (v === null) return t.common.notSet;
     if (m.field === 'pan' && typeof v === 'object') {
       const p = v as { shape: string; widthCm?: number; depthCm?: number; diameterCm?: number };
-      return p.shape === 'rect' ? `${formatNumber(p.widthCm ?? 0, lang)} × ${formatNumber(p.depthCm ?? 0, lang)} cm` : `Ø ${formatNumber(p.diameterCm ?? 0, lang)} cm`;
+      return p.shape === 'rect'
+        ? `${formatNumber(p.widthCm ?? 0, lang)} × ${formatNumber(p.depthCm ?? 0, lang)} cm`
+        : `Ø ${formatNumber(p.diameterCm ?? 0, lang)} cm`;
     }
     if (m.field === 'buildParams' && typeof v === 'object') {
       const p = v as Record<string, unknown>;
@@ -77,6 +79,11 @@ export function DiffPage() {
 
       <section className="card stack-sm" aria-labelledby="d-scale">
         <h2 id="d-scale">{t.diff.scaleTitle}</h2>
+        {d.scaleChanged &&
+          a.config.scale.mode === 'target' &&
+          b.config.scale.mode === 'target' &&
+          a.config.scale.count === b.config.scale.count &&
+          a.config.scale.pieceWeight === b.config.scale.pieceWeight && <Notice>{t.diff.targetNote}</Notice>}
         {!d.scaleChanged ? (
           <p className="small muted">{t.diff.scaleNone}</p>
         ) : (
@@ -85,9 +92,15 @@ export function DiffPage() {
               <thead>
                 <tr>
                   <th scope="col" />
-                  <th scope="col" className="r">A</th>
-                  <th scope="col" className="r">B</th>
-                  <th scope="col" className="r">{t.diff.deltaG}</th>
+                  <th scope="col" className="r">
+                    A
+                  </th>
+                  <th scope="col" className="r">
+                    B
+                  </th>
+                  <th scope="col" className="r">
+                    {t.diff.deltaG}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -129,14 +142,30 @@ export function DiffPage() {
             <thead>
               <tr>
                 <th scope="col">{t.recipe.ingredient}</th>
-                <th scope="col" className="r">{t.diff.gramsA}</th>
-                <th scope="col" className="r">{t.diff.gramsB}</th>
-                <th scope="col" className="r">{t.diff.deltaG}</th>
-                <th scope="col" className="r">{t.diff.pctA}</th>
-                <th scope="col" className="r">{t.diff.pctB}</th>
-                <th scope="col" className="r">{t.diff.deltaPct}</th>
-                <th scope="col" className="r">{t.diff.ratioEffect}</th>
-                <th scope="col" className="r">{t.diff.scaleEffect}</th>
+                <th scope="col" className="r">
+                  {t.diff.gramsA}
+                </th>
+                <th scope="col" className="r">
+                  {t.diff.gramsB}
+                </th>
+                <th scope="col" className="r">
+                  {t.diff.deltaG}
+                </th>
+                <th scope="col" className="r">
+                  {t.diff.pctA}
+                </th>
+                <th scope="col" className="r">
+                  {t.diff.pctB}
+                </th>
+                <th scope="col" className="r">
+                  {t.diff.deltaPct}
+                </th>
+                <th scope="col" className="r">
+                  {t.diff.ratioEffect}
+                </th>
+                <th scope="col" className="r">
+                  {t.diff.scaleEffect}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -181,9 +210,15 @@ export function DiffPage() {
               <thead>
                 <tr>
                   <th scope="col">{t.recipe.ingredient}</th>
-                  <th scope="col" className="r">{t.diff.gramsA}</th>
-                  <th scope="col" className="r">{t.diff.gramsB}</th>
-                  <th scope="col" className="r">{t.diff.deltaG}</th>
+                  <th scope="col" className="r">
+                    {t.diff.gramsA}
+                  </th>
+                  <th scope="col" className="r">
+                    {t.diff.gramsB}
+                  </th>
+                  <th scope="col" className="r">
+                    {t.diff.deltaG}
+                  </th>
                 </tr>
               </thead>
               <tbody>

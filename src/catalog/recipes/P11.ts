@@ -19,12 +19,7 @@ export const P11: CatalogRecipe = {
     'Ekmeklik veya pizza unu. Elle yoğurmaya uygun, orta güçte bir un yeterli; paketteki protein değerini un arşivine kaydet.',
     'Bread or pizza flour. A medium-strength flour that is easy to knead by hand is enough; record the protein value from the package in the flour archive.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 67, N.water),
-    ing('salt', 'salt', 2, N.salt),
-    ing('yeast', 'yeast', 2 / 3, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 67, N.water), ing('salt', 'salt', 2, N.salt), ing('yeast', 'yeast', 2 / 3, N.yeast)],
   yeastType: 'instant',
   sections: [
     {
@@ -111,15 +106,24 @@ export const P11: CatalogRecipe = {
     },
     {
       problem: t('Bezeler 90 dakikada kabarmadı', 'Balls have not risen after 90 minutes'),
-      fix: t('Ortam soğuk olabilir; daha ılık bir yere al ve süreyi uzat. Bir sonraki denemede hedef hamur sıcaklığı hesaplayıcısını kullan.', 'The room may be cold; move them somewhere warmer and wait longer. Next time use the dough-temperature calculator.'),
+      fix: t(
+        'Ortam soğuk olabilir; daha ılık bir yere al ve süreyi uzat. Bir sonraki denemede hedef hamur sıcaklığı hesaplayıcısını kullan.',
+        'The room may be cold; move them somewhere warmer and wait longer. Next time use the dough-temperature calculator.',
+      ),
     },
     {
       problem: t('Taban soluk, üst yanık', 'Pale base, burnt top'),
-      fix: t('Taşın ısınması için ön ısıtmayı uzat; kapaklı cihazlarda üst ve alt ısıyı kılavuza göre dengele.', 'Preheat longer so the stone heats through; on lidded appliances balance top and bottom heat per the manual.'),
+      fix: t(
+        'Taşın ısınması için ön ısıtmayı uzat; kapaklı cihazlarda üst ve alt ısıyı kılavuza göre dengele.',
+        'Preheat longer so the stone heats through; on lidded appliances balance top and bottom heat per the manual.',
+      ),
     },
     {
       problem: t('Hamur çok yapışkan', 'Dough is very sticky'),
-      fix: t('İkinci su eklemesini bir önceki tamamen emilmeden yapma; katlamalarda elini hafifçe ıslat.', 'Do not add the second water before the first is absorbed; wet your hands slightly when folding.'),
+      fix: t(
+        'İkinci su eklemesini bir önceki tamamen emilmeden yapma; katlamalarda elini hafifçe ıslat.',
+        'Do not add the second water before the first is absorbed; wet your hands slightly when folding.',
+      ),
     },
   ],
   methods: {
@@ -136,8 +140,8 @@ export const P11: CatalogRecipe = {
   },
   sources: [S.kaBakersPct, S.kaPizzaCrust, S.kaInstantYeast, S.kaYeastGuide],
   adaptation: t(
-    'İki bezelik, düzenlenebilir hızlı bir ev reçetesidir; geleneksel bir standart veya doğrulanmış profesyonel formül değildir. %67 su ve %2 tuz King Arthur Baking\'in fırıncı yüzdesi örneğindeki (%66 su, %2 tuz) yalın ekmek oranlarına yakındır; aynı gün akışı, instant mayalı pizza hamuru örneğine dayanır.',
-    'An editable quick home recipe for two balls, not a traditional standard or a verified professional formula. The 67 % water and 2 % salt sit close to the lean bread in King Arthur Baking\'s baker\'s-percentage example (66 % water, 2 % salt); the same-day flow follows their instant-yeast pizza dough.',
+    "İki bezelik, düzenlenebilir hızlı bir ev reçetesidir; geleneksel bir standart veya doğrulanmış profesyonel formül değildir. %67 su ve %2 tuz King Arthur Baking'in fırıncı yüzdesi örneğindeki (%66 su, %2 tuz) yalın ekmek oranlarına yakındır; aynı gün akışı, instant mayalı pizza hamuru örneğine dayanır.",
+    "An editable quick home recipe for two balls, not a traditional standard or a verified professional formula. The 67 % water and 2 % salt sit close to the lean bread in King Arthur Baking's baker's-percentage example (66 % water, 2 % salt); the same-day flow follows their instant-yeast pizza dough.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

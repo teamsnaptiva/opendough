@@ -17,6 +17,8 @@ export interface Settings {
   sound: boolean;
   /** last time a full backup was exported, epoch ms */
   lastBackupAt: number | null;
+  /** room temperature used to adjust fermentation times; null = each recipe's reference */
+  roomC: number | null;
 }
 
 export function defaultSettings(lang: Lang): Settings {
@@ -31,5 +33,6 @@ export function defaultSettings(lang: Lang): Settings {
     wakeLock: true,
     sound: true,
     lastBackupAt: null,
+    roomC: null,
   };
 }

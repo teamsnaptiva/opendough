@@ -108,7 +108,10 @@ describe('[R-CAT-04] each recipe has its own flow', () => {
   it('each recipe has its own shaping text', () => {
     const shapes = new Map<string, string>();
     for (const r of CATALOG) {
-      const text = r.steps.filter((s) => s.phase === 'shape').map((s) => s.text.en).join('|');
+      const text = r.steps
+        .filter((s) => s.phase === 'shape')
+        .map((s) => s.text.en)
+        .join('|');
       expect(shapes.has(text), `${r.code} shares shaping with ${shapes.get(text)}`).toBe(false);
       shapes.set(text, r.code);
     }
@@ -134,7 +137,10 @@ describe('[R-METHOD-01] every supported method combination computes with balance
     expect(finalWater + (pf?.water ?? 0)).toBeCloseTo(overallWater, 6);
     expect(finalWater).toBeGreaterThanOrEqual(0);
     // total dough unchanged by the build choice
-    expect(d.total).toBeCloseTo(c.overall.reduce((s, l) => s + l.grams, 0), 6);
+    expect(d.total).toBeCloseTo(
+      c.overall.reduce((s, l) => s + l.grams, 0),
+      6,
+    );
     // the method changes the flow, not just a label
     if (build !== 'direct' && build !== r.methods.baseBuild) {
       expect(c.flow.some((s) => s.phase === 'preferment')).toBe(true);
@@ -151,8 +157,16 @@ describe('[R-METHOD-01] every supported method combination computes with balance
   });
 
   it('every method is fully supported by at least one recipe', () => {
-    for (const b of BUILDS) expect(CATALOG.some((r) => isBuildSupported(r, b)), b).toBe(true);
-    for (const p of PROCESSES) expect(CATALOG.some((r) => isProcessSupported(r, p)), p).toBe(true);
+    for (const b of BUILDS)
+      expect(
+        CATALOG.some((r) => isBuildSupported(r, b)),
+        b,
+      ).toBe(true);
+    for (const p of PROCESSES)
+      expect(
+        CATALOG.some((r) => isProcessSupported(r, p)),
+        p,
+      ).toBe(true);
   });
 
   it('every unsupported method has an explained reason', () => {
@@ -215,7 +229,10 @@ describe('[R-CALC-04] reference recipes through the catalog', () => {
   it('fillings stay out of the dough weight', () => {
     const r = getRecipe('T01');
     const c = computeRecipe(r, defaultConfig(r));
-    expect(c.dough!.total).toBeCloseTo(c.overall.reduce((s, l) => s + l.grams, 0), 9);
+    expect(c.dough!.total).toBeCloseTo(
+      c.overall.reduce((s, l) => s + l.grams, 0),
+      9,
+    );
     expect(c.sections.find((s) => s.id === 'filling')!.total).toBeGreaterThan(0);
   });
   it('an all-zero section is not shown', () => {

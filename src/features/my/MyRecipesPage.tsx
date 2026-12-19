@@ -81,7 +81,11 @@ export function MyRecipesPage() {
                 </div>
               );
             })}
-            {list.length === 0 && <p className="small muted" style={{ padding: 16 }}>{t.catalog.noResults}</p>}
+            {list.length === 0 && (
+              <p className="small muted" style={{ padding: 16 }}>
+                {t.catalog.noResults}
+              </p>
+            )}
           </div>
         </>
       )}

@@ -118,7 +118,7 @@ export const P08: CatalogRecipe = {
       [20, 32],
       t('Alt rafta pişir', 'Bake on a low rack'),
       t(
-        'Önceden 220 °C\'ye (425 °F) ısıtılmış fırının alt rafında, kenar kabuğu altın rengine dönene kadar pişir.',
+        "Önceden 220 °C'ye (425 °F) ısıtılmış fırının alt rafında, kenar kabuğu altın rengine dönene kadar pişir.",
         'Bake on a low rack of an oven preheated to 220 °C (425 °F) until the crust at the sides is golden.',
       ),
       { perRound: true, cue: t('Kenar kabuğu altın, sos koyulaşmış ve kabarcıklı.', 'Side crust golden, sauce thickened and bubbling.') },
@@ -145,13 +145,16 @@ export const P08: CatalogRecipe = {
     t('Tava (sosisi önceden pişirmek için)', 'Frying pan (to pre-cook the sausage)'),
   ],
   bakeNotes: t(
-    'America\'s Test Kitchen ve King Arthur fırının alt rafında 220 °C\'de (425 °F) 20–32 dakika pişirir. Kalıp yükü yaklaşık 1,0 g/cm² (kenarlar dahil) King Arthur tarifinden hesaplanmıştır, kaynakta yazmaz.',
-    'America\'s Test Kitchen and King Arthur bake on a low rack at 220 °C (425 °F) for 20–32 minutes. The pan load of about 1.0 g/cm² (sides included) is calculated from King Arthur\'s recipe and is not stated in the source.',
+    "America's Test Kitchen ve King Arthur fırının alt rafında 220 °C'de (425 °F) 20–32 dakika pişirir. Kalıp yükü yaklaşık 1,0 g/cm² (kenarlar dahil) King Arthur tarifinden hesaplanmıştır, kaynakta yazmaz.",
+    "America's Test Kitchen and King Arthur bake on a low rack at 220 °C (425 °F) for 20–32 minutes. The pan load of about 1.0 g/cm² (sides included) is calculated from King Arthur's recipe and is not stated in the source.",
   ),
   troubleshooting: [
     {
       problem: t('Taban hamur kalıyor', 'Base stays doughy'),
-      fix: t('Alt rafta pişir, koyu renkli metal kalıp kullan ve iç malzemeyi kurut.', 'Bake on the lowest rack, use a dark metal pan and keep the filling dry.'),
+      fix: t(
+        'Alt rafta pişir, koyu renkli metal kalıp kullan ve iç malzemeyi kurut.',
+        'Bake on the lowest rack, use a dark metal pan and keep the filling dry.',
+      ),
     },
     {
       problem: t('Kenarlar aşağı kayıyor', 'Sides slump down'),
@@ -180,21 +183,27 @@ export const P08: CatalogRecipe = {
       'Chicago-Style Deep-Dish Pizza',
       "America's Test Kitchen",
       'recipe',
-      t('Mısır unlu, tereyağlı hamur; yağlanmış 9 inçlik kalıp; sıra: hamur, mozzarella, üstte sos, parmesan; 220 °C.', 'Cornmeal and butter dough; oiled 9-inch pans; order: dough, mozzarella, sauce on top, Parmesan; 220 °C.'),
+      t(
+        'Mısır unlu, tereyağlı hamur; yağlanmış 9 inçlik kalıp; sıra: hamur, mozzarella, üstte sos, parmesan; 220 °C.',
+        'Cornmeal and butter dough; oiled 9-inch pans; order: dough, mozzarella, sauce on top, Parmesan; 220 °C.',
+      ),
     ),
     src(
       'https://www.kingarthurbaking.com/recipes/chicago-style-deep-dish-pizza-recipe',
       'Chicago-Style Deep Dish Pizza',
       'King Arthur Baking',
       'recipe',
-      t('11 inçlik derin kalıp; tereyağı, zeytinyağı ve mısır unu; katmanlar: peynir, pişmiş sosis, üstte sos.', '11-inch deep-dish pan; butter, olive oil and cornmeal; layers: cheese, cooked sausage, sauce on top.'),
+      t(
+        '11 inçlik derin kalıp; tereyağı, zeytinyağı ve mısır unu; katmanlar: peynir, pişmiş sosis, üstte sos.',
+        '11-inch deep-dish pan; butter, olive oil and cornmeal; layers: cheese, cooked sausage, sauce on top.',
+      ),
     ),
     S.pmqLehmann,
     S.vaSafety,
   ],
   adaptation: t(
     'King Arthur tarifinin ağırlıklarından hesaplanan oranlara yakın bir uyarlamadır: %6 mısır unu, %70 su, %13 tereyağı, %7,7 yağ. Tuz ve maya oranları bu uygulamanın seçimidir. 1,0 g/cm² kalıp yükü kaynakta yazmaz, hesaplanmıştır.',
-    'An adaptation close to the ratios calculated from King Arthur\'s ingredient weights: 6 % cornmeal, 70 % water, 13 % butter, 7.7 % oil. The salt and yeast levels are this app\'s choices. The 1.0 g/cm² pan load is calculated, not stated in the source.',
+    "An adaptation close to the ratios calculated from King Arthur's ingredient weights: 6 % cornmeal, 70 % water, 13 % butter, 7.7 % oil. The salt and yeast levels are this app's choices. The 1.0 g/cm² pan load is calculated, not stated in the source.",
   ),
   safety: [
     t(

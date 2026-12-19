@@ -90,7 +90,11 @@ export function PantryPage() {
                 <div className="main">
                   <div className="title">
                     {`${f.brand} ${f.name}`.trim()}
-                    {settings.defaultFlourId === f.id && <span className="chip ok" style={{ marginLeft: 8 }}>{t.ovens.default}</span>}
+                    {settings.defaultFlourId === f.id && (
+                      <span className="chip ok" style={{ marginLeft: 8 }}>
+                        {t.ovens.default}
+                      </span>
+                    )}
                   </div>
                   <div className="sub">
                     {[
@@ -189,11 +193,45 @@ export function PantryPage() {
           <>
             <div className="grid-2">
               <TextField label={t.pantry.brand} value={flour.brand} onChange={(v) => setFlour({ ...flour, brand: v })} />
-              <TextField label={t.pantry.flourName} value={flour.name} onChange={(v) => setFlour({ ...flour, name: v })} error={flour.name.trim() ? null : t.numberErrors.empty} />
-              <NumberField label={t.pantry.protein} value={flour.proteinPct} rule={{ min: 0, max: 100 }} allowEmpty onEmpty={() => setFlour({ ...flour, proteinPct: null })} onCommit={(v) => setFlour({ ...flour, proteinPct: v })} />
-              <NumberField label={t.pantry.w} value={flour.w} rule={{ min: 0, max: 1000 }} allowEmpty onEmpty={() => setFlour({ ...flour, w: null })} onCommit={(v) => setFlour({ ...flour, w: v })} hint={t.pantry.wHelp} />
-              <NumberField label={t.pantry.packageGrams} value={flour.packageGrams} rule={{ min: 0, exclusiveMin: true, max: 1e6 }} allowEmpty onEmpty={() => setFlour({ ...flour, packageGrams: null })} onCommit={(v) => setFlour({ ...flour, packageGrams: v })} />
-              <NumberField label={t.pantry.price} value={flour.price} rule={RULES.price} allowEmpty onEmpty={() => setFlour({ ...flour, price: null })} onCommit={(v) => setFlour({ ...flour, price: v })} />
+              <TextField
+                label={t.pantry.flourName}
+                value={flour.name}
+                onChange={(v) => setFlour({ ...flour, name: v })}
+                error={flour.name.trim() ? null : t.numberErrors.empty}
+              />
+              <NumberField
+                label={t.pantry.protein}
+                value={flour.proteinPct}
+                rule={{ min: 0, max: 100 }}
+                allowEmpty
+                onEmpty={() => setFlour({ ...flour, proteinPct: null })}
+                onCommit={(v) => setFlour({ ...flour, proteinPct: v })}
+              />
+              <NumberField
+                label={t.pantry.w}
+                value={flour.w}
+                rule={{ min: 0, max: 1000 }}
+                allowEmpty
+                onEmpty={() => setFlour({ ...flour, w: null })}
+                onCommit={(v) => setFlour({ ...flour, w: v })}
+                hint={t.pantry.wHelp}
+              />
+              <NumberField
+                label={t.pantry.packageGrams}
+                value={flour.packageGrams}
+                rule={{ min: 0, exclusiveMin: true, max: 1e6 }}
+                allowEmpty
+                onEmpty={() => setFlour({ ...flour, packageGrams: null })}
+                onCommit={(v) => setFlour({ ...flour, packageGrams: v })}
+              />
+              <NumberField
+                label={t.pantry.price}
+                value={flour.price}
+                rule={RULES.price}
+                allowEmpty
+                onEmpty={() => setFlour({ ...flour, price: null })}
+                onCommit={(v) => setFlour({ ...flour, price: v })}
+              />
               <CurrencyField value={flour.currency} onChange={(v) => setFlour({ ...flour, currency: v })} />
             </div>
             <TextArea label={t.common.notes} value={flour.notes} onChange={(v) => setFlour({ ...flour, notes: v })} rows={2} maxLength={2000} />
@@ -216,10 +254,22 @@ export function PantryPage() {
       >
         {price && (
           <>
-            <SelectField<KeyChoice> label={t.pantry.ingredient} value={keyChoice} onChange={setKeyChoice} options={KEYS.map((k) => ({ value: k, label: t.pantry.keys[k] }))} />
-            {keyChoice === 'custom' && <TextField label={t.pantry.customKey} value={customName} onChange={setCustomName} error={customName.trim() ? null : t.numberErrors.empty} />}
+            <SelectField<KeyChoice>
+              label={t.pantry.ingredient}
+              value={keyChoice}
+              onChange={setKeyChoice}
+              options={KEYS.map((k) => ({ value: k, label: t.pantry.keys[k] }))}
+            />
+            {keyChoice === 'custom' && (
+              <TextField label={t.pantry.customKey} value={customName} onChange={setCustomName} error={customName.trim() ? null : t.numberErrors.empty} />
+            )}
             <div className="grid-2">
-              <NumberField label={t.pantry.packageAmount} value={price.packageAmount} rule={{ min: 0, exclusiveMin: true, max: 1e6 }} onCommit={(v) => setPrice({ ...price, packageAmount: v })} />
+              <NumberField
+                label={t.pantry.packageAmount}
+                value={price.packageAmount}
+                rule={{ min: 0, exclusiveMin: true, max: 1e6 }}
+                onCommit={(v) => setPrice({ ...price, packageAmount: v })}
+              />
               <SelectField<PriceUnit>
                 label={t.pantry.unit}
                 value={price.unit}
@@ -227,7 +277,13 @@ export function PantryPage() {
                 options={(['g', 'kg', 'ml', 'l'] as const).map((u) => ({ value: u, label: u }))}
               />
               {(price.unit === 'ml' || price.unit === 'l') && (
-                <NumberField label={t.pantry.density} value={price.densityGPerMl} rule={{ min: 0, exclusiveMin: true, max: 5 }} onCommit={(v) => setPrice({ ...price, densityGPerMl: v })} hint={t.pantry.densityHelp} />
+                <NumberField
+                  label={t.pantry.density}
+                  value={price.densityGPerMl}
+                  rule={{ min: 0, exclusiveMin: true, max: 5 }}
+                  onCommit={(v) => setPrice({ ...price, densityGPerMl: v })}
+                  hint={t.pantry.densityHelp}
+                />
               )}
               <NumberField label={t.pantry.price} value={price.price} rule={RULES.price} onCommit={(v) => setPrice({ ...price, price: v })} />
               <CurrencyField value={price.currency} onChange={(v) => setPrice({ ...price, currency: v })} />

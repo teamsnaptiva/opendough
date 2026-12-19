@@ -20,12 +20,7 @@ export const T02: CatalogRecipe = {
     'Ekmeklik un. Tescil belgesi un türünü değil hamurun yumuşak ve elle açılabilir olmasını tarif eder; orta-güçlü bir un uygundur.',
     'Bread flour. The registration describes a soft dough that opens by hand rather than a flour type; a medium-strong flour suits it.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 62, N.water),
-    ing('salt', 'salt', 1.2, N.salt),
-    ing('yeast', 'yeast', 0.33, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 62, N.water), ing('salt', 'salt', 1.2, N.salt), ing('yeast', 'yeast', 0.33, N.yeast)],
   yeastType: 'fresh',
   gi: { name: 'Sürmene Pidesi', number: '553', registered: '2020-09-29', holder: 'Sürmene Esnaf ve Sanatkarlar Odası', url: GI_URL },
   sections: [
@@ -113,10 +108,7 @@ export const T02: CatalogRecipe = {
       'active',
       2,
       t('Peyniri yay', 'Spread the cheese'),
-      t(
-        'Her pideye {adds} ufalayarak yay; kenarı boş bırak.',
-        'Crumble {adds} over each pide; leave the rim bare.',
-      ),
+      t('Her pideye {adds} ufalayarak yay; kenarı boş bırak.', 'Crumble {adds} over each pide; leave the rim bare.'),
       { perRound: true, adds: [{ ing: 'topping:cheese' }] },
     ),
     step(
@@ -152,11 +144,17 @@ export const T02: CatalogRecipe = {
   troubleshooting: [
     {
       problem: t('Pide çok tuzlu', 'Pide is too salty'),
-      fix: t('Peynirin tuzunu daha uzun süre suda bekleterek al; hamurdaki tuzu değiştirme.', 'Soak the cheese longer to remove its salt; leave the dough salt as it is.'),
+      fix: t(
+        'Peynirin tuzunu daha uzun süre suda bekleterek al; hamurdaki tuzu değiştirme.',
+        'Soak the cheese longer to remove its salt; leave the dough salt as it is.',
+      ),
     },
     {
       problem: t('Peynir yanıyor, hamur pişmiyor', 'Cheese burns before the dough is done'),
-      fix: t('Taşı daha uzun ön ısıt, pideyi alt rafa al; peyniri kenarlara kadar yığma.', 'Preheat the stone longer and bake on a lower rack; do not pile the cheese up to the edge.'),
+      fix: t(
+        'Taşı daha uzun ön ısıt, pideyi alt rafa al; peyniri kenarlara kadar yığma.',
+        'Preheat the stone longer and bake on a lower rack; do not pile the cheese up to the edge.',
+      ),
     },
     {
       problem: t('Hamur açarken geri çekiliyor', 'Dough springs back when opening'),
@@ -189,7 +187,7 @@ export const T02: CatalogRecipe = {
   ],
   adaptation: t(
     'Oranlar Sürmene Pidesi tescilinden (No. 553) fırıncı yüzdesine çevrildi: %62 su (60–64), %1,2 tuz, %1 yaş maya. Hesap, 1 L suyun 1 kg sayılmasıyla uygulama tarafından yapıldı. 30 cm çap ve fırın sıcaklığı belgede yoktur, ev fırını için varsayımdır. Bu tarif tescilli ürünün kendisi değil, ev mutfağı için bir uyarlamadır.',
-    'The ratios are converted to baker\'s percentages from the Sürmene Pidesi registration (No. 553): 62 % water (60–64), 1.2 % salt, 1 % fresh yeast. The app did this arithmetic counting 1 L of water as 1 kg. The 30 cm diameter and the oven temperature are not in the document and are assumptions for a home oven. This is a home adaptation, not the registered product itself.',
+    "The ratios are converted to baker's percentages from the Sürmene Pidesi registration (No. 553): 62 % water (60–64), 1.2 % salt, 1 % fresh yeast. The app did this arithmetic counting 1 L of water as 1 kg. The 30 cm diameter and the oven temperature are not in the document and are assumptions for a home oven. This is a home adaptation, not the registered product itself.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

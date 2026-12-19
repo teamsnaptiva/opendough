@@ -1,9 +1,9 @@
 # OpenDough acceptance report
 
-Generated: 2026-12-19T00:21:19.431Z  
-Unit results: 270 tests  
+Generated: 2026-12-19T09:45:46.060Z  
+Unit results: 274 tests  
 E2E results: 120 test runs (Chromium + WebKit)  
-Requirements: 33, passing: 33, not passing: 0
+Requirements: 32, passing: 32, not passing: 0
 
 A requirement is PASS only when every mapped test ran and passed and every mapped command exited 0. Nothing that did not run is counted as passed.
 
@@ -11,12 +11,12 @@ A requirement is PASS only when every mapped test ran and passed and every mappe
 
 | Command | Exit code | Duration |
 |---|---:|---:|
-| `npm run lint` | 0 | 4.2 s |
-| `npm run typecheck` | 0 | 3.0 s |
-| `npm test` | 0 | 1.4 s |
+| `npm run lint` | 0 | 5.3 s |
+| `npm run typecheck` | 0 | 3.4 s |
+| `npm test` | 0 | 1.7 s |
 | `npm run check:forbidden` | 0 | 0.2 s |
-| `npm run build` | 0 | 1.3 s |
-| `npm run test:e2e` | 0 | 136.2 s |
+| `npm run build` | 0 | 1.4 s |
+| `npm run test:e2e` | 0 | 138.7 s |
 
 ## Requirements
 
@@ -40,8 +40,8 @@ A requirement is PASS only when every mapped test ran and passed and every mappe
 | REQ-16 | Catalog: 22 separate computable recipes with TR/EN name, description, yield, flour, amounts, hydration, yeast, temperatures, times, cues, shaping, equipment, baking, troubleshooting; separate scaling of filling and topping; empty sections hidden | `src/catalog/recipes`<br>`src/domain/types.ts` | `[R-CAT-01]` `[R-CAT-02]` `[R-CALC-04]` → 51/51 passed | **PASS** |
 | REQ-17 | Every recipe cites reviewed sources and an adaptation note; registrations where they exist; nothing labelled kitchen-tested | `src/catalog/common.ts`<br>`src/catalog/recipes`<br>`docs/SOURCES.md` | `[R-CAT-03]` `[R-CAT-02]` → 66/66 passed | **PASS** |
 | REQ-18 | Direct, partial biga, 100 % biga, poolish and sourdough computed separately; no-knead and cold fermentation as separate options; data-backed compatibility with reasons; the choice changes amounts and steps | `src/domain/preferments.ts`<br>`src/domain/compute.ts`<br>`src/domain/method-steps.ts`<br>`src/features/recipe/formula.tsx` | `[R-METHOD-01]` `[R-METHOD-03]` `[R-GATE-2]` → 106/106 passed | **PASS** |
-| REQ-19 | Preferment flour and water subtracted from final amounts; denominator is total flour; yeast conversion assumptions stated; sourdough feed ratio and hydration; negative water and contradictions rejected | `src/domain/preferments.ts`<br>`src/domain/yeast.ts` | `[R-GATE-2]` `[R-METHOD-REJECT]` `[R-YEAST-01]` → 11/11 passed | **PASS** |
-| REQ-20 | Planning: start now or back from serving time; active, waiting and total time; parallel preheat; date change, delay, oven capacity and last round; earliest feasible window; visible assumptions | `src/domain/schedule.ts`<br>`src/features/recipe/plan.tsx` | `[R-PLAN-02]` `[R-PLAN-03]` → 8/8 passed | **PASS** |
+| REQ-19 | Preferment flour and water subtracted from final amounts; denominator is total flour; yeast conversion assumptions stated; sourdough feed ratio and hydration; negative water and contradictions rejected; sourced yeast guide applied only on request | `src/domain/preferments.ts`<br>`src/domain/yeast.ts` | `[R-GATE-2]` `[R-METHOD-REJECT]` `[R-YEAST-01]` `[R-YEAST-02]` `[R-YEAST-03]` → 14/14 passed | **PASS** |
+| REQ-20 | Planning: start now or back from serving time; active, waiting and total time; parallel preheat; date change, delay, oven capacity and last round; earliest feasible window; visible assumptions; room temperature adjusts fermentation times with a stated, sourced assumption; calendar (.ics) export with reminders | `src/domain/schedule.ts`<br>`src/features/recipe/plan.tsx` | `[R-PLAN-02]` `[R-PLAN-03]` `[R-PLAN-04]` `[R-PLAN-05]` `[R-PLAN-06]` `[R-PLAN-07]` → 15/15 passed | **PASS** |
 | REQ-21 | Oven profiles: create, edit, delete, reuse; home, single-pizza, stone deck, pan; diameter, area, max temperature, capacity; brand never sets temperature; size or count suggestion; rectangular and circular g/cm² scaling | `src/domain/ovens.ts`<br>`src/features/ovens/OvensPage.tsx`<br>`src/features/recipe/plan.tsx` | `[R-OVEN-01]` `[R-OVEN-02]` → 6/6 passed | **PASS** |
 | REQ-22 | Home shows real counts, favourites, recent bakes and running timer; first launch goes to the first recipe; no fake records | `src/features/home/HomePage.tsx`<br>`src/app/App.tsx` | `[R-FLOW-01]` `[R-FLOW-02]` → 4/4 passed | **PASS** |
 | REQ-23 | Create, edit, archive, search, favourite, branch from old versions and revert (revert makes a new version); parent and change note kept | `src/features/my`<br>`src/domain/versions.ts` | `[R-VER-01]` `[R-VER-03]` → 6/6 passed | **PASS** |
@@ -54,4 +54,3 @@ A requirement is PASS only when every mapped test ran and passed and every mappe
 | REQ-30 | Gate 4: no filler data, empty functions, fixed success results, dead buttons, half translations, empty image boxes or coming-soon screens; scan excludes dependencies, generated files and the spec | `scripts/check-forbidden.mjs`<br>`public/illustrations` | `[R-I18N-01]` `check:forbidden` → 3/3 passed | **PASS** |
 | REQ-31 | Gate 5: npm ci, lint, typecheck, test, build and test:e2e defined and run in CI; production bundle tested under the real sub-path | `.github/workflows/ci.yml`<br>`playwright.config.ts` | `[R-PWA-01]` `lint` `typecheck` `test` `build` `test:e2e` → 2/2 passed | **PASS** |
 | REQ-32 | Gate 1: per-recipe browser test choose → scale → complete steps → save → reload → reopen; mass balance and schedule test for every method | `e2e/recipe-flow.spec.ts`<br>`tests/catalog.test.ts` | `[R-GATE-1]` `[R-METHOD-01]` → 143/143 passed | **PASS** |
-| REQ-33 | Gate 5: after the authorised release, the live URL, its assets, deep links and offline reopening are verified | `playwright.live.config.ts`<br>`e2e-live/live.spec.ts`<br>`.github/workflows/ci.yml` | `[R-LIVE-01]` `[R-LIVE-02]` `[R-LIVE-03]` → 6/6 passed | **PASS** |

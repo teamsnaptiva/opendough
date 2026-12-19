@@ -87,7 +87,10 @@ export const P03: CatalogRecipe = {
         'Önceden ısıtılmış taş veya çelik üzerinde pişir. King Arthur ev fırını için 260 °C (500 °F) ve sonda ızgara kullanır; altı benekli kızarınca çıkar.',
         'Bake on a preheated stone or steel. King Arthur uses 260 °C (500 °F) in a home oven with the broiler at the end; take it out when the underside is spotted brown.',
       ),
-      { perRound: true, cue: t('Dilim ucundan tutunca ortadan katlanıyor ama kırılmıyor.', 'Held by the crust, a slice folds down the middle without cracking.') },
+      {
+        perRound: true,
+        cue: t('Dilim ucundan tutunca ortadan katlanıyor ama kırılmıyor.', 'Held by the crust, a slice folds down the middle without cracking.'),
+      },
     ),
   ],
   cues: [
@@ -106,7 +109,10 @@ export const P03: CatalogRecipe = {
   troubleshooting: [
     {
       problem: t('Dilim katlanınca kırılıyor', 'Slice cracks when folded'),
-      fix: t('Fazla pişmiş veya çok kurumuş: süreyi kısalt ya da yağ oranını biraz artır.', 'Overbaked or too dry: shorten the bake or raise the oil a little.'),
+      fix: t(
+        'Fazla pişmiş veya çok kurumuş: süreyi kısalt ya da yağ oranını biraz artır.',
+        'Overbaked or too dry: shorten the bake or raise the oil a little.',
+      ),
     },
     {
       problem: t('Orta kısım ıslak kalıyor', 'Centre stays soggy'),
@@ -114,7 +120,10 @@ export const P03: CatalogRecipe = {
     },
     {
       problem: t('Hamur yağı emmiyor', 'Dough will not take the oil'),
-      fix: t('Yağı ancak gluten geliştikten sonra, yoğurmanın sonunda ve azar azar ekle.', 'Add the oil only once the gluten has developed, at the end of kneading and a little at a time.'),
+      fix: t(
+        'Yağı ancak gluten geliştikten sonra, yoğurmanın sonunda ve azar azar ekle.',
+        'Add the oil only once the gluten has developed, at the end of kneading and a little at a time.',
+      ),
     },
   ],
   methods: {
@@ -124,10 +133,17 @@ export const P03: CatalogRecipe = {
       partialBiga: { flourPct: 30, hydrationPct: 45, yeastPct: 0.33, finalYeastPct: 0.2, hours: [16, 18], tempC: [16, 18] },
       poolish: { flourPct: 30, hydrationPct: 100, yeastPct: 0.15, finalYeastPct: 0.2, hours: [12, 16], tempC: [18, 21] },
     },
-    cold: coldSupport('divide', ['proof'], [24, 72], 24, [120, 180], t(
-      'King Arthur\'ın New York tarifi çok az instant maya (360 g una 1/4 çay kaşığı) kullanıp oda sıcaklığında 8–10 saat ya da buzdolabında 3 güne kadar bekletiyor. Oranı kendin gir.',
-      'King Arthur\'s New York recipe uses very little instant yeast (1/4 tsp per 360 g flour) for 8–10 h at room temperature or up to 3 days in the fridge. Enter your own amount.',
-    )),
+    cold: coldSupport(
+      'divide',
+      ['proof'],
+      [24, 72],
+      24,
+      [120, 180],
+      t(
+        "King Arthur'ın New York tarifi çok az instant maya (360 g una 1/4 çay kaşığı) kullanıp oda sıcaklığında 8–10 saat ya da buzdolabında 3 güne kadar bekletiyor. Oranı kendin gir.",
+        "King Arthur's New York recipe uses very little instant yeast (1/4 tsp per 360 g flour) for 8–10 h at room temperature or up to 3 days in the fridge. Enter your own amount.",
+      ),
+    ),
     reasons: { fullBiga: 'fullBigaLowWater', sourdough: 'yeastedStyle', noKnead: 'noKneadNeedsWet' },
   },
   sources: [
@@ -136,7 +152,10 @@ export const P03: CatalogRecipe = {
       'New York-Style Pizza Recipe',
       'King Arthur Baking',
       'recipe',
-      t('Ev için New York hamuru: şeker ve yağ içerir, 13 inçlik pizzalar için 300 g bezeler, 260 °C ve ızgara.', 'Home New York dough with sugar and oil, 300 g balls for 13-inch pies, 260 °C plus the broiler.'),
+      t(
+        'Ev için New York hamuru: şeker ve yağ içerir, 13 inçlik pizzalar için 300 g bezeler, 260 °C ve ızgara.',
+        'Home New York dough with sugar and oil, 300 g balls for 13-inch pies, 260 °C plus the broiler.',
+      ),
     ),
     src(
       'https://en.wikipedia.org/wiki/New_York%E2%80%93style_pizza',
@@ -150,8 +169,8 @@ export const P03: CatalogRecipe = {
     S.gozneyBiga,
   ],
   adaptation: t(
-    'Belirtimdeki iki bezelik başlangıç örneğidir (300 g un, 189 g su, 6 g tuz, 2 g instant maya, 6 g yağ, 3 g şeker). King Arthur\'ın tarifi daha düşük su ve daha yüksek tuz, şeker ve yağ kullanır; bu ev versiyonu P11 akışını paylaşır, şekeri ilk suya ve yağı yoğurmanın sonuna ekler. Geleneksel standart değildir.',
-    'The two-ball starter example from the specification (300 g flour, 189 g water, 6 g salt, 2 g instant yeast, 6 g oil, 3 g sugar). King Arthur\'s recipe uses less water and more salt, sugar and oil; this home version shares the P11 flow, adding the sugar with the first water and the oil at the end of kneading. Not a traditional standard.',
+    "Belirtimdeki iki bezelik başlangıç örneğidir (300 g un, 189 g su, 6 g tuz, 2 g instant maya, 6 g yağ, 3 g şeker). King Arthur'ın tarifi daha düşük su ve daha yüksek tuz, şeker ve yağ kullanır; bu ev versiyonu P11 akışını paylaşır, şekeri ilk suya ve yağı yoğurmanın sonuna ekler. Geleneksel standart değildir.",
+    "The two-ball starter example from the specification (300 g flour, 189 g water, 6 g salt, 2 g instant yeast, 6 g oil, 3 g sugar). King Arthur's recipe uses less water and more salt, sugar and oil; this home version shares the P11 flow, adding the sugar with the first water and the oil at the end of kneading. Not a traditional standard.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

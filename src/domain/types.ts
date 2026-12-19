@@ -10,30 +10,35 @@ export interface L10n {
 }
 
 export const RECIPE_CODES = [
-  'P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'P09', 'P10', 'P11',
-  'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08',
-  'B01', 'B02', 'B03',
+  'P01',
+  'P02',
+  'P03',
+  'P04',
+  'P05',
+  'P06',
+  'P07',
+  'P08',
+  'P09',
+  'P10',
+  'P11',
+  'T01',
+  'T02',
+  'T03',
+  'T04',
+  'T05',
+  'T06',
+  'T07',
+  'T08',
+  'B01',
+  'B02',
+  'B03',
 ] as const;
 export type RecipeCode = (typeof RECIPE_CODES)[number];
 
 export type Category = 'pizza' | 'turkish' | 'bread';
 
 export type Phase =
-  | 'preferment'
-  | 'mix'
-  | 'autolyse'
-  | 'knead'
-  | 'rest'
-  | 'fold'
-  | 'bulk'
-  | 'divide'
-  | 'proof'
-  | 'filling'
-  | 'shape'
-  | 'top'
-  | 'boil'
-  | 'bake'
-  | 'cool';
+  'preferment' | 'mix' | 'autolyse' | 'knead' | 'rest' | 'fold' | 'bulk' | 'divide' | 'proof' | 'filling' | 'shape' | 'top' | 'boil' | 'bake' | 'cool';
 
 export type Process = 'standard' | 'noKnead' | 'coldFerment';
 export const PROCESSES: Process[] = ['standard', 'noKnead', 'coldFerment'];

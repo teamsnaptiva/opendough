@@ -20,12 +20,7 @@ export const T03: CatalogRecipe = {
     'Ekmeklik un. Çok ince ve uzun açılacağı için esnek, yırtılmayan bir hamur gerekir.',
     'Bread flour. The dough is stretched very long and thin, so it needs to be supple and tear-resistant.',
   ),
-  dough: [
-    ing('flour', 'flour', 100, N.flour),
-    ing('water', 'water', 60, N.water),
-    ing('salt', 'salt', 0.5, N.salt),
-    ing('yeast', 'yeast', 0.165, N.yeast),
-  ],
+  dough: [ing('flour', 'flour', 100, N.flour), ing('water', 'water', 60, N.water), ing('salt', 'salt', 0.5, N.salt), ing('yeast', 'yeast', 0.165, N.yeast)],
   yeastType: 'fresh',
   gi: { name: 'Bafra Pidesi', number: '119', registered: '2009-11-18', holder: 'Bafra Ticaret ve Sanayi Odası', url: GI_URL },
   fillingLimitRatio: 0.8,
@@ -103,7 +98,7 @@ export const T03: CatalogRecipe = {
       t('Uzun dinlenme', 'Long rest'),
       t(
         'Bezeleri kapalı olarak dinlendir. Tescildeki düşük tuz ve maya oranıyla hamur yavaş gelişir.',
-        'Rest the balls covered. With the registration\'s low salt and yeast levels the dough develops slowly.',
+        "Rest the balls covered. With the registration's low salt and yeast levels the dough develops slowly.",
       ),
       { cue: t('Bezeler gevşemiş, yumuşak ve uzatılınca geri çekilmiyor.', 'The balls are relaxed and soft and do not spring back when stretched.') },
     ),
@@ -171,21 +166,30 @@ export const T03: CatalogRecipe = {
     t('Fırın taşı veya ters çevrilmiş tepsi', 'Baking stone or inverted tray'),
   ],
   bakeNotes: t(
-    'Tescil belgesine göre Bafra pidesi 2x2 fırınlarda 270 °C\'de yaklaşık 15–20 dakika pişirilir, ardından içine ve üstüne tereyağı eklenir.',
+    "Tescil belgesine göre Bafra pidesi 2x2 fırınlarda 270 °C'de yaklaşık 15–20 dakika pişirilir, ardından içine ve üstüne tereyağı eklenir.",
     'Per the registration, Bafra pide bakes in 2x2 ovens at 270 °C for about 15–20 minutes, then butter is added inside and on top.',
   ),
   troubleshooting: [
     {
       problem: t('Şerit açarken yırtılıyor', 'Strip tears when stretching'),
-      fix: t('Bezeleri daha uzun dinlendir; hamuru bir seferde değil, birkaç aşamada uzat.', 'Rest the balls longer; stretch in several stages rather than all at once.'),
+      fix: t(
+        'Bezeleri daha uzun dinlendir; hamuru bir seferde değil, birkaç aşamada uzat.',
+        'Rest the balls longer; stretch in several stages rather than all at once.',
+      ),
     },
     {
       problem: t('Pide fırına sığmıyor', 'Pide does not fit the oven'),
-      fix: t('Fırın profilini gir; uygulama sığan en büyük hamur ağırlığını ve adedi önerir.', 'Enter your oven profile; the app suggests the largest dough weight and count that fit.'),
+      fix: t(
+        'Fırın profilini gir; uygulama sığan en büyük hamur ağırlığını ve adedi önerir.',
+        'Enter your oven profile; the app suggests the largest dough weight and count that fit.',
+      ),
     },
     {
       problem: t('Harç kuru', 'Filling is dry'),
-      fix: t('Kıymayı yalnızca pişene kadar kavur ve tereyağını pişer pişmez ekle.', 'Fry the mince only until done and add the butter as soon as it comes out.'),
+      fix: t(
+        'Kıymayı yalnızca pişene kadar kavur ve tereyağını pişer pişmez ekle.',
+        'Fry the mince only until done and add the butter as soon as it comes out.',
+      ),
     },
   ],
   methods: {
@@ -207,7 +211,7 @@ export const T03: CatalogRecipe = {
       'Türk Patent ve Marka Kurumu',
       'registry',
       t(
-        'Tescil: 50 kg una 30 L su, 250 g tuz, 250 g yaş maya; 180 g hamur; pide başına 75–80 g kavrulmuş dana kıyma ve 50 g soğan; 70–75 × 3–4 cm bitmiş ölçü; 270 °C\'de 15–20 dk; 15–20 g tereyağı.',
+        "Tescil: 50 kg una 30 L su, 250 g tuz, 250 g yaş maya; 180 g hamur; pide başına 75–80 g kavrulmuş dana kıyma ve 50 g soğan; 70–75 × 3–4 cm bitmiş ölçü; 270 °C'de 15–20 dk; 15–20 g tereyağı.",
         'Registration: 30 L water, 250 g salt and 250 g fresh yeast per 50 kg flour; 180 g dough; 75–80 g fried beef mince and 50 g onion per pide; 70–75 × 3–4 cm finished size; 15–20 min at 270 °C; 15–20 g butter.',
       ),
     ),
@@ -230,8 +234,8 @@ export const T03: CatalogRecipe = {
     S.tobSafety,
   ],
   adaptation: t(
-    'Oranlar Bafra Pidesi tescilinden (No. 119) fırıncı yüzdesine çevrildi: %60 su, %0,5 tuz, %0,5 yaş maya. Hesap, 1 L suyun 1 kg sayılmasıyla uygulama tarafından yapıldı. Tescilde bitmiş pide 70–75 × 3–4 cm\'dir; ev fırınına sığması için benzer alanda 45 × 6 cm\'lik bir biçim varsayıldı. Bu tarif tescilli ürün değil, ev mutfağı uyarlamasıdır; tescil ürünü eğitimli Bafra pide ustalarına ve 2x2 fırınlara bağlar.',
-    'The ratios are converted to baker\'s percentages from the Bafra Pidesi registration (No. 119): 60 % water, 0.5 % salt, 0.5 % fresh yeast. The app did this arithmetic counting 1 L of water as 1 kg. The registered finished pide is 70–75 × 3–4 cm; to fit a home oven a 45 × 6 cm shape of similar area is assumed. This is a home adaptation, not the registered product, which the registration ties to trained Bafra pide masters and 2x2 ovens.',
+    "Oranlar Bafra Pidesi tescilinden (No. 119) fırıncı yüzdesine çevrildi: %60 su, %0,5 tuz, %0,5 yaş maya. Hesap, 1 L suyun 1 kg sayılmasıyla uygulama tarafından yapıldı. Tescilde bitmiş pide 70–75 × 3–4 cm'dir; ev fırınına sığması için benzer alanda 45 × 6 cm'lik bir biçim varsayıldı. Bu tarif tescilli ürün değil, ev mutfağı uyarlamasıdır; tescil ürünü eğitimli Bafra pide ustalarına ve 2x2 fırınlara bağlar.",
+    "The ratios are converted to baker's percentages from the Bafra Pidesi registration (No. 119): 60 % water, 0.5 % salt, 0.5 % fresh yeast. The app did this arithmetic counting 1 L of water as 1 kg. The registered finished pide is 70–75 × 3–4 cm; to fit a home oven a 45 × 6 cm shape of similar area is assumed. This is a home adaptation, not the registered product, which the registration ties to trained Bafra pide masters and 2x2 ovens.",
   ),
   safety: [COOKED_MINCE_NOTE, RAW_DOUGH_NOTE],
   kitchenTested: false,

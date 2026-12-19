@@ -160,3 +160,42 @@ test('[R-BAKE-02] per-pizza notes, empty scores, comparison, experiments and ins
   await page.getByRole('button', { name: 'Ekle' }).click();
   await expect(page.getByRole('button', { name: 'Pişirimleri karşılaştır' })).toBeVisible();
 });
+
+test('[R-PLAN-04] a warmer room shortens fermentation in the plan, the steps and bake mode', async ({ page }) => {
+  await boot(page);
+  await page.goto('#/recipes/P11?tab=plan');
+  await expect(page.getByText('Tarifin referans ortamı 24 °C; süreler değiştirilmedi.')).toBeVisible();
+  await page.getByLabel('Ortam sıcaklığı (°C)').fill('33');
+  await page.getByLabel('Ortam sıcaklığı (°C)').blur();
+  await expect(page.getByText(/hız ×2/)).toBeVisible();
+  await page.getByRole('tab', { name: 'Adımlar' }).click();
+  await expect(page.getByRole('listitem').filter({ hasText: 'Kapalı kapta mayalandır' })).toContainText('30–45 dk');
+  await page.getByRole('button', { name: 'Hazırlamaya başla' }).click();
+  for (let i = 0; i < 9; i++) await page.getByRole('button', { name: 'Adımı bitir', exact: true }).click();
+  await expect(page.getByRole('heading', { name: /Kapalı kapta mayalandır/ })).toBeVisible();
+  await expect(page.getByText('Planlanan 30 dk')).toBeVisible();
+});
+
+test('[R-YEAST-03] the yeast guide fills cold-fermentation yeast only when chosen', async ({ page }) => {
+  await boot(page);
+  await page.goto('#/recipes/P03');
+  await page.getByRole('radio', { name: 'Soğuk fermantasyon' }).check();
+  await expect(page.getByLabel(/Soğuk fermantasyon mayası/)).toHaveValue('');
+  await page.getByText('Maya rehberi').click();
+  await page.getByRole('button', { name: 'Kullan: Buzdolabında 48 saat' }).click();
+  await expect(page.getByLabel(/Soğuk fermantasyon mayası/)).toHaveValue('0,08');
+  await page.getByRole('button', { name: 'Hazırlamaya başla' }).click();
+  await expect(page).toHaveURL(/#\/bake$/);
+});
+
+test('[R-PLAN-07] the plan exports to a calendar file', async ({ page }) => {
+  await boot(page);
+  await page.goto('#/recipes/T01?tab=plan');
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Takvime aktar (.ics)' }).click()]);
+  expect(download.suggestedFilename()).toMatch(/\.ics$/);
+  const { readFileSync } = await import('node:fs');
+  const ics = readFileSync(await download.path(), 'utf8');
+  expect(ics).toContain('BEGIN:VCALENDAR');
+  expect((ics.match(/BEGIN:VEVENT/g) ?? []).length).toBeGreaterThan(10);
+  expect(ics).toContain('Harcı pişir');
+});

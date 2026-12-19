@@ -101,10 +101,7 @@ export const P09: CatalogRecipe = {
       'passive',
       [60, 120],
       t('Tepside son mayalanma', 'Final proof in the pan'),
-      t(
-        'Tepsinin üstünü kapatıp hamuru tepside mayalandır (King Arthur: 1–2 saat).',
-        'Cover the pan and let the dough rise in it (King Arthur: 1–2 hours).',
-      ),
+      t('Tepsinin üstünü kapatıp hamuru tepside mayalandır (King Arthur: 1–2 saat).', 'Cover the pan and let the dough rise in it (King Arthur: 1–2 hours).'),
       { cue: t('Hamur kabarık ve yumuşak, yüzeyde kabarcıklar.', 'Puffy and soft, with bubbles on the surface.') },
     ),
     step(
@@ -113,10 +110,7 @@ export const P09: CatalogRecipe = {
       'active',
       3,
       t('Üstünü kapla', 'Top the dough'),
-      t(
-        'Yüzeye {adds} koy; galeta ununu en üste serp.',
-        'Spread {adds} over the dough; finish with the breadcrumbs on top.',
-      ),
+      t('Yüzeye {adds} koy; galeta ununu en üste serp.', 'Spread {adds} over the dough; finish with the breadcrumbs on top.'),
       {
         perRound: true,
         adds: [{ ing: 'topping:sauce' }, { ing: 'topping:onion' }, { ing: 'topping:cheese' }, { ing: 'topping:crumbs' }, { ing: 'topping:oil' }],
@@ -129,7 +123,7 @@ export const P09: CatalogRecipe = {
       [20, 30],
       t('Pişir', 'Bake'),
       t(
-        'Önceden ısıtılmış fırında yaklaşık 230 °C\'de (450 °F) alt taraf kızarıp çıtırlaşana kadar pişir.',
+        "Önceden ısıtılmış fırında yaklaşık 230 °C'de (450 °F) alt taraf kızarıp çıtırlaşana kadar pişir.",
         'Bake in a preheated oven at about 230 °C (450 °F) until the underside is browned and crisp.',
       ),
       { perRound: true, cue: t('Altı koyu altın ve çıtır, galeta kızarmış.', 'Underside deep golden and crisp, breadcrumbs toasted.') },
@@ -139,13 +133,10 @@ export const P09: CatalogRecipe = {
     t('Tepsideki hamur kabarık ve yumuşak; parmak izi yavaşça kapanıyor.', 'The panned dough is puffy and soft; a fingertip dent fills slowly.'),
     t('Kesitte açık, yumuşak bir iç ve kızarmış, yağlı bir alt kabuk.', 'The cut shows an open, soft crumb and a browned, oily bottom crust.'),
   ],
-  equipment: [
-    t('46 × 33 cm (18 × 13 inç) kenarlı tepsi', '46 × 33 cm (18 × 13 in) rimmed sheet pan'),
-    t('Yağlanmış mayalanma kabı', 'Oiled proofing bowl'),
-  ],
+  equipment: [t('46 × 33 cm (18 × 13 inç) kenarlı tepsi', '46 × 33 cm (18 × 13 in) rimmed sheet pan'), t('Yağlanmış mayalanma kabı', 'Oiled proofing bowl')],
   bakeNotes: t(
-    'America\'s Test Kitchen 230 °C\'de 20–25 dakika, King Arthur önce kısa ön pişirme sonra malzemeli pişirme, SBS 200 °C\'de 25–30 dakika kullanır. Tepsi yükü 0,55 g/cm² kaynakların ağırlıklarından hesaplanan 0,50–0,63 aralığının içindedir; kaynaklarda yazmaz.',
-    'America\'s Test Kitchen bakes at 230 °C for 20–25 minutes, King Arthur par-bakes then bakes with the topping, SBS uses 200 °C for 25–30 minutes. The 0.55 g/cm² pan load sits in the 0.50–0.63 range calculated from the sources\' weights; the sources do not state it.',
+    "America's Test Kitchen 230 °C'de 20–25 dakika, King Arthur önce kısa ön pişirme sonra malzemeli pişirme, SBS 200 °C'de 25–30 dakika kullanır. Tepsi yükü 0,55 g/cm² kaynakların ağırlıklarından hesaplanan 0,50–0,63 aralığının içindedir; kaynaklarda yazmaz.",
+    "America's Test Kitchen bakes at 230 °C for 20–25 minutes, King Arthur par-bakes then bakes with the topping, SBS uses 200 °C for 25–30 minutes. The 0.55 g/cm² pan load sits in the 0.50–0.63 range calculated from the sources' weights; the sources do not state it.",
   ),
   troubleshooting: [
     {
@@ -176,8 +167,8 @@ export const P09: CatalogRecipe = {
       24,
       [60, 120],
       t(
-        'America\'s Test Kitchen bu hamuru 24–48 saat soğukta bekletiyor ama incelenen kaynak soğuk fermantasyon için ayrı bir maya oranı vermiyor. Oranı kendin gir.',
-        'America\'s Test Kitchen cold-ferments this dough for 24–48 hours, but the source reviewed gives no separate yeast level for it. Enter your own amount.',
+        "America's Test Kitchen bu hamuru 24–48 saat soğukta bekletiyor ama incelenen kaynak soğuk fermantasyon için ayrı bir maya oranı vermiyor. Oranı kendin gir.",
+        "America's Test Kitchen cold-ferments this dough for 24–48 hours, but the source reviewed gives no separate yeast level for it. Enter your own amount.",
       ),
     ),
     noKnead: { replaces: ['mix', 'knead', 'bulk'], restHours: [10, 12], yeastPct: 0.1 },
@@ -189,7 +180,10 @@ export const P09: CatalogRecipe = {
       'Thick-Crust Sicilian-Style Pizza',
       "America's Test Kitchen",
       'recipe',
-      t('Un ve semola, hamurda yağ, 24–48 saat soğuk fermantasyon, 18 × 13 inç yağlı tepside 1 saat mayalanma.', 'Flour and semolina, oil in the dough, 24–48 h cold ferment, 1 h rise in an oiled 18 × 13 in pan.'),
+      t(
+        'Un ve semola, hamurda yağ, 24–48 saat soğuk fermantasyon, 18 × 13 inç yağlı tepside 1 saat mayalanma.',
+        'Flour and semolina, oil in the dough, 24–48 h cold ferment, 1 h rise in an oiled 18 × 13 in pan.',
+      ),
     ),
     src(
       'https://www.kingarthurbaking.com/recipes/sicilian-style-pizza-recipe',
@@ -203,7 +197,10 @@ export const P09: CatalogRecipe = {
       'Sfincione Siciliano (deep pan Sicilian pizza) recipe',
       'SBS Food',
       'recipe',
-      t('Palermo sfincionesi: semolalı yüksek hidrasyonlu hamur, 1,5 cm kalınlık, soğanlı domates sosu, peynir ve galeta.', 'Palermo sfincione: high-hydration semolina dough 1.5 cm thick, onion-tomato sauce, cheese and breadcrumbs.'),
+      t(
+        'Palermo sfincionesi: semolalı yüksek hidrasyonlu hamur, 1,5 cm kalınlık, soğanlı domates sosu, peynir ve galeta.',
+        'Palermo sfincione: high-hydration semolina dough 1.5 cm thick, onion-tomato sauce, cheese and breadcrumbs.',
+      ),
     ),
     S.pmqLehmann,
     S.kaNoKnead,
@@ -212,7 +209,7 @@ export const P09: CatalogRecipe = {
   ],
   adaptation: t(
     'Kaynak aralıklarının içinde bir ev uyarlamasıdır: %70 su (%57–77), %18 semola (%18–52), %2,2 tuz ve %3 yağ. Maya oranı ve sfincione esintili malzeme bu uygulamanın önerisidir. Tepsi yükü kaynakların ağırlıklarından hesaplanmıştır.',
-    'A home adaptation within the source ranges: 70 % water (57–77 %), 18 % semolina (18–52 %), 2.2 % salt and 3 % oil. The yeast level and the sfincione-inspired topping are this app\'s suggestions. The pan load is calculated from the sources\' weights.',
+    "A home adaptation within the source ranges: 70 % water (57–77 %), 18 % semolina (18–52 %), 2.2 % salt and 3 % oil. The yeast level and the sfincione-inspired topping are this app's suggestions. The pan load is calculated from the sources' weights.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

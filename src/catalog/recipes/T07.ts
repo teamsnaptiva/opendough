@@ -49,10 +49,7 @@ export const T07: CatalogRecipe = {
       'active',
       8,
       t('Yoğur', 'Knead'),
-      t(
-        'Hamuru yumuşak, pürüzsüz ve ele yapışmayan kıvama gelene kadar yoğur.',
-        'Knead until the dough is soft, smooth and no longer sticks to your hands.',
-      ),
+      t('Hamuru yumuşak, pürüzsüz ve ele yapışmayan kıvama gelene kadar yoğur.', 'Knead until the dough is soft, smooth and no longer sticks to your hands.'),
       { cue: t('Yumuşak ama yapışmıyor.', 'Soft but not sticky.') },
     ),
     step(
@@ -86,7 +83,10 @@ export const T07: CatalogRecipe = {
         'Kalın tabanlı, yağsız bir tavayı orta-yüksek ateşte iyice ısıt. Soğuk tavada bazlama kabarmaz ve içi çiğ kalır.',
         'Heat a heavy, ungreased pan over medium-high heat until thoroughly hot. In a cold pan the bazlama will not puff and the centre stays raw.',
       ),
-      { during: 'bench', cue: t('Tavaya serpilen birkaç damla su hemen cızırdayıp buharlaşıyor.', 'A few drops of water flicked on the pan sizzle and vanish at once.') },
+      {
+        during: 'bench',
+        cue: t('Tavaya serpilen birkaç damla su hemen cızırdayıp buharlaşıyor.', 'A few drops of water flicked on the pan sizzle and vanish at once.'),
+      },
     ),
     step(
       'open',
@@ -144,13 +144,16 @@ export const T07: CatalogRecipe = {
     t('Temiz pamuklu bez', 'Clean cotton cloth'),
   ],
   bakeNotes: t(
-    'Kızılcahamam Bazlaması tescilinde (No. 400) bazlama 250 °C\'lik sacda pişirilir, üstü kabarcıklanınca çevrilir ve iki yüzü 15 dakika içinde pişer. Ev tavasında yemek.com her yüz için yaklaşık 3 dakika önerir. Tava sıcaklığını ocak ayarıyla ölçemediğin için kabarcık ve renk işaretlerini takip et.',
+    "Kızılcahamam Bazlaması tescilinde (No. 400) bazlama 250 °C'lik sacda pişirilir, üstü kabarcıklanınca çevrilir ve iki yüzü 15 dakika içinde pişer. Ev tavasında yemek.com her yüz için yaklaşık 3 dakika önerir. Tava sıcaklığını ocak ayarıyla ölçemediğin için kabarcık ve renk işaretlerini takip et.",
     'In the Kızılcahamam Bazlaması registration (No. 400) bazlama is cooked on a sac at 250 °C, flipped when the top bubbles, with both sides done within 15 minutes. In a home pan yemek.com suggests about 3 minutes per side. Since a hob setting does not tell you the pan temperature, follow the bubble and colour cues.',
   ),
   troubleshooting: [
     {
       problem: t('Bazlamanın ortası çiğ kalıyor', 'Centre stays raw'),
-      fix: t('Hamuru daha ince aç, tavayı daha iyi ısıt ve son dakikada kapağı kapat.', 'Open the dough thinner, heat the pan more and cover it for the last minute.'),
+      fix: t(
+        'Hamuru daha ince aç, tavayı daha iyi ısıt ve son dakikada kapağı kapat.',
+        'Open the dough thinner, heat the pan more and cover it for the last minute.',
+      ),
     },
     {
       problem: t('Dışı yanıyor, içi pişmiyor', 'Outside burns before the inside cooks'),
@@ -180,7 +183,7 @@ export const T07: CatalogRecipe = {
       'Türk Patent ve Marka Kurumu',
       'registry',
       t(
-        'Yaklaşık %1 tuz ve %0,26 yaş maya, yumuşak hamur; 250 °C\'lik sacda pişirme, üstü kabarcıklanınca çevirme, iki yüz 15 dakikada.',
+        "Yaklaşık %1 tuz ve %0,26 yaş maya, yumuşak hamur; 250 °C'lik sacda pişirme, üstü kabarcıklanınca çevirme, iki yüz 15 dakikada.",
         'About 1 % salt and 0.26 % fresh yeast, a soft dough; cooked on a sac at 250 °C, flipped when the top bubbles, both sides within 15 minutes.',
       ),
     ),
@@ -189,20 +192,26 @@ export const T07: CatalogRecipe = {
       'Hamuru Puf Puf: Tavada Bazlama',
       'Yemek.com',
       'recipe',
-      t('Tavada ev usulü: tatlı tabağı büyüklüğü, iyi ısıtılmış tavada her yüz yaklaşık 3 dakika.', 'Home pan method: dessert-plate size, about 3 minutes per side in a well-preheated pan.'),
+      t(
+        'Tavada ev usulü: tatlı tabağı büyüklüğü, iyi ısıtılmış tavada her yüz yaklaşık 3 dakika.',
+        'Home pan method: dessert-plate size, about 3 minutes per side in a well-preheated pan.',
+      ),
     ),
     src(
       'https://yemek.com/bazlamanin-puf-noktalari/',
       'İçi Tam Kıvamında Pişsin, Kocaman Kabarsın: Bazlamanın Püf Noktaları',
       'Yemek.com',
       'technique',
-      t('Tavada pişen bazlamanın ortası çiğ kalabilir; ince açma ve iyi ısıtılmış tava.', 'Pan-cooked bazlama can stay raw in the centre; open it thin and heat the pan well.'),
+      t(
+        'Tavada pişen bazlamanın ortası çiğ kalabilir; ince açma ve iyi ısıtılmış tava.',
+        'Pan-cooked bazlama can stay raw in the centre; open it thin and heat the pan well.',
+      ),
     ),
     S.fdaFlour,
     S.cdcDough,
   ],
   adaptation: t(
-    'Genel adıyla bazlama için tescil yoktur. Tuz oranı Kızılcahamam Bazlaması tesciline (No. 400) yakındır; tescil geleneksel zamanlamayla yaklaşık %0,26 yaş maya kullanır, bu ev uyarlaması ise kısa bir mayalanma için %0,8 instant maya kullanır. Tava süreleri yemek.com\'a dayanır.',
+    "Genel adıyla bazlama için tescil yoktur. Tuz oranı Kızılcahamam Bazlaması tesciline (No. 400) yakındır; tescil geleneksel zamanlamayla yaklaşık %0,26 yaş maya kullanır, bu ev uyarlaması ise kısa bir mayalanma için %0,8 instant maya kullanır. Tava süreleri yemek.com'a dayanır.",
     'Bazlama under its generic name has no registration. The salt level is close to the Kızılcahamam Bazlaması registration (No. 400); the registration uses about 0.26 % fresh yeast with traditional timing, while this home adaptation uses 0.8 % instant yeast for a short rise. The pan times follow yemek.com.',
   ),
   safety: [

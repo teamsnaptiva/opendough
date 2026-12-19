@@ -6,7 +6,7 @@ export const P04: CatalogRecipe = {
   category: 'pizza',
   name: t('New Haven (apizza)', 'New Haven style (apizza)'),
   description: t(
-    'Yağsız, şekersiz hamurla yapılan, çok ince ve oval açılan, tabanı ve kenarı kömür fırını gibi kararıncaya kadar kızaran çiğnemelik pizza.',
+    'Yağsız, şekersiz hamurla yapılan, çok ince ve oval açılan, tabanı ve kenarı kömür fırını gibi kararıncaya kadar kızaran, dişe gelen ve çiğnemesi bol pizza.',
     'A lean dough with no oil or sugar, stretched very thin into an oval, baked until the base and rim char as in a coal oven, with a chewy bite.',
   ),
   yieldText: t('2 × 200 g beze, yaklaşık 34 × 24 cm oval pizzalar', '2 × 200 g balls for oval pizzas of about 34 × 24 cm'),
@@ -14,16 +14,8 @@ export const P04: CatalogRecipe = {
   defaultCount: 2,
   defaultPieceWeight: 200,
   shape: { kind: 'oval', lengthCm: 34, widthCm: 24 },
-  flourSpec: t(
-    'Yüksek proteinli ekmeklik un; uzun soğuk fermantasyona dayanıklı olmalı.',
-    'High-protein bread flour that can handle a long cold ferment.',
-  ),
-  dough: [
-    ing('flour', 'flour', 100, N.breadFlour),
-    ing('water', 'water', 63, N.water),
-    ing('salt', 'salt', 2.5, N.salt),
-    ing('yeast', 'yeast', 0.4, N.yeast),
-  ],
+  flourSpec: t('Yüksek proteinli ekmeklik un; uzun soğuk fermantasyona dayanıklı olmalı.', 'High-protein bread flour that can handle a long cold ferment.'),
+  dough: [ing('flour', 'flour', 100, N.breadFlour), ing('water', 'water', 63, N.water), ing('salt', 'salt', 2.5, N.salt), ing('yeast', 'yeast', 0.4, N.yeast)],
   yeastType: 'instant',
   sections: [
     {
@@ -120,10 +112,10 @@ export const P04: CatalogRecipe = {
       [7, 10],
       t('Kızart', 'Bake to a char'),
       t(
-        'King Arthur\'ın ev yöntemiyle önceden ısıtılmış çelik üzerinde 260 °C\'de pişir ve son dakikalarda ızgarayı aç; alt ve üst yer yer kararınca çıkar.',
-        'Following King Arthur\'s home method, bake on a preheated steel at 260 °C and switch on the broiler for the last minutes; take it out when the top and bottom are charred in spots.',
+        "King Arthur'ın ev yöntemiyle önceden ısıtılmış çelik üzerinde 260 °C'de pişir ve son dakikalarda ızgarayı aç; alt ve üst yer yer kararınca çıkar.",
+        "Following King Arthur's home method, bake on a preheated steel at 260 °C and switch on the broiler for the last minutes; take it out when the top and bottom are charred in spots.",
       ),
-      { perRound: true, cue: t('Taban ve kenarda kömürleşmiş benekler, iç kısım çiğnemelik.', 'Charred spots on the base and rim, chewy inside.') },
+      { perRound: true, cue: t('Taban ve kenarda kömürleşmiş benekler, iç kısım çiğnemesi bol.', 'Charred spots on the base and rim, chewy inside.') },
     ),
   ],
   cues: [
@@ -137,16 +129,22 @@ export const P04: CatalogRecipe = {
   ],
   bakeNotes: t(
     'New Haven pizzacıları kömür fırınında 340 °C üzerinde pişirir (Wikipedia). King Arthur ev için çelik ve ızgarayla 260 °C kullanır; uygulamanın standart akışı aynı gün biter, ancak kaynak 48 saat ve üzeri soğuk fermantasyon önerir.',
-    'New Haven pizzerias bake in coal ovens above 340 °C (Wikipedia). King Arthur uses a steel and broiler at 260 °C at home; the app\'s standard flow finishes the same day, but the source recommends 48 hours or more of cold fermentation.',
+    "New Haven pizzerias bake in coal ovens above 340 °C (Wikipedia). King Arthur uses a steel and broiler at 260 °C at home; the app's standard flow finishes the same day, but the source recommends 48 hours or more of cold fermentation.",
   ),
   troubleshooting: [
     {
       problem: t('Kararma yok, taban soluk', 'No char, pale base'),
-      fix: t('Çeliği en az 45 dakika ön ısıt ve pizzayı ızgaraya daha yakın raf seviyesine al.', 'Preheat the steel for at least 45 minutes and move the pizza to a rack closer to the broiler.'),
+      fix: t(
+        'Çeliği en az 45 dakika ön ısıt ve pizzayı ızgaraya daha yakın raf seviyesine al.',
+        'Preheat the steel for at least 45 minutes and move the pizza to a rack closer to the broiler.',
+      ),
     },
     {
       problem: t('Hamur açarken geri çekiliyor', 'Dough springs back when stretching'),
-      fix: t('Bezeleri 15 dakika daha dinlendir; soğuk fermantasyonlu hamuru tamamen ısınmadan açma.', 'Rest the balls 15 more minutes; do not stretch cold-fermented dough until it has fully warmed up.'),
+      fix: t(
+        'Bezeleri 15 dakika daha dinlendir; soğuk fermantasyonlu hamuru tamamen ısınmadan açma.',
+        'Rest the balls 15 more minutes; do not stretch cold-fermented dough until it has fully warmed up.',
+      ),
     },
     {
       problem: t('Taban sert ve kuru', 'Base is hard and dry'),
@@ -160,10 +158,17 @@ export const P04: CatalogRecipe = {
       poolish: { flourPct: 30, hydrationPct: 100, yeastPct: 0.15, finalYeastPct: 0.2, hours: [12, 16], tempC: [18, 21] },
       partialBiga: { flourPct: 30, hydrationPct: 45, yeastPct: 0.33, finalYeastPct: 0.2, hours: [16, 18], tempC: [16, 18] },
     },
-    cold: coldSupport('divide', ['proof'], [48, 96], 48, [120, 180], t(
-      'King Arthur\'ın New Haven tarifi 48 saat ve üzeri soğuk fermantasyon için yaklaşık %0,4 instant maya kullanıyor. Oranı kendin gir.',
-      'King Arthur\'s New Haven recipe uses about 0.4 % instant yeast for a cold ferment of 48 hours or more. Enter your own amount.',
-    )),
+    cold: coldSupport(
+      'divide',
+      ['proof'],
+      [48, 96],
+      48,
+      [120, 180],
+      t(
+        "King Arthur'ın New Haven tarifi 48 saat ve üzeri soğuk fermantasyon için yaklaşık %0,4 instant maya kullanıyor. Oranı kendin gir.",
+        "King Arthur's New Haven recipe uses about 0.4 % instant yeast for a cold ferment of 48 hours or more. Enter your own amount.",
+      ),
+    ),
     reasons: { fullBiga: 'fullBigaLowWater', sourdough: 'yeastedStyle', noKnead: 'noKneadThinDough' },
   },
   sources: [
@@ -182,14 +187,17 @@ export const P04: CatalogRecipe = {
       'New Haven–style pizza',
       'Wikipedia',
       'recipe',
-      t('"Apizza": ince, çoğunlukla uzunca, kömür fırınında kararan çiğnemelik hamur; 1925, Frank Pepe.', '"Apizza": thin, often oblong, charred chewy crust from coal ovens; Frank Pepe, 1925.'),
+      t(
+        '"Apizza": ince, çoğunlukla uzunca, kömür fırınında kararan çiğnemesi bol hamur; 1925, Frank Pepe.',
+        '"Apizza": thin, often oblong, charred chewy crust from coal ovens; Frank Pepe, 1925.',
+      ),
     ),
     S.weekendBakery,
     S.gozneyBiga,
   ],
   adaptation: t(
-    'Ev uyarlamasıdır. %63 su, %2,5 tuz, %0,4 instant maya ve 200 g bezeler King Arthur\'ın tarifinden hesaplanan oranlara yakındır. King Arthur pizzayı yuvarlak açar; oval biçim Wikipedia\'daki tanımdan alındı. Uygulamanın standart akışı aynı gün bitecek şekilde kısaltıldı; kaynağa yakın sonuç için soğuk fermantasyonu seç.',
-    'A home adaptation. The 63 % water, 2.5 % salt, 0.4 % instant yeast and 200 g balls are close to the proportions worked out from King Arthur\'s recipe. King Arthur shapes a round pizza; the oval follows the Wikipedia description. The app\'s standard flow is shortened to finish the same day; choose cold fermentation for a result closer to the source.',
+    "Ev uyarlamasıdır. %63 su, %2,5 tuz, %0,4 instant maya ve 200 g bezeler King Arthur'ın tarifinden hesaplanan oranlara yakındır. King Arthur pizzayı yuvarlak açar; oval biçim Wikipedia'daki tanımdan alındı. Uygulamanın standart akışı aynı gün bitecek şekilde kısaltıldı; kaynağa yakın sonuç için soğuk fermantasyonu seç.",
+    "A home adaptation. The 63 % water, 2.5 % salt, 0.4 % instant yeast and 200 g balls are close to the proportions worked out from King Arthur's recipe. King Arthur shapes a round pizza; the oval follows the Wikipedia description. The app's standard flow is shortened to finish the same day; choose cold fermentation for a result closer to the source.",
   ),
   safety: [RAW_DOUGH_NOTE],
   kitchenTested: false,

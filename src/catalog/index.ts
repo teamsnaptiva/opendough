@@ -22,9 +22,7 @@ import { B01 } from './recipes/B01';
 import { B02 } from './recipes/B02';
 import { B03 } from './recipes/B03';
 
-const ALL: CatalogRecipe[] = [
-  P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11, T01, T02, T03, T04, T05, T06, T07, T08, B01, B02, B03,
-];
+const ALL: CatalogRecipe[] = [P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11, T01, T02, T03, T04, T05, T06, T07, T08, B01, B02, B03];
 
 const byCode = new Map<RecipeCode, CatalogRecipe>(ALL.map((r) => [r.code, r]));
 

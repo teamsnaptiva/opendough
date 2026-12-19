@@ -1,4 +1,4 @@
-import { computeRecipe } from '../../domain/compute';
+import { computeRecipe, type FlowStep } from '../../domain/compute';
 import { buildTimeline } from '../../domain/schedule';
 import { sessionFromFlow, type BakeSession } from '../../domain/session';
 import type { CatalogRecipe, RecipeConfig } from '../../domain/types';
@@ -11,8 +11,9 @@ export function createSession(
   source: BakeSession['source'],
   capacity: number,
   now: number,
+  flow?: FlowStep[],
 ): BakeSession {
-  const c = computeRecipe(recipe, config);
-  const tl = buildTimeline(c.flow, { count: config.scale.count, capacity, preheatMinutes: null });
-  return sessionFromFlow(newId(), now, name, source, structuredClone(config), c.flow, tl.rounds);
+  const steps = flow ?? computeRecipe(recipe, config).flow;
+  const tl = buildTimeline(steps, { count: config.scale.count, capacity, preheatMinutes: null });
+  return sessionFromFlow(newId(), now, name, source, structuredClone(config), steps, tl.rounds);
 }

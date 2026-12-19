@@ -51,7 +51,10 @@ function useSource(): { source: Source | null | undefined; existing: Bake | null
         const b = await getBake(id);
         const r = b ? findRecipe(b.code) : undefined;
         if (!b || !r) return done(null);
-        return done({ recipe: r, config: b.config, recipeId: b.recipeId, versionId: b.versionId, name: b.recipeName, totalMinutes: b.totalMinutes, fromSession: false }, b);
+        return done(
+          { recipe: r, config: b.config, recipeId: b.recipeId, versionId: b.versionId, name: b.recipeName, totalMinutes: b.totalMinutes, fromSession: false },
+          b,
+        );
       }
       if (params.get('session') === '1') {
         const s = await getSession();
@@ -83,7 +86,15 @@ function useSource(): { source: Source | null | undefined; existing: Bake | null
       if (code) {
         const r = findRecipe(code);
         if (!r) return done(null);
-        return done({ recipe: r, config: loadDraft(`catalog:${r.code}`) ?? defaultConfig(r), recipeId: null, versionId: null, name: r.name[lang], totalMinutes: null, fromSession: false });
+        return done({
+          recipe: r,
+          config: loadDraft(`catalog:${r.code}`) ?? defaultConfig(r),
+          recipeId: null,
+          versionId: null,
+          name: r.name[lang],
+          totalMinutes: null,
+          fromSession: false,
+        });
       }
       done(null);
     })();
@@ -218,7 +229,7 @@ function BakeForm({ source, existing }: { source: Source; existing: Bake | null 
       totalMinutes,
       roomTempC,
       flourId: flour?.id ?? null,
-      flourName: flour ? `${flour.brand} ${flour.name}`.trim() : existing?.flourName ?? '',
+      flourName: flour ? `${flour.brand} ${flour.name}`.trim() : (existing?.flourName ?? ''),
       notes: notes.trim(),
       photoIds,
       scores,
@@ -265,17 +276,51 @@ function BakeForm({ source, existing }: { source: Source; existing: Bake | null 
       <section className="card stack" aria-labelledby="bf-when">
         <h2 id="bf-when">{t.compare.timing}</h2>
         <div className="grid-2">
-          <TextField label={t.bakes.date} type="datetime-local" value={date} onChange={setDate} error={errors.includes('date') ? t.numberErrors.invalid : null} />
+          <TextField
+            label={t.bakes.date}
+            type="datetime-local"
+            value={date}
+            onChange={setDate}
+            error={errors.includes('date') ? t.numberErrors.invalid : null}
+          />
           <SelectField
             label={t.bakes.oven}
             value={ovenId ?? ''}
             onChange={(v) => setOvenId(v || null)}
             options={[{ value: '', label: t.common.notSet }, ...(ovens ?? []).map((o) => ({ value: o.id, label: o.name }))]}
           />
-          <NumberField label={t.bakes.ovenTemp} value={ovenTempC} rule={{ min: 0, max: 600 }} allowEmpty onEmpty={() => setOvenTempC(null)} onCommit={setOvenTempC} />
-          <NumberField label={t.bakes.bakeMinutes} value={bakeMinutes} rule={RULES.minutes} allowEmpty onEmpty={() => setBakeMinutes(null)} onCommit={setBakeMinutes} />
-          <NumberField label={t.bakes.totalMinutes} value={totalMinutes} rule={RULES.minutes} allowEmpty onEmpty={() => setTotalMinutes(null)} onCommit={setTotalMinutes} />
-          <NumberField label={t.bakes.roomTemp} value={roomTempC} rule={RULES.temperatureC} allowEmpty onEmpty={() => setRoomTempC(null)} onCommit={setRoomTempC} />
+          <NumberField
+            label={t.bakes.ovenTemp}
+            value={ovenTempC}
+            rule={{ min: 0, max: 600 }}
+            allowEmpty
+            onEmpty={() => setOvenTempC(null)}
+            onCommit={setOvenTempC}
+          />
+          <NumberField
+            label={t.bakes.bakeMinutes}
+            value={bakeMinutes}
+            rule={RULES.minutes}
+            allowEmpty
+            onEmpty={() => setBakeMinutes(null)}
+            onCommit={setBakeMinutes}
+          />
+          <NumberField
+            label={t.bakes.totalMinutes}
+            value={totalMinutes}
+            rule={RULES.minutes}
+            allowEmpty
+            onEmpty={() => setTotalMinutes(null)}
+            onCommit={setTotalMinutes}
+          />
+          <NumberField
+            label={t.bakes.roomTemp}
+            value={roomTempC}
+            rule={RULES.temperatureC}
+            allowEmpty
+            onEmpty={() => setRoomTempC(null)}
+            onCommit={setRoomTempC}
+          />
           <SelectField
             label={t.bakes.flour}
             value={flourId ?? ''}
@@ -300,14 +345,20 @@ function BakeForm({ source, existing }: { source: Source; existing: Bake | null 
             <thead>
               <tr>
                 <th scope="col">{t.recipe.ingredient}</th>
-                <th scope="col" className="r">{t.bakes.planned}</th>
-                <th scope="col" className="r">{t.bakes.used}</th>
+                <th scope="col" className="r">
+                  {t.bakes.planned}
+                </th>
+                <th scope="col" className="r">
+                  {t.bakes.used}
+                </th>
               </tr>
             </thead>
             <tbody>
               {planned.map((l) => (
                 <tr key={l.id}>
-                  <th scope="row" style={{ fontWeight: 560 }}>{l.name[lang]}</th>
+                  <th scope="row" style={{ fontWeight: 560 }}>
+                    {l.name[lang]}
+                  </th>
                   <td className="r">{formatGrams(l.grams, lang)}</td>
                   <td className="r" style={{ width: 140 }}>
                     <NumberField
@@ -399,7 +450,11 @@ function BakeForm({ source, existing }: { source: Source; existing: Bake | null 
               <IconButton icon="trash" label={`${t.common.remove}: ${p.label}`} onClick={() => setPizzas((l) => l.filter((x) => x.id !== p.id))} />
             </div>
             <div className="grid-2">
-              <TextField label={t.bakes.pizzaLabel} value={p.label} onChange={(v) => setPizzas((l) => l.map((x) => (x.id === p.id ? { ...x, label: v } : x)))} />
+              <TextField
+                label={t.bakes.pizzaLabel}
+                value={p.label}
+                onChange={(v) => setPizzas((l) => l.map((x) => (x.id === p.id ? { ...x, label: v } : x)))}
+              />
               <NumberField
                 label={t.bakes.pizzaScore}
                 value={p.score}
@@ -410,8 +465,18 @@ function BakeForm({ source, existing }: { source: Source; existing: Bake | null 
                 onCommit={(v) => setPizzas((l) => l.map((x) => (x.id === p.id ? { ...x, score: v } : x)))}
               />
             </div>
-            <TextArea label={t.bakes.toppings} value={p.toppings} rows={2} onChange={(v) => setPizzas((l) => l.map((x) => (x.id === p.id ? { ...x, toppings: v } : x)))} />
-            <TextArea label={t.bakes.taste} value={p.tasteNote} rows={2} onChange={(v) => setPizzas((l) => l.map((x) => (x.id === p.id ? { ...x, tasteNote: v } : x)))} />
+            <TextArea
+              label={t.bakes.toppings}
+              value={p.toppings}
+              rows={2}
+              onChange={(v) => setPizzas((l) => l.map((x) => (x.id === p.id ? { ...x, toppings: v } : x)))}
+            />
+            <TextArea
+              label={t.bakes.taste}
+              value={p.tasteNote}
+              rows={2}
+              onChange={(v) => setPizzas((l) => l.map((x) => (x.id === p.id ? { ...x, tasteNote: v } : x)))}
+            />
           </div>
         ))}
       </section>
